@@ -60,31 +60,31 @@ A arquitetura adota a organização P2P semi-centralizada da seção~\ref{rt-2-3
 
 As Figuras~\ref{fig-componentes} e~\ref{fig-componentes-ferramentas} apresentam duas vistas do diagrama de componentes UML \cite{omgUml}. A primeira mostra a coordenação, as consultas P2P e a consolidação. A segunda detalha as dependências das ferramentas de análise.
 
-\begin{sidewaysfigure}
+\begin{figure}[H]
 \centering
 \caption{Diagrama de componentes: coordenação, especialistas e consolidação}
 \label{fig-componentes}
-\includegraphics[width=\textheight,height=0.80\textwidth,keepaspectratio]{figuras/fig14-componentes-nucleo.pdf}
+\includegraphics[width=\textwidth]{figuras/fig14-componentes-nucleo.pdf}
 \par\smallskip
-\begin{minipage}{\textheight}
+\begin{minipage}{\textwidth}
 \footnotesize
 \textbf{Legenda:} azul identifica os componentes que implementam agentes. Quadrados representam portas; círculos, interfaces providas; semicírculos, interfaces requeridas. I1 a I6 identificam os contratos descritos na Tabela~\ref{tab-interfaces}. As ligações representam dependências e conexões estruturais, não a ordem temporal das mensagens.
 \end{minipage}
-\legend{Fonte: elaboração do autor. Arquivo editável em draw.io.}
-\end{sidewaysfigure}
+\legend{Fonte: elaboração do autor. Ferramenta: draw.io.}
+\end{figure}
 
-\begin{sidewaysfigure}
+\begin{figure}[H]
 \centering
 \caption{Diagrama de componentes: dependências das ferramentas de análise}
 \label{fig-componentes-ferramentas}
-\includegraphics[width=\textheight,height=0.80\textwidth,keepaspectratio]{figuras/fig15-componentes-ferramentas.pdf}
+\includegraphics[width=\textwidth]{figuras/fig15-componentes-ferramentas.pdf}
 \par\smallskip
-\begin{minipage}{\textheight}
+\begin{minipage}{\textwidth}
 \footnotesize
 \textbf{Legenda:} os agentes são os mesmos da Figura~\ref{fig-componentes}. Quadrados representam portas; círculos, interfaces providas; semicírculos, interfaces requeridas. As dependências de uso apontam para o fornecedor. I7 a I10 identificam os contratos descritos na Tabela~\ref{tab-interfaces}.
 \end{minipage}
-\legend{Fonte: elaboração do autor. Arquivo editável em draw.io.}
-\end{sidewaysfigure}
+\legend{Fonte: elaboração do autor. Ferramenta: draw.io.}
+\end{figure}
 
 Entre subsistemas, cada ligação apresenta as portas dos componentes cliente e fornecedor, as interfaces requerida e provida e uma dependência de uso, identificada por «usa». Essa dependência indica que o cliente utiliza operações da interface do fornecedor.
 
