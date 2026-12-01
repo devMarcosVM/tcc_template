@@ -1,14 +1,10 @@
-% Capítulo 5, versão 1 (30 nov. 2026). RASCUNHO para revisão do autor e da orientação.
-% Escrito a partir do que os Capítulos 1 a 4 já afirmam. Nada é apresentado como implementado ou validado.
-% Estrutura inspirada nos capítulos de proposta dos TCCs de referência (Adne e Gabriel; André e Gabriel).
-% "% PENDENTE" marca dado que depende do autor ou da Empresa A. "% CONFIRMAR" marca escolha a confirmar.
 
 \chapter{Proposta}
 \label{cap-proposta}
 
-Este capítulo apresenta a solução proposta para apoiar a auditoria de repositórios de automações. As seções~\ref{prop-empresa} e~\ref{prop-requisitos} descrevem a Empresa A, o portfólio e o escopo da solução. Em seguida, são apresentados a arquitetura e os papéis dos agentes (seção~\ref{prop-arquitetura}), o fluxo P2P (seção~\ref{prop-fluxo}) e a consolidação do parecer (seção~\ref{prop-parecer}).
+Dedicado à solução que apoiará a auditoria de repositórios de automações, o capítulo apresenta inicialmente a Empresa A e o perfil de seu portfólio (seção~\ref{prop-empresa}), seguidos do escopo e dos requisitos da solução (seção~\ref{prop-requisitos}). Na continuação, descrevem-se a arquitetura e os papéis dos agentes (seção~\ref{prop-arquitetura}) e o fluxo de uma auditoria, com as consultas P2P entre os agentes especialistas (seção~\ref{prop-fluxo}).
 
-As seções~\ref{prop-pocs} e~\ref{prop-swot} apresentam as provas de conceito e a análise SWOT. A seção~\ref{prop-resumo} sintetiza a proposta.
+A seção~\ref{prop-parecer} explica como o Agente Auditor consolida as conclusões no parecer, por meio de regras explícitas e de categorias de recomendação. Também são discutidas as provas de conceito elencadas (seção~\ref{prop-pocs}) e a análise SWOT da proposta (seção~\ref{prop-swot}). A seção~\ref{prop-resumo} fecha o capítulo com uma síntese.
 
 \section{Empresa A e Perfil do Portfólio}
 \label{prop-empresa}
@@ -16,7 +12,6 @@ As seções~\ref{prop-pocs} e~\ref{prop-swot} apresentam as provas de conceito e
 A solução será aplicada ao portfólio de automações da Empresa A, apresentada na seção~\ref{1-contextualizacao}. Trata-se de uma empresa com quadro entre 100 e 200 funcionários e um portfólio de cerca de três dezenas de projetos. Os repositórios desses projetos são mantidos, em regra, de forma privada no GitHub, o que exige que a solução acesse cada repositório por uma credencial autorizada e somente de leitura. A empresa também adota o Next.js como ferramenta oficial de \textit{front-end}, o que motivou a escolha dessa ferramenta para a tela de apresentação dos pareceres (seção~\ref{st-nextjs}).
 
 As linguagens consideradas na seleção das ferramentas de análise foram Python, TypeScript, JavaScript e PHP (seção~\ref{st-desenvolvimento}). O perfil detalhado do portfólio será levantado com a autorização da empresa e registrado de forma agregada, sem identificar projetos nem pessoas.
-% PENDENTE (pedido da orientadora): número de repositórios, principais linguagens e tamanho médio dos projetos (linhas de código ou número de módulos), em faixas ou valores agregados. Não inventar.
 
 \section{Escopo e Requisitos da Solução}
 \label{prop-requisitos}
@@ -57,7 +52,6 @@ RNF05 & Executar os serviços em contêineres, com a mesma configuração em tod
 \endgroup
 \legend{Fonte: elaboração do autor.}
 \end{table}
-% CONFIRMAR: os rótulos rt-2-1-1 e rt-2-1-2 devem apontar para as subseções de qualidade e de análise de código. Ajuste se a numeração mudar.
 
 \section{Arquitetura da Solução}
 \label{prop-arquitetura}
@@ -204,7 +198,6 @@ Sem impedimentos identificados & A execução foi completa, e nenhuma regra de b
 \endgroup
 \legend{Fonte: elaboração do autor.}
 \end{table}
-% CONFIRMAR: nomes das categorias e exemplos de regras. O pip-audit não informa a severidade das vulnerabilidades (issue 654 do repositório pypa/pip-audit), por isso a severidade das dependências Python precisará vir do Trivy ou da base de avisos. As regras concretas serão definidas a partir do marco M0 e registradas no arquivo de regras.
 
 As classificações têm origens distintas. A pontuação CVSS vem das bases de avisos, enquanto a severidade do Semgrep é definida pelo autor da regra \cite{semgrepRuleSyntax}. A política avaliará primeiro as regras de bloqueio e, depois, as de revisão.
 
@@ -214,7 +207,6 @@ O Código~\ref{cod-politica} exemplifica a política em YAML para o cenário da 
 
 O fundamento indica a fonte que motiva a regra, sem atribuir a ela o limiar ou a categoria escolhidos. O Art.~46 da LGPD, por exemplo, exige medidas de segurança, mas não determina o limiar de severidade média da regra R-03 \cite{lgpd2018}. As regras concretas serão definidas a partir do marco M0, com registro de origem e validação.
 
-% Código ilustrativo, no formato dos códigos do TCC de André e Gabriel (legenda acima, linhas numeradas, fonte abaixo). Não descreve regra já implementada.
 \begin{code}[!tbp]
 \caption{Exemplo ilustrativo de política de decisão do Agente Auditor em YAML}
 \label{cod-politica}
@@ -341,7 +333,6 @@ O marco será verificado pela geração de um parecer que cite a regra aplicada 
 
 \subsubsection*{Construção da PoC}
 
-% PENDENTE: relatar o que foi construído no M0, com o repositório e as versões, somente quando houver. Não descrever como feito o que ainda não foi.
 A construção do marco M0 está planejada e será relatada quando o marco for concluído.
 
 \subsubsection*{Avaliação de Resultados e Aprendizados}
@@ -360,7 +351,6 @@ Segundo \citeonline{gurel2017}, a análise SWOT avalia as forças, as fraquezas,
 \includegraphics[width=\textwidth]{figuras/fig13-matriz-swot.png}
 \legend{Fonte: elaboração do autor, com base em \citeonline{gurel2017}.}
 \end{figure}
-% CONFIRMAR: o conteúdo da matriz é uma proposta montada a partir dos Capítulos 1 a 4.
 
 As fraquezas orientam as limitações já previstas na seção~\ref{met-limitacoes}, e por isso o parecer deverá informar os limites de cobertura das ferramentas e do modelo de linguagem. As ameaças dependem de fatores externos, como a autorização da Empresa A e a disponibilidade dos especialistas, e serão acompanhadas nos cronogramas da seção~\ref{met-cronogramas}.
 

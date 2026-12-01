@@ -1,20 +1,14 @@
-% Capítulo 4, versão 8 (23 nov. 2026).
-% Base: revisão v7 (16 nov. 2026), atualizada com as decisões tomadas até 23 nov. 2026 (SPADE-LLM, Ollama e Qwen3.5 9B, Docker, análise de dependências no agente de Segurança, Trivy, fim do Bandit).
-% Regras desta versão. Nada é apresentado como implementado ou validado. O que foi feito (pesquisa bibliográfica, escolhas) fica no passado, e o que o projeto piloto fará fica no futuro.
-% Remissões com "seção" em minúscula, palavras em inglês em itálico e sem dois-pontos ligando orações.
-% "% PENDENTE" marca dado ou decisão que depende do autor ou da orientação. Não entregue sem resolver ou sem combinar com a orientadora.
 
 \chapter{Metodologia}
 \label{cap-metodologia}
 
-Este capítulo apresenta os procedimentos da pesquisa. A seção~\ref{met-classificacao} justifica sua classificação e relaciona os métodos aos objetivos específicos. Em seguida, são descritos a pesquisa bibliográfica (seção~\ref{met-exploratorio}), a modelagem (seção~\ref{met-modelagem}), a prova de conceito (seção~\ref{met-poc}) e o desenvolvimento (seção~\ref{met-desenvolvimento}).
+Centrado nos procedimentos que orientam a pesquisa, o capítulo parte da classificação da pesquisa (seção~\ref{met-classificacao}), que abrange a abordagem, os objetivos, a natureza e os procedimentos e relaciona os métodos aos objetivos específicos. Depois, são detalhados o método do estudo exploratório (seção~\ref{met-exploratorio}), o método da modelagem (seção~\ref{met-modelagem}), o método orientado a provas de conceito (seção~\ref{met-poc}) e o método de desenvolvimento (seção~\ref{met-desenvolvimento}).
 
-A seção~\ref{met-analise} apresenta o planejamento da análise de resultados. As atividades e os cronogramas das duas etapas constam na seção~\ref{met-cronogramas}. A seção~\ref{met-resumo} encerra o capítulo com uma síntese dos métodos.
+O planejamento da análise de resultados ocupa a seção~\ref{met-analise}, que trata da seleção dos repositórios, da coleta dos registros e da apreciação dos pareceres por especialistas em segurança. As atividades e os cronogramas das duas etapas do trabalho estão na seção~\ref{met-cronogramas}, e a seção~\ref{met-resumo} encerra o capítulo com uma síntese.
 
 \section{Classificação da Pesquisa}
 \label{met-classificacao}
 
-% V10 (23 nov. 2026): a classificação, a abordagem e a natureza passaram a citar o capítulo de Silveira e Córdova (2009), conferido nas páginas 31, 33 e 35 do livro organizado por Gerhardt e Silveira. Gil (2002) fica com os objetivos e os procedimentos, que é o que o trecho enviado pela orientadora sustenta.
 Segundo \citeonline{silveira2009}, uma pesquisa pode ser classificada quanto à abordagem, à natureza, aos objetivos e aos procedimentos. A Tabela~\ref{tab-classificacao} resume a classificação deste trabalho, e as subseções seguintes justificam cada item.
 
 \begin{table}[H]
@@ -67,13 +61,13 @@ O terceiro procedimento é um estudo observacional transversal e descritivo. Nes
 
 O planejamento também adapta diretrizes de \citeonline{runeson2009} para condução e relato de estudos de caso em engenharia de software. O estudo é detalhado na seção~\ref{met-analise}.
 
-A Figura~\ref{fig-metodo-investigativo} apresenta o encadeamento dos três procedimentos, modelado em BPMN (\textit{Business Process Model and Notation}). A BPMN é uma notação gráfica para processos, semelhante a um fluxograma e independente do ambiente de implementação \cite{omgBpmn}. Na figura, o autor é o único participante do processo, e cada procedimento é delimitado por um grupo, elemento da notação que reúne atividades sem alterar o fluxo entre elas.
+A Figura~\ref{fig-metodo-investigativo} apresenta o encadeamento dos três procedimentos, modelado em BPMN (\textit{Business Process Model and Notation}). A BPMN é uma notação gráfica para processos, semelhante a um fluxograma e independente do ambiente de implementação \cite{omgBpmn}. Na figura, todas as atividades estão em uma única raia, pois são conduzidas pelo autor, e cada procedimento é delimitado por um grupo, elemento da notação que reúne atividades sem alterar o fluxo entre elas.
 
 \begin{figure}[H]
 \centering
 \caption{Método investigativo modelado em BPMN}
 \label{fig-metodo-investigativo}
-\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{figuras/fig01-metodo-investigativo.png}
+\includegraphics[width=\textwidth]{figuras/fig01-metodo-investigativo.pdf}
 \legend{Fonte: elaboração do autor. Ferramenta: draw.io.}
 \end{figure}
 
@@ -109,18 +103,26 @@ OE8, documentação dos achados & Redação da monografia e conservação dos re
 \section{Método do Estudo Exploratório}
 \label{met-exploratorio}
 
-% Seção mantida da v7, que foi escrita a partir da planilha "Levantamento Artigos TCC.xlsx" e das notas de 6 out. 2026. Os números são os da planilha.
-O estudo exploratório consistiu em pesquisa bibliográfica apoiada em um protocolo de busca e seleção. Uma planilha reúne o protocolo, as expressões de busca, os registros importados e a triagem preliminar. Esta seção descreve esse percurso e suas limitações.
+O estudo exploratório consistiu em pesquisa bibliográfica apoiada em um protocolo de busca e de seleção. Segundo \citeonline{kitchenham2007}, uma revisão sistemática da literatura em Engenharia de Software se organiza em três fases, que são o planejamento, a condução e o relato. Neste trabalho, essas fases orientaram o protocolo, mas o estudo não constitui uma revisão sistemática completa, porque a triagem foi feita por um único avaliador e não houve avaliação formal da qualidade dos estudos.
 
-Os registros avaliados foram importados em 11 de setembro de 2026 de três bases, que são a Web of Science, a IEEE Xplore e a Scopus. As expressões de busca combinaram três grupos de termos em inglês. O primeiro trata do modelo ou do propósito do sistema, o segundo trata de agentes, e o terceiro trata do domínio de aplicação. A expressão registrada na planilha para a Scopus e para a IEEE Xplore é apresentada a seguir.
+O protocolo foi apoiado por duas ferramentas, descritas na seção~\ref{st-tcc}. O Parsifal recebeu a expressão de busca e os registros importados das bases e serviu para identificar os duplicados. Uma planilha do Microsoft Excel recebeu os registros que restaram e reuniu o protocolo, a triagem e a seleção. O percurso teve cinco passos.
+
+\begin{itemize}
+    \item \textbf{Busca.} Aplicação da expressão de busca à IEEE Xplore, à Scopus e à Web of Science, em 10 de setembro de 2026, com os resultados ordenados por relevância;
+    \item \textbf{Importação.} Importação dos 100 primeiros resultados de cada base no Parsifal, num total de 300 registros;
+    \item \textbf{Filtragem.} Remoção de 60 registros com os filtros do Parsifal, entre eles o de duplicados, o que deixou 240 registros;
+    \item \textbf{Triagem.} Exportação dos 240 registros para a planilha e avaliação de cada um pelo título e pelo resumo, segundo os critérios da Tabela~\ref{tab-criterios}, e
+    \item \textbf{Seleção.} Classificação dos registros mantidos quanto à utilidade e leitura completa dos mais próximos da proposta, da qual resultaram os trabalhos relacionados.
+\end{itemize}
+
+A expressão de busca combinou três grupos de termos em inglês. O primeiro trata do modelo ou do propósito do sistema, o segundo trata de agentes, e o terceiro trata do domínio de aplicação. Os termos de um mesmo grupo foram ligados pelo operador \texttt{OR}, e os grupos, pelo operador \texttt{AND}. A mesma expressão foi aplicada às três bases e é apresentada a seguir.
 
 \begin{quote}
 \footnotesize\raggedright
 \texttt{("BDI" OR "belief-desire-intention" OR "peer-to-peer" OR "P2P" OR "decision support") AND ("software agent" OR "multi-agent" OR "multiagent" OR "agentic") AND ("governance" OR "auditing" OR "compliance" OR "security" OR "shadow AI" OR "citizen developer" OR "software quality")}
 \end{quote}
 
-% PENDENTE (registro incompleto, só o autor pode resolver): qual expressão e quais filtros geraram cada uma das três exportações de 11 set. 2026.
-A planilha apresenta contagens de etapas diferentes. A aba de buscas registra 979 resultados em quatro fontes, enquanto a de importação contém 240 registros de três bases. Não está documentado quais buscas e filtros deram origem a cada exportação. Por isso, a triagem considera apenas os 240 registros importados, avaliados individualmente segundo a Tabela~\ref{tab-criterios}.
+Na Scopus, no IEEE e na Web of Science, a busca foi restrita a textos em inglês, das áreas de computação e de engenharia, publicados de 2019 a 2027. Depois da filtragem no Parsifal, restaram 92 registros da Web of Science, 85 da IEEE Xplore e 63 da Scopus.
 
 \begin{table}[H]
 \centering
@@ -149,7 +151,6 @@ EC8 & Exclusão & Trata de ferramenta descontinuada, sem relevância histórica 
 \legend{Fonte: elaboração do autor, a partir do protocolo registrado na planilha de levantamento.}
 \end{table}
 
-% O autor confirmou, em 17 nov. 2026, que bastava ao registro cumprir um dos critérios de inclusão. PENDENTE: registrar essa regra na aba "Protocolo" da planilha.
 Os critérios de inclusão foram alternativos. Bastava cumprir um deles, e a planilha registra o critério aplicado a cada estudo mantido. Dos 38 registros incluídos, 33 atenderam ao IC1 e cinco ao IC2.
 
 O IC1 permitiu manter estudos conceituais sem avaliação experimental. É o caso de \citeonline{rousek2026}, que declara não realizar validação empírica, e de \citeonline{yan2025}, que deixa a experimentação para trabalhos futuros.
@@ -160,7 +161,7 @@ A triagem considerou o título e o resumo de cada registro e foi feita por um ú
 \centering
 \caption{Fluxo de identificação, triagem e seleção dos registros}
 \label{fig-triagem}
-\includegraphics[width=0.95\textwidth,height=0.72\textheight,keepaspectratio]{figuras/fig05-triagem-bibliografica.png}
+\includegraphics[width=0.95\textwidth,height=0.72\textheight,keepaspectratio]{figuras/fig05-triagem-bibliografica.pdf}
 \legend{Fonte: elaboração do autor, a partir da planilha de levantamento, com base em \citeonline{page2021}.}
 \end{figure}
 
@@ -168,28 +169,23 @@ A seleção dos trabalhos relacionados teve duas etapas. Primeiro, os 38 registr
 
 Dessa leitura resultaram os nove trabalhos discutidos na seção~\ref{rt-2-6}. Cinco vieram da categoria de prioridade, dois da fundamentação, um da complementar e um da reserva. Os demais registros mantidos permanecem como literatura de apoio.
 
-% PENDENTE: na planilha, os 38 registros ainda estão com status "Pendente". Registrar o status final de cada um e o motivo de os outros 29 não terem sido usados.
-Essa priorização tem um limite. A planilha ainda registra os 38 trabalhos com a situação pendente, e o motivo de cada um dos outros 29 não ter sido priorizado está descrito apenas em notas de trabalho. A seleção dos nove é, portanto, uma escolha dirigida pelo autor, orientada pela proximidade com a proposta, e não o resultado de uma etapa formal de avaliação de qualidade.
-
-As fontes complementares incluem normas e publicações técnicas da ISO, do IEEE, do NIST e da OWASP. Também incluem indicações da orientação e buscas dirigidas sobre temas como DevSecOps e redes P2P. Elas não passaram pelos critérios da Tabela~\ref{tab-criterios} nem integram a contagem da Figura~\ref{fig-triagem}.
+Além dos registros do protocolo, o trabalho usa fontes complementares. Elas incluem normas e publicações técnicas da ISO, do IEEE, do NIST e da OWASP, trabalhos indicados pela orientação e artigos encontrados em buscas dirigidas na internet, sobre temas como DevSecOps e redes P2P. Essas fontes não passaram pelos critérios da Tabela~\ref{tab-criterios} nem integram a contagem da Figura~\ref{fig-triagem}.
 
 A documentação oficial das ferramentas fundamenta o Capítulo~\ref{cap-suporte-tecnologico} e também não integra essa seleção. Como não há registro de aplicação de \textit{snowballing}, a técnica não é declarada como procedimento do estudo.
 
 \section{Método da Modelagem}
 \label{met-modelagem}
 
-% V8: três diagramas. O de atividades entrou por decisão do autor (23 nov. 2026), elaborado no draw.io.
 A modelagem da solução adota a UML como notação dos diagramas, e as ferramentas utilizadas são descritas na seção~\ref{st-modelagem}.
 
 A modelagem foi organizada em quatro atividades. Primeiro, as atividades de auditoria da seção~\ref{rt-2-1} foram atribuídas aos especialistas. Depois, elaborou-se o diagrama de componentes, com os agentes, suas ferramentas e os artefatos produzidos. A terceira atividade definiu o fluxo da auditoria no diagrama de atividades, incluindo as consultas P2P e a consolidação.
 
-Na quarta atividade, os diagramas passam por revisão com a orientação e serão atualizados a cada marco da prova de conceito. O diagrama de implantação da seção~\ref{st-docker} complementa essas vistas. A arquitetura alvo é apresentada no Capítulo~\ref{cap-proposta}.
+Na quarta atividade, os diagramas passam por revisão e serão atualizados a cada marco da prova de conceito. O diagrama de implantação da seção~\ref{st-docker} complementa essas vistas. A arquitetura alvo é apresentada no Capítulo~\ref{cap-proposta}.
 
 \section{Método Orientado a Provas de Conceito}
 \label{met-poc}
 
-% CONFIRMAR com a orientadora: o roteiro de cinco etapas corresponde à metodologia de Prasanna et al. (2021), a mesma fonte usada no TCC de André e Gabriel. Fonte conferida em 30 nov. 2026 (Crossref).
-Uma prova de conceito (PoC) permite examinar uma solução com os interessados antes de seu desenvolvimento pleno. Seu planejamento deve definir o problema, o valor da solução e o potencial da iniciativa \cite{prasanna2021}. Neste trabalho, será adotado o roteiro de cinco etapas indicado pela orientação, apresentado a seguir.
+Uma prova de conceito (PoC) permite examinar uma solução com os interessados antes de seu desenvolvimento pleno. Seu planejamento deve definir o problema, o valor da solução e o potencial da iniciativa \cite{prasanna2021}. Neste trabalho, será adotado o roteiro de cinco etapas, apresentado a seguir.
 
 \begin{itemize}
     \item \textbf{Problema e Objetivo.} Delimita-se o problema que a PoC investiga e o objetivo que ela deve cumprir;
@@ -199,19 +195,10 @@ Uma prova de conceito (PoC) permite examinar uma solução com os interessados a
     \item \textbf{Avaliação de Resultados e Aprendizados.} Verifica-se o funcionamento em relação aos critérios definidos e registram-se os aprendizados e os limites observados.
 \end{itemize}
 
-A Figura~\ref{fig-metodo-poc} apresenta esse roteiro aplicado a cada marco, com o retorno à construção quando os critérios de verificação não forem atendidos.
-
-\begin{figure}[H]
-\centering
-\caption{Método orientado a provas de conceito}
-\label{fig-metodo-poc}
-\includegraphics[width=0.9\textwidth,height=0.72\textheight,keepaspectratio]{figuras/fig02-metodo-poc.png}
-\legend{Fonte: elaboração do autor. Ferramenta: draw.io.}
-\end{figure}
+Esse roteiro será aplicado a cada marco, com o retorno à construção quando os critérios de verificação não forem atendidos.
 
 A PoC deste trabalho será construída de forma incremental, em marcos. Cada marco acrescentará uma capacidade ao anterior e passará pelas cinco etapas do roteiro. A Tabela~\ref{tab-marcos} apresenta os marcos previstos. Os marcos M0 a M4 usarão material sintético, preparado pelo autor, e só o marco M5 será aplicado a repositórios da Empresa A.
 
-% V8: marcos refeitos. Nenhum marco é apresentado como concluído. PENDENTE: atualizar a coluna "Situação" na data da entrega e ajustar a ordem ao que for combinado com a orientação.
 \begin{table}[H]
 \centering
 \caption{Marcos da prova de conceito}
@@ -246,22 +233,13 @@ O desenvolvimento combina dois métodos ágeis, o Scrum Solo e o Kanban. Segundo
 
 Segundo \citeonline{boeg2010}, o Kanban torna o trabalho visível em um quadro, no qual cada coluna representa um estágio do fluxo, e limita o número de itens em andamento em cada estágio, de modo que um item novo só é iniciado quando há capacidade disponível.
 
-Neste trabalho, os itens de trabalho de cada marco da PoC formarão uma lista ordenada de pendências. O desenvolvimento ocorrerá em \textit{sprints} curtas, e cada uma terminará com um incremento que possa ser executado e verificado. As reuniões de orientação cumprirão o papel de revisão do incremento. Um quadro Kanban, com as colunas A Fazer, Em Andamento, Em Revisão e Concluído, acompanhará os itens. A Figura~\ref{fig-scrum-solo} apresenta como as atividades do Scrum Solo e o quadro Kanban serão combinados neste trabalho.
-
-\begin{figure}[H]
-\centering
-\caption{Combinação do Scrum Solo com o quadro Kanban}
-\label{fig-scrum-solo}
-\includegraphics[width=\textwidth]{figuras/fig06-scrum-solo-kanban.png}
-\legend{Fonte: elaboração do autor, com base em \citeonline{pagotto2016} e \citeonline{boeg2010}.}
-\end{figure}
+Neste trabalho, os itens de trabalho de cada marco da PoC formarão uma lista ordenada de pendências. O desenvolvimento ocorrerá em \textit{sprints} curtas, e cada uma terminará com um incremento que possa ser executado e verificado. As reuniões de orientação cumprirão o papel de revisão do incremento. Um quadro Kanban, com as colunas A Fazer, Em Andamento, Em Revisão e Concluído, acompanhará os itens.
 
 Duas práticas apoiam a rastreabilidade do próprio desenvolvimento. O código, as regras do Auditor e os arquivos de configuração serão versionados com o Git, e cada incremento será associado a um \textit{commit}. Os serviços serão executados em contêineres definidos com o Docker Compose (seção~\ref{st-docker}), de modo que as versões das ferramentas fiquem registradas na configuração e o ambiente possa ser reproduzido em outra máquina.
 
 \section{Método de Análise de Resultados}
 \label{met-analise}
 
-% V9 (23 nov. 2026): seção reduzida de cerca de 2.200 para cerca de 750 palavras, na proporção dos TCCs de Adne e Gabriel e de André e Gabriel. O detalhamento anterior (reexecuções, desfechos dos julgamentos e análise dos comentários) foi guardado em TCC-fonte/revisao-v17 para a segunda etapa.
 A análise de resultados está planejada para a segunda etapa, por meio do estudo observacional transversal e descritivo da seção~\ref{met-procedimento}. Sua unidade será a auditoria de um \textit{commit} de repositório, com configurações identificadas das ferramentas, das regras e do modelo de linguagem.
 
 Cada auditoria terá uma execução principal. Seus resultados serão conservados e contabilizados mesmo em caso de falha ou execução parcial. Eventuais reexecuções serão registradas e apresentadas separadamente.
@@ -272,7 +250,6 @@ Cada auditoria terá uma execução principal. Seus resultados serão conservado
 O estudo transversal permite descrever a frequência de um fenômeno em uma população definida \cite{zangirolami2018}. Neste trabalho, os repositórios deverão ter uso autorizado pela Empresa A e conter código em linguagem coberta pelas ferramentas, isto é, Python, TypeScript, JavaScript ou PHP.
 
 A existência de documentação não será critério de seleção. Exigi-la excluiria automações de origem menos formal, descritas na seção~\ref{rt-2-2}. Quando faltar contexto documental, essa ausência será registrada no parecer como lacuna.
-% PENDENTE: [INSERIR NÚMERO DE REPOSITÓRIOS E PERÍODO DA COLETA]. Depende da autorização da Empresa A.
 
 \subsection{Coleta dos Registros}
 \label{met-coleta}
@@ -291,14 +268,12 @@ Se uma base externa não puder ser fixada, serão conservados a data da consulta
 Os pareceres serão apreciados por especialistas em segurança de software atuantes no mercado, conforme a seção~\ref{1-metodologia}. A participação será voluntária, mediante Termo de Consentimento Livre e Esclarecido (TCLE), proposto no Apêndice~\ref{ap-tcle}. Os participantes não terão integrado o desenvolvimento da solução e responderão de forma independente, sem conhecer as avaliações dos demais.
 
 Cada participante receberá o parecer na tela descrita na seção~\ref{st-nextjs}, acompanhado das evidências, consultas P2P, trechos documentais e regras aplicadas. Ele julgará a clareza, a coerência com as evidências e a fundamentação nas fontes, sem repetir a auditoria. O número e o perfil dos participantes e a distribuição dos pareceres serão definidos com a orientação.
-% PENDENTE: [INSERIR NÚMERO E PERFIL DOS ESPECIALISTAS]. Decidir com a orientação.
 
 O instrumento proposto no Apêndice~\ref{ap-instrumento} tem quatro partes. A primeira registra o perfil do especialista. A segunda reúne afirmações sobre clareza, coerência e fundamentação, avaliadas por grau de concordância em escala de cinco pontos, do tipo proposto por \citeonline{likert1932}.
 
 Na terceira parte, o especialista indica se a recomendação é adequada às evidências, com as opções sim, em parte e não. Pode também declarar que o material é insuficiente para julgar. A quarta parte contém três perguntas abertas, cujas respostas serão agrupadas por tema a partir dos critérios do instrumento.
 
 Antes da aplicação aos participantes, o instrumento será testado com um parecer do cenário sintético para verificar a compreensão das perguntas e a suficiência do material de leitura. Os ajustes serão registrados e a versão final será fixada antes da coleta.
-% PENDENTE: registrar a realização e os resultados desse teste somente depois de executá-lo.
 
 \subsection{Medidas e Tratamento dos Dados}
 \label{met-tratamento}
@@ -333,7 +308,6 @@ A taxa de acerto mencionada na seção~\ref{1-metodologia} será operacionalizad
 Essa medida expressa a avaliação da recomendação diante do material fornecido. Não mede a acurácia na detecção de vulnerabilidades, pois o especialista não utilizará um gabarito sobre cada repositório.
 
 Também será conferida a correspondência das classificações dos achados com as referências indicadas pelas ferramentas, como CWE e OWASP Top 10 \cite{cweAbout,owaspTop10}. As regras do Auditor serão confrontadas com suas fontes normativas, como a LGPD \cite{lgpd2018}. Essa conferência examina a coerência com as fontes, sem comprovar a existência de uma vulnerabilidade explorável.
-% PENDENTE (decisão com a orientação): manter "taxa de acerto" na introdução ou trocar pelo termo "adequação percebida".
 
 \subsection{Limitações do Estudo}
 \label{met-limitacoes}
@@ -346,12 +320,10 @@ Há também limitações técnicas. O Semgrep comunitário pode deixar de detect
 \label{met-cronogramas}
 
 Esta seção descreve as atividades da primeira e da segunda etapas do trabalho e os cronogramas associados.
-% Resolvido em 30 nov. 2026: os fluxos das duas etapas foram inseridos nas subseções abaixo.
 
 \subsection{Atividades da Primeira Etapa}
 \label{met-etapa1}
 \label{met-atividades-primeira-etapa}
-% O Capítulo 6 do modelo usa o rótulo acima.
 
 A Figura~\ref{fig-atividades-etapa1} apresenta o fluxo de atividades da primeira etapa, e a Tabela~\ref{tab-atividades1} detalha cada atividade, com sua situação e o insumo gerado.
 
@@ -359,11 +331,9 @@ A Figura~\ref{fig-atividades-etapa1} apresenta o fluxo de atividades da primeira
 \centering
 \caption{Fluxo de atividades da primeira etapa do trabalho}
 \label{fig-atividades-etapa1}
-\includegraphics[width=0.85\textwidth,height=0.72\textheight,keepaspectratio]{figuras/fig03-atividades-etapa1.png}
+\includegraphics[width=\textwidth]{figuras/fig03-atividades-etapa1.pdf}
 \legend{Fonte: elaboração do autor. Ferramenta: draw.io.}
 \end{figure}
-
-% PENDENTE: conferir a situação de cada atividade na data da entrega.
 
 \begin{table}[H]
 \centering
@@ -406,20 +376,19 @@ A Tabela~\ref{tab-cronograma1} apresenta o cronograma da primeira etapa, no segu
 \hline
 \textbf{Atividade} & \textbf{Ago} & \textbf{Set} & \textbf{Out} & \textbf{Nov} & \textbf{Dez} \\ \hline
 Definir o tema & X & & & & \\ \hline
-Realizar a pesquisa bibliográfica & X & X & X & & \\ \hline
-Contextualizar o trabalho & X & & & X & \\ \hline
-Escrever o referencial teórico & & X & X & X & \\ \hline
-Elaborar o suporte tecnológico & & X & X & X & \\ \hline
-Especificar a metodologia & & & X & X & \\ \hline
-Elaborar a proposta & & & X & X & X \\ \hline
-Iniciar a prova de conceito & & & & & X \\ \hline
-Registrar o estado do trabalho & & & & X & X \\ \hline
+Realizar a pesquisa bibliográfica & X &  &  & & \\ \hline
+Contextualizar o trabalho &  & X & &  & \\ \hline
+Escrever o referencial teórico & & X &  &  & \\ \hline
+Elaborar o suporte tecnológico & & X &  &  & \\ \hline
+Especificar a metodologia & & & X & & \\ \hline
+Elaborar a proposta & & & X &  &  \\ \hline
+Iniciar a prova de conceito & & & & X &  \\ \hline
+Registrar o estado do trabalho & & & &  & X \\ \hline
 Apresentar a proposta à banca & & & & & X \\ \hline
 \end{tabularx}
 \endgroup
 \legend{Fonte: elaboração do autor.}
 \end{table}
-% PENDENTE: conferir os meses com o que ocorreu de fato. A tabela parte da v7 e das datas dos arquivos do autor.
 
 \subsection{Atividades da Segunda Etapa}
 \label{met-etapa2}
@@ -430,10 +399,9 @@ A Figura~\ref{fig-atividades-etapa2} apresenta o fluxo de atividades da segunda 
 \centering
 \caption{Fluxo de atividades da segunda etapa do trabalho}
 \label{fig-atividades-etapa2}
-\includegraphics[width=0.85\textwidth,height=0.72\textheight,keepaspectratio]{figuras/fig04-atividades-etapa2.png}
+\includegraphics[width=\textwidth]{figuras/fig04-atividades-etapa2.pdf}
 \legend{Fonte: elaboração do autor. Ferramenta: draw.io.}
 \end{figure}
-
 
 \begin{table}[H]
 \centering
@@ -460,32 +428,31 @@ Apresentar o trabalho final & Defesa perante a banca examinadora & Apresentaçã
 \legend{Fonte: elaboração do autor.}
 \end{table}
 
-A Tabela~\ref{tab-cronograma2} apresenta o cronograma da segunda etapa, em meses contados a partir do início do semestre letivo.
+A Tabela~\ref{tab-cronograma2} apresenta o cronograma da segunda etapa, no primeiro semestre de 2027.
 
 \begin{table}[H]
 \centering
-\caption{Cronograma da segunda etapa do trabalho}
+\caption{Cronograma da segunda etapa do trabalho (2027)}
 \label{tab-cronograma2}
 \begingroup
 \footnotesize
 \SingleSpacing
 \renewcommand{\arraystretch}{1.15}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X*{4}{>{\centering\arraybackslash}p{1.2cm}}}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X*{5}{>{\centering\arraybackslash}p{1.0cm}}}
 \hline
-\textbf{Atividade} & \textbf{Mês 1} & \textbf{Mês 2} & \textbf{Mês 3} & \textbf{Mês 4} \\ \hline
-Corrigir os apontamentos da banca & X & & & \\ \hline
-Desenvolver a solução & X & X & & \\ \hline
-Atualizar os Capítulos~\ref{1-introducao} a~\ref{cap-proposta} & X & X & & \\ \hline
-Realizar as auditorias & & X & X & \\ \hline
-Conduzir a apreciação & & & X & \\ \hline
-Analisar os resultados & & & X & X \\ \hline
-Redigir a conclusão & & & X & X \\ \hline
-Apresentar o trabalho final & & & & X \\ \hline
+\textbf{Atividade} & \textbf{Mar} & \textbf{Abr} & \textbf{Mai} & \textbf{Jun} & \textbf{Jul} \\ \hline
+Corrigir os apontamentos da banca & X & & & & \\ \hline
+Desenvolver a solução & X &  & & & \\ \hline
+Atualizar os Capítulos~\ref{1-introducao} a~\ref{cap-proposta} &  & X & & & \\ \hline
+Realizar as auditorias & & X & & & \\ \hline
+Conduzir a apreciação & & & X & & \\ \hline
+Analisar os resultados & & & & X & \\ \hline
+Redigir a conclusão & & & & X & \\ \hline
+Apresentar o trabalho final & & & & & X \\ \hline
 \end{tabularx}
 \endgroup
 \legend{Fonte: elaboração do autor.}
 \end{table}
-% PENDENTE: trocar "Mês 1" a "Mês 4" pelos meses do semestre do TCC 2.
 
 \section{Resumo do Capítulo}
 \label{met-resumo}

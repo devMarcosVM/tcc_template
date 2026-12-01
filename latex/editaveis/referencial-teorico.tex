@@ -1,14 +1,7 @@
-% Capítulo 2, versão 8 (19 nov. 2026). Base: versão 7. Comentários "% V8" marcam o que mudou.
-% Capítulo 2, versão 7 (18 nov. 2026). Base: revisão 6, com as edições do autor de 17 e 18 nov. 2026.
-% Comentários "% V7" marcam o que mudou nesta versão.
-% Capítulo 2, versão 6 (16 nov. 2026).
-% "% V6" marca o que mudou em relação à versão 5. Os detalhes da solução foram reduzidos aqui e ficam no Capítulo 5.
-% As descrições dos nove trabalhos relacionados foram conferidas nos PDFs da pasta TCC-fonte em 16 nov. 2026.
 
 \chapter{Referencial Teórico}
 \label{cap-referencial-teorico}
 
-% V7: parágrafo de abertura escrito pela orientadora e ajustado pelo autor. As remissões usam "Seção" com maiúscula, como no restante do trabalho.
 Com foco em segurança de software e ênfase em auditoria, o capítulo começa apresentando a auditoria de repositórios de software (seção~\ref{rt-2-1}), cobrindo, dentre outros tópicos, aspectos de qualidade e DevSecOps. Na sequência, e como uma reflexão sobre as práticas de mercado nessa área, há menção à diversidade das automações, às plataformas \textit{low-code/no-code} e à \textit{Shadow AI} (seção~\ref{rt-2-2}), entendida como o uso de diferentes ferramentas de inteligência artificial por funcionários de uma empresa sem o conhecimento, a aprovação ou o controle dessa empresa. 
 
 O paradigma de Sistemas Multiagentes é abordado na seção~\ref{rt-2-3}, considerando, dentre outros pontos, a comunicação e a cooperação entre agentes (seção~\ref{rt-2-4}). Há um olhar ainda para governança e apoio à decisão (seção~\ref{rt-2-5}) e para os trabalhos relacionados, comparados à proposta deste trabalho (seção~\ref{rt-2-6}). Por fim, a seção~\ref{rt-resumo} resume o capítulo.
@@ -18,21 +11,15 @@ O paradigma de Sistemas Multiagentes é abordado na seção~\ref{rt-2-3}, consid
 
 Segundo a norma IEEE 1028 \cite{ieee1028}, uma auditoria de software é uma avaliação independente da conformidade de produtos e processos de software com os critérios aplicáveis, como normas, planos e procedimentos. Um repositório reúne o código de uma solução e os artefatos que o acompanham, como dependências, arquivos de configuração e documentação. Com base nessa definição, este trabalho chama de auditoria de repositório a avaliação de uma versão identificada desses artefatos em relação a critérios de qualidade e de segurança.
 
-% V6: parágrafo novo. Evita apresentar a separação entre agentes como independência de auditoria.
-% V7: conferido na ISO 19011:2026 (4. ed.), item 4.6, p. 6, na amostra pública enviada pelo autor.
 A independência mencionada na definição refere-se à relação entre quem avalia e o que é avaliado. A ISO 19011 a trata como um princípio da auditoria, base da imparcialidade e da objetividade das conclusões, e recomenda que os auditores sejam independentes da atividade auditada sempre que possível \cite[item 4.6]{iso19011}. Por isso, a solução proposta neste trabalho é entendida como apoio à auditoria, que organiza achados e evidências para o exame de um responsável humano, e não como uma auditoria independente.
 
-% V4: o termo "achado candidato" saiu. Ele não estava na lista de termos da seção e não tinha fonte.
-% V7: redação do autor ("dois conceitos"), com os itens da ISO 19011:2026 conferidos no texto da norma. A frase sobre a analogia foi mantida, pois a norma trata de sistemas de gestão.
-% V4: Oliveira (2026), indicada pela orientadora, foi conferida (seção 4.6, p. 43-44 da monografia; a seção 4.1, p. 38, também define o termo).
 Dois conceitos da literatura de auditoria descrevem o que esse exame produz, que são as evidências e os achados. Evidências são registros, declarações de fatos ou outras informações pertinentes aos critérios da auditoria e que podem ser verificadas \cite[item 3.10]{iso19011}. Achados são os resultados da avaliação dessas evidências em relação aos critérios \cite[item 3.11]{iso19011}. A norma trata de auditorias de sistemas de gestão, e os dois conceitos são adotados aqui por analogia.
 
 Em segurança de software, o termo achado tem um uso mais amplo. O \textit{Static Analysis Results Interchange Format} (SARIF), padrão da OASIS para a saída de ferramentas de análise estática, denomina resultado um item reportado que descreve uma condição presente em um artefato. Nesse padrão, uma regra de análise é um critério específico de correção verificado por uma ferramenta \cite{sarif210}.
 
 Na monografia de \citeonline{oliveira2026}, achado designa qualquer ocorrência reportada automaticamente por uma ferramenta de análise. Este trabalho adota esse uso. O relatório da ferramenta e o trecho de código apontado constituem as evidências que permitem conferir a ocorrência. Como a autora observa sobre os \textit{security hotspots}, um achado não equivale a uma vulnerabilidade confirmada e exige revisão \cite{oliveira2026}.
 
-% V7: item 3.12 da ISO 19011:2026, conferido no texto da norma. A abertura mudou porque o parágrafo anterior passou a apresentar dois conceitos.
-A norma define ainda a conclusão da auditoria, isto é, o resultado obtido depois de considerados os objetivos da auditoria e todos os achados \cite[item 3.12]{iso19011}. % V5: a introdução final define o parecer como uma recomendação.
+A norma define ainda a conclusão da auditoria, isto é, o resultado obtido depois de considerados os objetivos da auditoria e todos os achados \cite[item 3.12]{iso19011}.
 Neste trabalho, o documento que registra essa conclusão é chamado de parecer. Ele traz uma recomendação sobre a versão examinada e indica as evidências que a sustentam.
 
 As subseções seguintes apresentam as atividades de uma auditoria de repositório. A última relaciona essas atividades à prática DevSecOps e ao uso que este trabalho faz delas.
@@ -53,9 +40,8 @@ A segunda atividade procura problemas de segurança no código. O \textit{Secure
 
 Essa análise pode ser estática ou dinâmica. A análise estática examina o código como está escrito, sem depender de sua execução. A dinâmica se baseia na execução do programa \cite{blackIr8397}.
 
-Os achados da análise estática precisam ser examinados antes de sustentar uma conclusão. Em entrevistas com 20 desenvolvedores, \citeonline{johnson2013} identificaram os falsos positivos e a forma de apresentação dos alertas entre as barreiras ao uso dessas ferramentas. % V8: a frase final saiu, pois repetia o fim do parágrafo sobre achados na Seção 2.1.
+Os achados da análise estática precisam ser examinados antes de sustentar uma conclusão. Em entrevistas com 20 desenvolvedores, \citeonline{johnson2013} identificaram os falsos positivos e a forma de apresentação dos alertas entre as barreiras ao uso dessas ferramentas.
 
-% V5: a introdução final prevê confrontar os achados com boas práticas da comunidade de segurança. As duas fontes foram conferidas em 16 nov. 2026.
 Os achados de segurança costumam ser classificados por referências mantidas pela comunidade. A \textit{Common Weakness Enumeration} (CWE) é uma lista de fraquezas comuns de software e de hardware. Uma fraqueza é uma condição que, em certas circunstâncias, pode contribuir para a introdução de vulnerabilidades \cite{cweAbout}. O OWASP Top 10, em sua edição de 2025, agrupa 248 dessas fraquezas em dez categorias de risco para aplicações \cite{owaspTop10}. Neste trabalho, essas referências servem para confrontar os achados documentados, isto é, para verificar se a classificação registrada no parecer corresponde à fonte que a ferramenta indica.
 
 A terceira atividade trata dos componentes de terceiros. As ferramentas de análise de composição de software (\textit{Software Composition Analysis}, SCA) ajudam a identificar as bibliotecas e os pacotes que o software utiliza e a apontar os que estão desatualizados ou têm vulnerabilidades conhecidas. Como uma nova vulnerabilidade pode ser divulgada a qualquer momento, os componentes precisam ser acompanhados continuamente \cite{blackIr8397}. Na edição de 2025 do OWASP Top 10, a categoria A03:2025, \textit{Software Supply Chain Failures}, amplia a antiga categoria de componentes vulneráveis e passa a abranger as falhas na cadeia de suprimentos de software \cite{owaspTop10}.
@@ -69,18 +55,15 @@ A literatura registra dificuldades nessa integração. Em uma revisão sistemát
 
 Entre eles estão a configuração das ferramentas, sua integração às esteiras e a revisão manual de falsos positivos, que consome tempo e pode atrasar entregas. A demora das varreduras também dificulta examinar cada pequena alteração. A análise dinâmica exige, ainda, a aplicação em execução e preparação manual. Diante dessas dificuldades, \citeonline{rajapakse2022} indicam a automação das práticas de segurança como direção de pesquisa para ciclos rápidos de entrega.
 
-% V4: frase ajustada ao que o artigo registra (questão Q13, sobre desafios de desenvolvimento seguro; 28,4% e 14,8% das respostas).
 Em uma pesquisa com 88 profissionais de organizações brasileiras, \citeonline{canedo2026} registram, entre os desafios do desenvolvimento seguro, as vulnerabilidades no código e em bibliotecas externas e a automação limitada das análises de segurança.
 
 O trabalho de \citeonline{zuev2025} aproxima essas análises do apoio à decisão. Seu módulo reúne relatórios de análises estática e dinâmica para orientar a avaliação da segurança do código. Os autores relacionam o grande volume de dados à possibilidade de erros humanos e relatam uma análise mais eficiente das vulnerabilidades em um experimento com cerca de 100 varreduras.
 
-% V4: fonte indicada pela orientadora, conferida no texto do artigo. O trabalho é conceitual.
 Outra contribuição é a de \citeonline{carvalho2026}, sobre agentes autônomos de inteligência artificial em esteiras DevSecOps. Os autores defendem que os registros de vulnerabilidade conservem a origem, a versão da ferramenta, o \textit{commit} e a evidência reproduzível. A aceitação dos riscos permanece com uma pessoa ou instância identificável. O trabalho é conceitual e reconhece a necessidade de validação empírica.
 
-% V6: fechamento reescrito para explicitar a cadeia achado, evidência, contexto documental, conclusão do especialista e parecer.
 Neste trabalho, a auditoria de repositório reúne essas atividades, e seus termos formam uma cadeia. As ferramentas produzem achados de qualidade, de segurança e de dependências, e as evidências permitem conferi-los. Falta, porém, saber o que cada achado significa para a organização. Na metodologia de avaliação de riscos da OWASP, o impacto para o negócio é, em última análise, o fator mais importante \cite{owaspRiskRating}. Por isso, a proposta acrescenta aos achados o contexto documental, isto é, as informações registradas sobre a finalidade e a criticidade do componente examinado.
 
-Um exemplo ilustra essa relação. % V8: frase encurtada, pois repetia a definição de evidência.
+Um exemplo ilustra essa relação.
 Quando uma ferramenta aponta uma vulnerabilidade em um componente, o achado pode ser conferido pelo relatório e pelo trecho de código. Se os documentos informam que o componente trata dados pessoais, essa informação acrescenta contexto à análise de seu impacto. O parecer reúne esses elementos para apoiar a decisão do responsável humano. A Figura~\ref{fig-cadeia-auditoria} resume essa cadeia.
 
 \begin{figure}[H]
@@ -91,42 +74,33 @@ Quando uma ferramenta aponta uma vulnerabilidade em um componente, o achado pode
 \legend{Fonte: elaboração do autor, com base na ISO 19011 \cite{iso19011} e em \citeonline{oliveira2026}.}
 \end{figure}
 
-
 \section{Diversidade das Automações, \textit{Low-code/No-code} e \textit{Shadow AI}}
 \label{rt-2-2}
 
 O contexto documental importa ainda mais quando as automações têm origens diferentes. O desenvolvimento pode envolver profissionais de software e usuários de outras áreas da organização. As plataformas \textit{low-code/no-code} (LCNC) reduzem a necessidade de programação manual e ampliam a participação desses usuários, prática associada ao \textit{citizen development}. Essa adoção traz benefícios e desafios organizacionais e técnicos, incluindo questões de segurança e governança \cite{ajimati2025}.
 
-Outro fator é a \textit{Shadow AI}, isto é, o uso de inteligência artificial fora das estruturas de governança aprovadas pela organização. Esse uso envolve questões de privacidade dos dados e de responsabilidade sobre a tecnologia \cite{silic2025}. % A atribuição específica de Shadow AI a Canedo et al. depende de localização no texto integral. A fonte permanece na seção 2.1.3 para os desafios conferidos.
+Outro fator é a \textit{Shadow AI}, isto é, o uso de inteligência artificial fora das estruturas de governança aprovadas pela organização. Esse uso envolve questões de privacidade dos dados e de responsabilidade sobre a tecnologia \cite{silic2025}.
 
 O desenvolvimento por usuários de negócio e o uso não autorizado de IA são fenômenos distintos, e a ocorrência de cada um precisa ser identificada nos registros da organização. Neste trabalho, a presença dessas práticas no portfólio da Empresa A será caracterizada com base nos registros institucionais disponíveis. Qualquer que seja a origem de uma automação, interpretar seus achados exige conhecer a finalidade do componente, e essa necessidade motiva o agente de Requisitos e Documentação, apresentado na próxima seção.
 
 \section{Sistemas Multiagentes}
 \label{rt-2-3}
 
-A auditoria de repositório envolve atividades distintas, e cada uma pede um tipo de conhecimento. Segundo \citeonline{dorri2018}, os sistemas multiagentes resolvem problemas complexos ao dividi-los em tarefas menores, atribuídas a entidades autônomas, os agentes. Essa divisão permite distribuir as atividades da auditoria entre participantes especializados. Esta seção define agente e sistema multiagente, discute a organização semi-centralizada adotada, apresenta um modelo usado nos trabalhos relacionados e delimita o papel do modelo de linguagem na proposta. % V8: a abertura passou a anunciar a discussão sobre organização semi-centralizada.
+A auditoria de repositório envolve atividades distintas, e cada uma pede um tipo de conhecimento. Segundo \citeonline{dorri2018}, os sistemas multiagentes resolvem problemas complexos ao dividi-los em tarefas menores, atribuídas a entidades autônomas, os agentes. Essa divisão permite distribuir as atividades da auditoria entre participantes especializados. Esta seção define agente e sistema multiagente, discute a organização semi-centralizada adotada, apresenta um modelo usado nos trabalhos relacionados e delimita o papel do modelo de linguagem na proposta.
 
 \subsection{Agentes de software e responsabilidades}
 \label{rt-2-3-1}
 
 Um agente de software pode ser caracterizado por autonomia, capacidade de interação social, reação às mudanças percebidas e iniciativa orientada a objetivos \cite{wooldridge1995}. Um sistema multiagente (SMA) reúne agentes que atuam e interagem em um ambiente para alcançar objetivos individuais ou coletivos \cite{wooldridge2009,lazarin2025}. Essas interações podem envolver cooperação, coordenação e negociação \cite{wooldridge2009}.
 
-% V5: Wang et al. foi conferido na versão arXiv (2505.07176v2), aceita pelo IEEE TCCN. O artigo é a revisão "Internet of Agents".
-% A grafia "semi-centralizada" segue a introdução final.
 Os sistemas multiagentes são associados a cenários distribuídos. Em uma revisão sobre a interconexão de agentes, \citeonline{wang2026} observam que as implantações reais envolvem agentes distribuídos em muitos dispositivos e locais. Os autores descrevem arquiteturas híbridas, nas quais conexões P2P entre agentes convivem com agentes que concentram o registro, a descoberta e a intermediação. Eles associam os sistemas multiagentes tradicionais a uma orquestração centralizada ou semi-centralizada.
 
-% V7: redação do autor. Moro et al. (2003) saiu deste parágrafo. Só o resumo foi lido, e a fonte não sustentava mais do que "promissora".
-% CONFERIR: Flores (2005), seção 2.3, p. 17-18, sustenta os tipos de rede. Confira se a definição geral de P2P (primeira frase após a abertura) está na monografia e indique a página.
-% Moro (2003) e Flores (2005) não são usados para afirmar preferência geral por controle semi-centralizado.
 Essa distribuição pede uma arquitetura compatível. Segundo \citeonline{flores2005}, em uma rede \textit{peer-to-peer} (P2P), os participantes têm papéis equivalentes, comunicam-se diretamente e podem fornecer e consumir recursos. O autor distingue organizações descentralizadas e semi-centralizadas. Nas primeiras, não há ponto central e os nós têm a mesma importância. Nas segundas, um ou alguns nós concentram informações de controle.
 
 A arquitetura híbrida descrita por \citeonline{wang2026} se aproxima do segundo arranjo. Ela combina conexões diretas entre agentes com funções concentradas de registro e intermediação. Esta proposta adota a organização semi-centralizada, detalhada no Capítulo~\ref{cap-proposta}.
 
-
-% V6: fechamento reduzido. Os papéis de cada agente ficam no Capítulo 5.
 A distribuição de funções entre agentes também é tratada na literatura como medida de segurança. \citeonline{mosciatti2026} adotam a separação de deveres como princípio de projeto. Nenhum agente reúne o contexto completo da tarefa, todas as credenciais e o acesso irrestrito às ferramentas. Trata-se de uma separação de responsabilidades dentro do sistema, que limita o efeito de um comportamento indevido. Ela não equivale à independência de auditoria discutida na seção~\ref{rt-2-1}.
 
-% V8: o Orquestrador entrou na frase, para ficar coerente com a Seção 2.4.2 e com o diagrama do Capítulo 5. Confirme com a orientadora.
 Nesta proposta, o agente de Qualidade examinará as métricas e as ocorrências relacionadas à qualidade do código, enquanto o de Segurança tratará dos achados no código e nas dependências. As consultas P2P permitirão compartilhar informações entre os especialistas, com apoio do contexto fornecido pelo agente de Requisitos e Documentação.
 
 A distribuição das tarefas caberá ao Orquestrador, e a consolidação das conclusões em um parecer, ao Agente Auditor, que exercerá o controle semi-centralizado. Essas responsabilidades são detalhadas no Capítulo~\ref{cap-proposta}.
@@ -145,8 +119,6 @@ Esta proposta aproveita dessa literatura a especialização dos agentes e a cons
 
 Um modelo de linguagem pode servir a um agente como recurso para interpretar textos. No trabalho de \citeonline{yesil2026}, modelos de linguagem extraem informações dos documentos, e a decisão de autorização fica em uma camada de regras explícitas. Interpretar o conteúdo e decidir são, portanto, funções separadas.
 
-% V6: fechamento reduzido. Os campos das respostas e as regras de associação ficam na Seção 5.6.
-% V8: o limite reconhecido pelos autores ficou explícito (Yesil et al., seção sobre a separação entre planos e LLM).
 Essa separação tem limites. No trabalho de \citeonline{yesil2026}, uma consulta maliciosa pode influenciar a extração feita pelo modelo, embora não altere as regras de decisão. Documentos também são entradas externas e podem conter trechos interpretados como instruções pelo modelo. Esse risco é conhecido como injeção indireta de \textit{prompt} \cite{owaspLlm01}.
 
 Para reduzi-lo, a OWASP recomenda identificar e separar o conteúdo externo, validar a saída por código determinístico e restringir os privilégios do modelo ao mínimo necessário \cite{owaspLlm01}.
@@ -172,8 +144,7 @@ A representação da mensagem e o seu transporte são aspectos distintos. \citeo
 \subsection{Interações P2P e reavaliação das conclusões}
 \label{rt-2-4-2}
 
-% V4: sem ponto e vírgula. O transporte fica para o Cap. 3.
-Segundo \citeonline{flores2005}, em uma rede P2P os participantes se comunicam diretamente, e cada um pode fornecer e consumir recursos (seção~\ref{rt-2-3-1}). Neste trabalho, o recurso trocado é uma informação, e a comunicação P2P toma a forma de uma pergunta e de uma resposta entre agentes especialistas. Uma pergunta do agente de Segurança pode ser dirigida ao de Qualidade ou ao de Requisitos e Documentação, e a resposta retorna ao solicitante. % V7: conteúdo do autor (SPADE, XMPP e papéis do Orquestrador e do Auditor), sem o ponto e vírgula.
+Segundo \citeonline{flores2005}, em uma rede P2P os participantes se comunicam diretamente, e cada um pode fornecer e consumir recursos (seção~\ref{rt-2-3-1}). Neste trabalho, o recurso trocado é uma informação, e a comunicação P2P toma a forma de uma pergunta e de uma resposta entre agentes especialistas. Uma pergunta do agente de Segurança pode ser dirigida ao de Qualidade ou ao de Requisitos e Documentação, e a resposta retorna ao solicitante.
 
 A comunicação direta entre agentes não exige uma rede sem intermediários. As arquiteturas híbridas combinam conexões P2P com funções concentradas de registro, descoberta e intermediação \cite{wang2026}. Aqui, P2P designa a interação lógica entre os especialistas. O transporte usa SPADE sobre XMPP, com um servidor de mensagens \cite{spadeDocs,rfc6120}, conforme o Capítulo~\ref{cap-suporte-tecnologico}.
 
@@ -195,8 +166,6 @@ As conclusões dos agentes só apoiam uma decisão se forem consolidadas por cri
 \subsection{Governança de segurança de software, políticas e regras}
 \label{rt-2-5-1}
 
-% V5: subseção ampliada para sustentar o Objetivo Específico 6 (insumos de Governança de Software em Segurança).
-% As três fontes novas foram conferidas em 16 nov. 2026. Veja o banco de citações.
 A governança de segurança define como uma organização estabelece, comunica e acompanha sua estratégia e suas políticas de gestão de riscos. No \textit{Cybersecurity Framework} 2.0, do NIST, a função Governar orienta as demais funções conforme a missão da organização. Entre seus resultados esperados está a compreensão dos requisitos legais, regulatórios e contratuais aplicáveis \cite{nistCsf2}.
 
 Para sistemas de inteligência artificial, o NIST publicou o AI RMF 1.0, de adoção voluntária. Ele organiza a gestão de riscos nas funções Governar, Mapear, Medir e Gerenciar, sendo Governar transversal às demais \cite{nistAiRmf}. Na proposta, esse referencial também abrange o uso do modelo de linguagem na interpretação documental.
@@ -216,7 +185,6 @@ Nesta proposta, os insumos de governança serão traduzidos em regras versionada
 
 O apoio à decisão organiza informações e critérios para que o responsável decida com base em material que pode ser examinado. No trabalho de \citeonline{zuev2025}, a coleta dos resultados, seu processamento e a recomendação ao usuário são etapas separadas, e varreduras malsucedidas ou em número insuficiente limitam o que se pode concluir.
 
-% V6: as categorias de recomendação saíram daqui e ficam na Seção 5.7.
 Neste trabalho, o parecer reunirá os achados, as conclusões dos especialistas, o contexto documental e as regras aplicadas. O Agente Auditor consolidará esses elementos por regras explícitas e registrará uma recomendação centrada em segurança. O parecer também sinalizará pontos de atenção, isto é, achados que uma regra indica para exame prioritário, e lacunas, isto é, informações que uma regra exige e que não foram encontradas.
 
 A recomendação não é uma decisão. Ela não aprova nem impede, de forma automática, a entrega de uma automação. A decisão cabe ao responsável humano, e o parecer identificará as situações que precisam ser encaminhadas a ele. 
@@ -224,7 +192,6 @@ A recomendação não é uma decisão. Ela não aprova nem impede, de forma auto
 \subsection{Explicabilidade, rastreabilidade e revisão humana}
 \label{rt-2-5-3}
 
-% V5: a introdução final anuncia explicabilidade, rastreabilidade e revisão humana no Cap. 2. Phillips et al. foi conferido (NISTIR 8312, seção 2, p. 2-5).
 Um parecer só pode ser revisado se for possível entender como ele foi produzido. \citeonline{phillips2021} propõem quatro princípios para sistemas de inteligência artificial explicáveis. O sistema deve fornecer evidências ou razões para suas saídas, e essas explicações devem ser compreensíveis para quem as recebe e refletir corretamente o processo que gerou a saída. Além disso, o sistema deve operar apenas nas condições para as quais foi projetado. Os autores distinguem a exatidão da explicação da exatidão da decisão, de modo que uma explicação fiel não torna a decisão correta.
 
 A rastreabilidade sustenta essa explicação. A proveniência é a informação sobre as entidades, as atividades e as pessoas envolvidas na produção de um dado, e pode ser usada para avaliar sua qualidade, confiabilidade ou credibilidade \cite{groth2013}. O modelo de dados PROV-DM representa essa informação por entidades, atividades e agentes, e por relações como a derivação de uma entidade a partir de outra e a responsabilidade de um agente por uma entidade \cite{moreauProvDm2013}. A organização de tarefas, a vinculação às fontes e o registro da execução também são discutidos em propostas de fluxos governáveis e auditáveis \cite{rousek2026}.
@@ -238,9 +205,6 @@ A explicabilidade será tratada neste trabalho como rastreabilidade estrutural. 
 \section{Trabalhos Relacionados}
 \label{rt-2-6}
 
-% V8: seção enxuta. Os trabalhos já usados nas seções anteriores não são descritos de novo. Ficam só o método e a avaliação de cada um, a tabela e o posicionamento.
-% V8: as subseções 2.6.1 a 2.6.5 saíram. Se outro capítulo usa \ref para os rótulos rt-2-6-1 a rt-2-6-5, troque por rt-2-6.
-% V8: confira se o Capítulo 4 descreve a pesquisa bibliográfica. A versão 7 apontava para uma seção inexistente ("Seção ??").
 Esta seção compara com a proposta nove trabalhos identificados na pesquisa bibliográfica descrita no Capítulo~\ref{cap-metodologia}, vários deles já usados nas seções anteriores. A comparação considera como cada trabalho organiza agentes e comunicação, como consolida resultados, que registros conserva e que avaliação relata. A proximidade temática não significa equivalência de domínio, de método ou de resultado.
 
 Dois trabalhos tratam da passagem dos resultados de ferramentas para uma decisão. O módulo de \citeonline{zuev2025}, apresentado na seção~\ref{rt-2-1-3}, calcula indicadores e aplica regras sobre os relatórios das análises. O artigo não descreve uma arquitetura de agentes. Seu experimento, com cerca de 100 varreduras, ilustra o funcionamento do módulo, sem relatar o julgamento de especialistas sobre as recomendações.
@@ -255,7 +219,6 @@ O GateLens, de \citeonline{khoee2026}, analisa dados de \textit{releases} de sof
 \legend{Fonte: \citeonline[p.~4]{khoee2026}, sob licença CC BY 4.0.}
 \end{figure}
 
-
 Outros três trabalhos distribuem tarefas entre agentes especializados. Em \citeonline{yesil2026}, um orquestrador coordena as verificações textuais e visuais, e um agente de decisão combina os resultados por disjunção lógica. A avaliação utiliza 167 pôsteres de seis instituições. No fluxo apresentado na Figura~\ref{fig-yesil2026}, as mensagens FIPA-ACL passam pelo orquestrador, sem consultas diretas entre os especialistas para rever suas conclusões.
 
 Em \citeonline{mosciatti2026}, agentes separados cuidam da obtenção de acesso, da execução e da validação, com memória, permissões e ferramentas isoladas. O protótipo de rotação de senhas foi avaliado em 12 aplicações. Os registros de execução e das ações dos agentes são conservados por meio do Laminar.
@@ -269,7 +232,6 @@ Em \citeonline{mosciatti2026}, agentes separados cuidam da obtenção de acesso,
 \includegraphics[width=0.85\textwidth]{figuras/yesil2026-arquitetura.png}
 \legend{Fonte: \citeonline{yesil2026}, sob licença CC BY-NC 4.0.}
 \end{figure}
-
 
 Quatro trabalhos tratam de regras e registros. \citeonline{ait2025} e \citeonline{yan2025} representam políticas, normas e sanções de forma explícita. Ambos deixam a avaliação ou a experimentação para trabalhos futuros.
 
@@ -313,7 +275,5 @@ Essa observação delimita o que a proposta examina. Na auditoria de repositóri
 \label{rt-resumo}
 
 A auditoria de repositório avalia uma versão identificada do código e de seus artefatos. Suas atividades produzem achados de qualidade, de segurança e de dependências, e as evidências permitem conferi-los. O contexto documental ajuda a interpretar o que cada achado significa para a organização. Cada agente especialista registra sua interpretação em uma conclusão, e o parecer reúne essas conclusões para apoiar a decisão do responsável humano. Esse apoio não constitui uma auditoria independente no sentido das normas.
-% V8: "conclusão do especialista" não era termo apresentado na Seção 2.1.
 
 Os sistemas multiagentes distribuem essas atividades entre especialistas, que trocam informações por comunicação P2P. Um modelo de linguagem apoia apenas a obtenção do contexto documental. No controle semi-centralizado, o Agente Auditor reúne as conclusões dos especialistas e as consolida por regras derivadas de insumos de governança. Os registros de proveniência permitem explicar e revisar como cada parecer foi produzido. As tecnologias que materializam esses elementos são descritas no Capítulo~\ref{cap-suporte-tecnologico}, os procedimentos de coleta e análise, no Capítulo~\ref{cap-metodologia}, e os papéis, os fluxos e as regras da solução, no Capítulo~\ref{cap-proposta}.
-% V8: a frase sobre o controle semi-centralizado foi ajustada à Seção 2.3.1. (comentário movido para linha própria em 30 nov. 2026, pois escondia o fim do parágrafo)
