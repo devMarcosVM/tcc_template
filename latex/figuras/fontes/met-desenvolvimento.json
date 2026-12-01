@@ -1,0 +1,268 @@
+{
+  "title": "Desenvolver e verificar uma tarefa",
+  "nodes": {
+    "s": {
+      "text": "Início",
+      "x": 70,
+      "y": 135,
+      "w": 30,
+      "h": 30,
+      "kind": "start"
+    },
+    "pick": {
+      "text": "Selecionar a próxima\ntarefa disponível",
+      "x": 155,
+      "y": 117,
+      "w": 210,
+      "h": 66,
+      "kind": "task"
+    },
+    "dev": {
+      "text": "Implementar a tarefa",
+      "x": 445,
+      "y": 117,
+      "w": 210,
+      "h": 66,
+      "kind": "task"
+    },
+    "test": {
+      "text": "Verificar o critério\nde conclusão",
+      "x": 745,
+      "y": 117,
+      "w": 200,
+      "h": 66,
+      "kind": "task"
+    },
+    "g": {
+      "text": "Critério atendido?",
+      "x": 822,
+      "y": 314,
+      "w": 46,
+      "h": 46,
+      "kind": "xor"
+    },
+    "done": {
+      "text": "Registrar evidências\ne concluir a tarefa",
+      "x": 435,
+      "y": 304,
+      "w": 240,
+      "h": 66,
+      "kind": "task"
+    },
+    "end": {
+      "text": "Tarefa\nconcluída",
+      "x": 175,
+      "y": 322,
+      "w": 30,
+      "h": 30,
+      "kind": "end"
+    },
+    "task": {
+      "text": "Tarefa priorizada\ne critério de conclusão",
+      "x": 155,
+      "y": 220,
+      "w": 210,
+      "h": 60,
+      "kind": "data"
+    },
+    "rec": {
+      "text": "Commit e resultado\nda verificação",
+      "x": 450,
+      "y": 440,
+      "w": 210,
+      "h": 60,
+      "kind": "data"
+    }
+  },
+  "edges": [
+    {
+      "a": "s",
+      "b": "pick",
+      "ap": "r",
+      "bp": "l",
+      "pts": [
+        [
+          100,
+          150.0
+        ],
+        [
+          155,
+          150.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "pick",
+      "b": "dev",
+      "ap": "r",
+      "bp": "l",
+      "pts": [
+        [
+          365,
+          150.0
+        ],
+        [
+          445,
+          150.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "dev",
+      "b": "test",
+      "ap": "r",
+      "bp": "l",
+      "pts": [
+        [
+          655,
+          150.0
+        ],
+        [
+          745,
+          150.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "test",
+      "b": "g",
+      "ap": "b",
+      "bp": "t",
+      "pts": [
+        [
+          845.0,
+          183
+        ],
+        [
+          845.0,
+          314
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "g",
+      "b": "done",
+      "ap": "l",
+      "bp": "r",
+      "pts": [
+        [
+          822,
+          337.0
+        ],
+        [
+          675,
+          337.0
+        ]
+      ],
+      "label": "Sim",
+      "lp": [
+        734,
+        325
+      ],
+      "data": false
+    },
+    {
+      "a": "done",
+      "b": "end",
+      "ap": "l",
+      "bp": "r",
+      "pts": [
+        [
+          435,
+          337.0
+        ],
+        [
+          205,
+          337.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "g",
+      "b": "dev",
+      "ap": "r",
+      "bp": "t",
+      "pts": [
+        [
+          868,
+          337.0
+        ],
+        [
+          975,
+          337
+        ],
+        [
+          975,
+          50
+        ],
+        [
+          550,
+          50
+        ],
+        [
+          550.0,
+          117
+        ]
+      ],
+      "label": "Não: corrigir",
+      "lp": [
+        880,
+        50
+      ],
+      "data": false
+    },
+    {
+      "a": "task",
+      "b": "pick",
+      "ap": "t",
+      "bp": "b",
+      "pts": [
+        [
+          260.0,
+          220
+        ],
+        [
+          260.0,
+          183
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": true
+    },
+    {
+      "a": "done",
+      "b": "rec",
+      "ap": "b",
+      "bp": "t",
+      "pts": [
+        [
+          555.0,
+          370
+        ],
+        [
+          555.0,
+          440
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": true
+    }
+  ]
+}

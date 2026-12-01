@@ -1,0 +1,655 @@
+{
+  "title": "Processo da segunda etapa do TCC",
+  "nodes": {
+    "s": {
+      "text": "Início",
+      "x": 65,
+      "y": 95,
+      "w": 30,
+      "h": 30,
+      "kind": "start"
+    },
+    "correct": {
+      "text": "Corrigir os apontamentos\nda banca",
+      "x": 145,
+      "y": 77,
+      "w": 235,
+      "h": 66,
+      "kind": "task"
+    },
+    "develop": {
+      "text": "Desenvolver e verificar\na solução (M0 a M4)",
+      "x": 495,
+      "y": 77,
+      "w": 245,
+      "h": 66,
+      "kind": "sub"
+    },
+    "split": {
+      "text": "",
+      "x": 837,
+      "y": 87,
+      "w": 46,
+      "h": 46,
+      "kind": "parallel"
+    },
+    "update": {
+      "text": "Atualizar os\nCapítulos 1 a 5",
+      "x": 495,
+      "y": 275,
+      "w": 245,
+      "h": 66,
+      "kind": "task"
+    },
+    "audit": {
+      "text": "Realizar as auditorias\n(M5)",
+      "x": 495,
+      "y": 435,
+      "w": 245,
+      "h": 66,
+      "kind": "sub"
+    },
+    "join": {
+      "text": "",
+      "x": 287,
+      "y": 365,
+      "w": 46,
+      "h": 46,
+      "kind": "parallel"
+    },
+    "appraise": {
+      "text": "Conduzir a apreciação\ndos pareceres",
+      "x": 95,
+      "y": 550,
+      "w": 245,
+      "h": 66,
+      "kind": "sub"
+    },
+    "analysis": {
+      "text": "Analisar os resultados",
+      "x": 430,
+      "y": 550,
+      "w": 230,
+      "h": 66,
+      "kind": "sub"
+    },
+    "conclude": {
+      "text": "Redigir a conclusão\ne revisar a monografia",
+      "x": 740,
+      "y": 550,
+      "w": 225,
+      "h": 66,
+      "kind": "sub"
+    },
+    "defense": {
+      "text": "Apresentar o trabalho\nfinal à banca",
+      "x": 740,
+      "y": 780,
+      "w": 225,
+      "h": 66,
+      "kind": "task"
+    },
+    "g": {
+      "text": "Há correções?",
+      "x": 592,
+      "y": 790,
+      "w": 46,
+      "h": 46,
+      "kind": "xor"
+    },
+    "fix": {
+      "text": "Aplicar correções\ne finalizar a monografia",
+      "x": 310,
+      "y": 780,
+      "w": 230,
+      "h": 66,
+      "kind": "task"
+    },
+    "merge": {
+      "text": "",
+      "x": 187,
+      "y": 790,
+      "w": 46,
+      "h": 46,
+      "kind": "xor"
+    },
+    "end": {
+      "text": "Trabalho\nfinalizado",
+      "x": 90,
+      "y": 798,
+      "w": 30,
+      "h": 30,
+      "kind": "end"
+    },
+    "ver": {
+      "text": "Incrementos e registros\nde verificação técnica",
+      "x": 495,
+      "y": 175,
+      "w": 245,
+      "h": 54,
+      "kind": "data"
+    },
+    "chapters": {
+      "text": "Capítulos atualizados",
+      "x": 495,
+      "y": 368,
+      "w": 245,
+      "h": 42,
+      "kind": "data"
+    },
+    "rep": {
+      "text": "Pareceres e\nregistros das auditorias",
+      "x": 760,
+      "y": 365,
+      "w": 210,
+      "h": 62,
+      "kind": "data"
+    },
+    "answers": {
+      "text": "Respostas dos\nespecialistas",
+      "x": 105,
+      "y": 665,
+      "w": 225,
+      "h": 54,
+      "kind": "data"
+    },
+    "results": {
+      "text": "Análise de resultados\ne limitações",
+      "x": 430,
+      "y": 665,
+      "w": 230,
+      "h": 54,
+      "kind": "data"
+    },
+    "mon": {
+      "text": "Monografia revisada",
+      "x": 740,
+      "y": 665,
+      "w": 225,
+      "h": 54,
+      "kind": "data"
+    }
+  },
+  "edges": [
+    {
+      "a": "s",
+      "b": "correct",
+      "ap": "r",
+      "bp": "l",
+      "pts": [
+        [
+          95,
+          110.0
+        ],
+        [
+          145,
+          110.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "correct",
+      "b": "develop",
+      "ap": "r",
+      "bp": "l",
+      "pts": [
+        [
+          380,
+          110.0
+        ],
+        [
+          495,
+          110.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "develop",
+      "b": "split",
+      "ap": "r",
+      "bp": "l",
+      "pts": [
+        [
+          740,
+          110.0
+        ],
+        [
+          837,
+          110.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "split",
+      "b": "update",
+      "ap": "b",
+      "bp": "r",
+      "pts": [
+        [
+          860.0,
+          133
+        ],
+        [
+          860,
+          308
+        ],
+        [
+          740,
+          308.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "split",
+      "b": "audit",
+      "ap": "r",
+      "bp": "r",
+      "pts": [
+        [
+          883,
+          110.0
+        ],
+        [
+          980,
+          110
+        ],
+        [
+          980,
+          468
+        ],
+        [
+          740,
+          468.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "update",
+      "b": "join",
+      "ap": "l",
+      "bp": "t",
+      "pts": [
+        [
+          495,
+          308.0
+        ],
+        [
+          310,
+          308
+        ],
+        [
+          310.0,
+          365
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "audit",
+      "b": "join",
+      "ap": "l",
+      "bp": "r",
+      "pts": [
+        [
+          495,
+          468.0
+        ],
+        [
+          380,
+          468
+        ],
+        [
+          380,
+          388
+        ],
+        [
+          333,
+          388.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "join",
+      "b": "appraise",
+      "ap": "b",
+      "bp": "t",
+      "pts": [
+        [
+          310.0,
+          411
+        ],
+        [
+          310,
+          515
+        ],
+        [
+          217.5,
+          515
+        ],
+        [
+          217.5,
+          550
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "appraise",
+      "b": "analysis",
+      "ap": "r",
+      "bp": "l",
+      "pts": [
+        [
+          340,
+          583.0
+        ],
+        [
+          430,
+          583.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "analysis",
+      "b": "conclude",
+      "ap": "r",
+      "bp": "l",
+      "pts": [
+        [
+          660,
+          583.0
+        ],
+        [
+          740,
+          583.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "conclude",
+      "b": "defense",
+      "ap": "b",
+      "bp": "t",
+      "pts": [
+        [
+          852.5,
+          616
+        ],
+        [
+          980,
+          616
+        ],
+        [
+          980,
+          745
+        ],
+        [
+          852.5,
+          745
+        ],
+        [
+          852.5,
+          780
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "defense",
+      "b": "g",
+      "ap": "l",
+      "bp": "r",
+      "pts": [
+        [
+          740,
+          813.0
+        ],
+        [
+          638,
+          813.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "g",
+      "b": "fix",
+      "ap": "l",
+      "bp": "r",
+      "pts": [
+        [
+          592,
+          813.0
+        ],
+        [
+          540,
+          813.0
+        ]
+      ],
+      "label": "Sim",
+      "lp": [
+        567,
+        802
+      ],
+      "data": false
+    },
+    {
+      "a": "fix",
+      "b": "merge",
+      "ap": "l",
+      "bp": "r",
+      "pts": [
+        [
+          310,
+          813.0
+        ],
+        [
+          233,
+          813.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "g",
+      "b": "merge",
+      "ap": "b",
+      "bp": "b",
+      "pts": [
+        [
+          615.0,
+          836
+        ],
+        [
+          615,
+          920
+        ],
+        [
+          210,
+          920
+        ],
+        [
+          210.0,
+          836
+        ]
+      ],
+      "label": "Não",
+      "lp": [
+        410,
+        920
+      ],
+      "data": false
+    },
+    {
+      "a": "merge",
+      "b": "end",
+      "ap": "l",
+      "bp": "r",
+      "pts": [
+        [
+          187,
+          813.0
+        ],
+        [
+          120,
+          813.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "develop",
+      "b": "ver",
+      "ap": "b",
+      "bp": "t",
+      "pts": [
+        [
+          617.5,
+          143
+        ],
+        [
+          617.5,
+          175
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": true
+    },
+    {
+      "a": "update",
+      "b": "chapters",
+      "ap": "b",
+      "bp": "t",
+      "pts": [
+        [
+          617.5,
+          341
+        ],
+        [
+          617.5,
+          368
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": true
+    },
+    {
+      "a": "audit",
+      "b": "rep",
+      "ap": "r",
+      "bp": "b",
+      "pts": [
+        [
+          740,
+          468.0
+        ],
+        [
+          865,
+          468
+        ],
+        [
+          865.0,
+          427
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": true
+    },
+    {
+      "a": "appraise",
+      "b": "answers",
+      "ap": "b",
+      "bp": "t",
+      "pts": [
+        [
+          217.5,
+          616
+        ],
+        [
+          217.5,
+          665
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": true
+    },
+    {
+      "a": "analysis",
+      "b": "results",
+      "ap": "b",
+      "bp": "t",
+      "pts": [
+        [
+          545.0,
+          616
+        ],
+        [
+          545.0,
+          665
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": true
+    },
+    {
+      "a": "conclude",
+      "b": "mon",
+      "ap": "b",
+      "bp": "t",
+      "pts": [
+        [
+          852.5,
+          616
+        ],
+        [
+          852.5,
+          665
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": true
+    }
+  ]
+}

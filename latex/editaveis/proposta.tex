@@ -9,7 +9,7 @@ A seção~\ref{prop-parecer} explica como o Agente Auditor consolida as conclus�
 \section{Empresa A e Perfil do Portfólio}
 \label{prop-empresa}
 
-A solução será aplicada ao portfólio de automações da Empresa A, apresentada na seção~\ref{1-contextualizacao}. Trata-se de uma empresa com quadro entre 100 e 200 funcionários e um portfólio de cerca de três dezenas de projetos. Os repositórios desses projetos são mantidos, em regra, de forma privada no GitHub, o que exige que a solução acesse cada repositório por uma credencial autorizada e somente de leitura. A empresa também adota o Next.js como ferramenta oficial de \textit{front-end}, o que motivou a escolha dessa ferramenta para a tela de apresentação dos pareceres (seção~\ref{st-nextjs}).
+A solução será aplicada ao portfólio de automações da Empresa A, apresentada na seção~\ref{1-contextualizacao}. Trata-se de uma empresa com quadro entre 100 e 200 funcionários e um portfólio de cerca de sete dezenas de projetos. Os repositórios desses projetos são mantidos, em regra, de forma privada no GitHub, o que exige que a solução acesse cada repositório por uma credencial autorizada e somente de leitura. A empresa também adota o Next.js como ferramenta oficial de \textit{front-end}, o que motivou a escolha dessa ferramenta para a tela de apresentação dos pareceres (seção~\ref{st-nextjs}).
 
 As linguagens consideradas na seleção das ferramentas de análise foram Python, TypeScript, JavaScript e PHP (seção~\ref{st-desenvolvimento}). O perfil detalhado do portfólio será levantado com a autorização da empresa e registrado de forma agregada, sem identificar projetos nem pessoas.
 
@@ -290,7 +290,30 @@ O parecer será gravado em JSON pelo Auditor e apresentado pela tela em Next.js,
 \section{Provas de Conceito Elencadas}
 \label{prop-pocs}
 
-Conforme o método orientado a provas de conceito (seção~\ref{met-poc}), a solução será construída em marcos, apresentados na Tabela~\ref{tab-marcos}. A Tabela~\ref{tab-marcos-requisitos} relaciona cada marco aos requisitos que ele começa a atender.
+Conforme o método orientado a provas de conceito (seção~\ref{met-poc}), a solução será construída em marcos. A Tabela~\ref{tab-marcos} delimita suas capacidades, e a Tabela~\ref{tab-marcos-requisitos} relaciona cada marco aos requisitos que ele começa a atender.
+
+\begin{table}[H]
+\centering
+\caption{Marcos da prova de conceito}
+\label{tab-marcos}
+\begingroup
+\footnotesize
+\SingleSpacing
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.2cm}}
+\hline
+\textbf{Marco} & \textbf{Capacidade acrescentada} & \textbf{Situação} \\ \hline
+M0 & Ambiente em contêineres com o Prosody e o SonarQube. Quatro agentes SPADE (Orquestrador, Qualidade, Segurança e Auditor), evidências de qualidade do SonarQube, um achado de segurança sintético, uma consulta P2P do agente de Segurança ao de Qualidade e uma regra do Auditor em arquivo YAML & Planejado \\ \hline
+M1 & Evidências de análise estática de segurança com o Semgrep, para Python, TypeScript, JavaScript e PHP & Planejado \\ \hline
+M2 & Agente de Requisitos e Documentação, com o SPADE-LLM e o modelo de linguagem executado pelo Ollama, e consultas P2P de contexto documental & Planejado \\ \hline
+M3 & Análise de dependências no agente de Segurança, com o pip-audit, o npm audit, o Composer audit e o Trivy & Planejado \\ \hline
+M4 & Tela em Next.js para solicitar auditorias e apresentar os pareceres, com as rotas \textit{web} do Orquestrador e o acesso aos repositórios privados por credencial somente de leitura & Planejado \\ \hline
+M5 & Aplicação a repositórios autorizados da Empresa A & Planejado \\ \hline
+\end{tabularx}
+\endgroup
+\legend{Fonte: elaboração do autor.}
+\end{table}
 
 \begin{table}[H]
 \centering
@@ -333,7 +356,7 @@ O marco será verificado pela geração de um parecer que cite a regra aplicada 
 
 \subsubsection*{Construção da PoC}
 
-A construção do marco M0 está planejada e será relatada quando o marco for concluído.
+Uma exploração técnica inicial já contempla a comunicação com o Prosody e a consulta ao SonarQube executado em Docker. A integração dos quatro agentes, a demonstração da consulta P2P e a emissão do parecer por regra permanecem previstas para M0. O estágio alcançado está registrado no Capítulo~\ref{cap-status-atual}.
 
 \subsubsection*{Avaliação de Resultados e Aprendizados}
 

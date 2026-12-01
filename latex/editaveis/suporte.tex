@@ -43,7 +43,7 @@ O modelo de agente do SPADE reúne a conexão com a plataforma, o despachante de
 
 O despachante de mensagens funciona como um carteiro, que entrega cada mensagem recebida à fila do comportamento a que ela se destina e coloca no fluxo de comunicação as mensagens enviadas. Para isso, cada comportamento declara um modelo de mensagem (\textit{template}) com os tipos de mensagem que deseja receber \cite{spadeModel}. As mensagens podem carregar metadados FIPA, representados nos formulários de dados do XMPP \cite{spadeDocs}.
 
-Um agente pode executar vários comportamentos ao mesmo tempo. O SPADE oferece cinco tipos predefinidos. Os cíclicos e periódicos atendem tarefas repetitivas; os de execução única e de tempo limite, tarefas ocasionais. A máquina de estados finitos permite compor comportamentos mais complexos \cite{spadeModel}. O agente também mantém contatos e recebe notificações sobre sua disponibilidade \cite{spadePresence}.
+Um agente pode executar vários comportamentos ao mesmo tempo. O SPADE oferece cinco tipos predefinidos. Os cíclicos e os periódicos atendem tarefas repetitivas, e os de execução única e de tempo limite atendem tarefas ocasionais. A máquina de estados finitos permite compor comportamentos mais complexos \cite{spadeModel}. O agente também mantém contatos e recebe notificações sobre sua disponibilidade \cite{spadePresence}.
 
 Quanto à execução, o código de um agente roda dentro de um laço assíncrono, iniciado pela função \texttt{spade.run()}. Os agentes dependem de um servidor XMPP em funcionamento, que pode ser o servidor embutido do SPADE, iniciado junto com os agentes ou pelo comando \texttt{spade run}, ou um servidor XMPP dedicado \cite{spadeUsage}.
 
@@ -190,7 +190,7 @@ Para a modelagem da arquitetura, cujos diagramas são apresentados no Capítulo~
 \section{Ferramentas de Apoio à Pesquisa e à Escrita}
 \label{st-tcc}
 
-Para o levantamento bibliográfico, a redação da monografia, a organização das referências e a comunicação com a orientação, foram utilizadas as ferramentas a seguir.
+Para o levantamento bibliográfico, a redação da monografia, a organização das referências e a comunicação com a orientação, foram utilizadas ou estão previstas as ferramentas a seguir.
 
 \begin{itemize}
 \item \textbf{Parsifal.} Ferramenta \textit{on-line} de apoio ao planejamento, à condução e ao relato de revisões sistemáticas da literatura em Engenharia de Software, organizada segundo as diretrizes de \citeonline{kitchenham2007}. Ela permite importar arquivos BibTeX das bases e identificar os duplicados entre as fontes \cite{parsifalAbout}. Neste trabalho, foi utilizada no registro da expressão de busca, na importação dos registros e na remoção dos duplicados (seção~\ref{met-exploratorio}).
@@ -198,6 +198,7 @@ Para o levantamento bibliográfico, a redação da monografia, a organização d
 \item \textbf{LaTeX.} Sistema de preparação de documentos com recursos para textos científicos, referências cruzadas e bibliografias \cite{latexProject}, utilizado na redação da monografia.
 \item \textbf{Visual Studio Code.} Editor de código-fonte que combina a simplicidade de um editor a ferramentas de desenvolvimento, com suporte a centenas de linguagens e a extensões, disponível para macOS, Linux e Windows \cite{vscodeWhy}. Neste trabalho, foi utilizado na redação e na compilação da monografia em LaTeX e será utilizado no desenvolvimento do projeto piloto.
 \item \textbf{Zotero.} Gerenciador de referências, utilizado na organização das referências deste trabalho. Ele permite reunir registros bibliográficos em coleções e associar arquivos e notas a cada item \cite{zoteroGuide}.
+\item \textbf{GitHub Projects.} Ferramenta de planejamento e acompanhamento integrada aos registros de trabalho do GitHub \cite{githubProjects}. Seu uso está previsto para organizar as tarefas do projeto piloto em um quadro, conforme o método da seção~\ref{met-desenvolvimento}.
 \item \textbf{Slack.} Plataforma de comunicação que reúne pessoas, processos e dados em uma interface conversacional \cite{slackWhatIs}, utilizada na comunicação com os orientadores.
 \end{itemize}
 
@@ -246,6 +247,7 @@ draw.io & Diagramas UML e BPMN e esquemas explicativos & \href{https://www.drawi
 Figma & Protótipo da tela de parecer & \href{https://www.figma.com/}{Acesso} & Não se aplica \\ \hline
 \multicolumn{4}{l}{\textit{Apoio à pesquisa e à escrita}} \\ \hline
 Parsifal & Importação dos registros e remoção dos duplicados & \href{https://parsif.al/}{Acesso} & Não se aplica \\
+GitHub Projects & Acompanhamento das tarefas de desenvolvimento & \href{https://docs.github.com/en/issues/planning-and-tracking-with-projects}{Acesso} & Serviço on-line \\
 Microsoft Excel & Triagem e seleção dos registros & \href{https://www.microsoft.com/microsoft-365/excel}{Acesso} & Microsoft 365 \\
 LaTeX & Redação da monografia & \href{https://www.latex-project.org/}{Acesso} & TeX Live 2026 \\
 Zotero & Organização das referências & \href{https://www.zotero.org/}{Acesso} & 10.0.9 \\

@@ -1,0 +1,670 @@
+{
+  "title": "Processo da primeira etapa do TCC",
+  "nodes": {
+    "s": {
+      "text": "Início",
+      "x": 70,
+      "y": 125,
+      "w": 30,
+      "h": 30,
+      "kind": "start"
+    },
+    "tema": {
+      "text": "Definir o tema",
+      "x": 155,
+      "y": 107,
+      "w": 210,
+      "h": 66,
+      "kind": "task"
+    },
+    "bib": {
+      "text": "Realizar a pesquisa\nbibliográfica",
+      "x": 445,
+      "y": 107,
+      "w": 210,
+      "h": 66,
+      "kind": "sub"
+    },
+    "intro": {
+      "text": "Contextualizar\no trabalho",
+      "x": 735,
+      "y": 107,
+      "w": 210,
+      "h": 66,
+      "kind": "task"
+    },
+    "ref": {
+      "text": "Escrever o\nreferencial teórico",
+      "x": 735,
+      "y": 315,
+      "w": 210,
+      "h": 66,
+      "kind": "task"
+    },
+    "tec": {
+      "text": "Elaborar o\nsuporte tecnológico",
+      "x": 445,
+      "y": 315,
+      "w": 210,
+      "h": 66,
+      "kind": "task"
+    },
+    "met": {
+      "text": "Especificar\na metodologia",
+      "x": 155,
+      "y": 315,
+      "w": 210,
+      "h": 66,
+      "kind": "task"
+    },
+    "prop": {
+      "text": "Elaborar a proposta",
+      "x": 155,
+      "y": 530,
+      "w": 210,
+      "h": 66,
+      "kind": "sub"
+    },
+    "poc": {
+      "text": "Iniciar a prova\nde conceito",
+      "x": 445,
+      "y": 530,
+      "w": 210,
+      "h": 66,
+      "kind": "sub"
+    },
+    "status": {
+      "text": "Registrar o estado\ndo trabalho",
+      "x": 735,
+      "y": 530,
+      "w": 210,
+      "h": 66,
+      "kind": "task"
+    },
+    "review": {
+      "text": "Submeter a monografia\nà orientação",
+      "x": 735,
+      "y": 745,
+      "w": 210,
+      "h": 66,
+      "kind": "task"
+    },
+    "g": {
+      "text": "Há ajustes?",
+      "x": 607,
+      "y": 755,
+      "w": 46,
+      "h": 46,
+      "kind": "xor"
+    },
+    "defesa": {
+      "text": "Apresentar a\nproposta à banca",
+      "x": 330,
+      "y": 745,
+      "w": 210,
+      "h": 66,
+      "kind": "task"
+    },
+    "end": {
+      "text": "Etapa apresentada",
+      "x": 150,
+      "y": 763,
+      "w": 30,
+      "h": 30,
+      "kind": "end"
+    },
+    "fix": {
+      "text": "Ajustar a monografia",
+      "x": 685,
+      "y": 862,
+      "w": 230,
+      "h": 54,
+      "kind": "task"
+    },
+    "base": {
+      "text": "Planilha e\nreferências selecionadas",
+      "x": 445,
+      "y": 210,
+      "w": 210,
+      "h": 52,
+      "kind": "data"
+    },
+    "c1": {
+      "text": "Capítulo 1",
+      "x": 735,
+      "y": 210,
+      "w": 210,
+      "h": 52,
+      "kind": "data"
+    },
+    "c2": {
+      "text": "Capítulo 2",
+      "x": 735,
+      "y": 422,
+      "w": 210,
+      "h": 52,
+      "kind": "data"
+    },
+    "c3": {
+      "text": "Capítulo 3",
+      "x": 445,
+      "y": 422,
+      "w": 210,
+      "h": 52,
+      "kind": "data"
+    },
+    "c4": {
+      "text": "Capítulo 4",
+      "x": 155,
+      "y": 422,
+      "w": 210,
+      "h": 52,
+      "kind": "data"
+    },
+    "c5": {
+      "text": "Modelos e\nCapítulo 5",
+      "x": 155,
+      "y": 640,
+      "w": 210,
+      "h": 52,
+      "kind": "data"
+    },
+    "inc": {
+      "text": "Toy agent e registros\nde verificação",
+      "x": 445,
+      "y": 640,
+      "w": 210,
+      "h": 52,
+      "kind": "data"
+    },
+    "c6": {
+      "text": "Capítulo 6",
+      "x": 735,
+      "y": 640,
+      "w": 210,
+      "h": 52,
+      "kind": "data"
+    }
+  },
+  "edges": [
+    {
+      "a": "s",
+      "b": "tema",
+      "ap": "r",
+      "bp": "l",
+      "pts": [
+        [
+          100,
+          140.0
+        ],
+        [
+          155,
+          140.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "tema",
+      "b": "bib",
+      "ap": "r",
+      "bp": "l",
+      "pts": [
+        [
+          365,
+          140.0
+        ],
+        [
+          445,
+          140.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "bib",
+      "b": "intro",
+      "ap": "r",
+      "bp": "l",
+      "pts": [
+        [
+          655,
+          140.0
+        ],
+        [
+          735,
+          140.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "intro",
+      "b": "ref",
+      "ap": "r",
+      "bp": "r",
+      "pts": [
+        [
+          945,
+          140.0
+        ],
+        [
+          970,
+          140.0
+        ],
+        [
+          970,
+          348.0
+        ],
+        [
+          945,
+          348.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "ref",
+      "b": "tec",
+      "ap": "l",
+      "bp": "r",
+      "pts": [
+        [
+          735,
+          348.0
+        ],
+        [
+          655,
+          348.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "tec",
+      "b": "met",
+      "ap": "l",
+      "bp": "r",
+      "pts": [
+        [
+          445,
+          348.0
+        ],
+        [
+          365,
+          348.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "met",
+      "b": "prop",
+      "ap": "l",
+      "bp": "l",
+      "pts": [
+        [
+          155,
+          348.0
+        ],
+        [
+          120,
+          348
+        ],
+        [
+          120,
+          563
+        ],
+        [
+          155,
+          563.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "prop",
+      "b": "poc",
+      "ap": "r",
+      "bp": "l",
+      "pts": [
+        [
+          365,
+          563.0
+        ],
+        [
+          445,
+          563.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "poc",
+      "b": "status",
+      "ap": "r",
+      "bp": "l",
+      "pts": [
+        [
+          655,
+          563.0
+        ],
+        [
+          735,
+          563.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "status",
+      "b": "review",
+      "ap": "r",
+      "bp": "r",
+      "pts": [
+        [
+          945,
+          563.0
+        ],
+        [
+          970,
+          563.0
+        ],
+        [
+          970,
+          778.0
+        ],
+        [
+          945,
+          778.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "review",
+      "b": "g",
+      "ap": "l",
+      "bp": "r",
+      "pts": [
+        [
+          735,
+          778.0
+        ],
+        [
+          653,
+          778.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "defesa",
+      "b": "end",
+      "ap": "l",
+      "bp": "r",
+      "pts": [
+        [
+          330,
+          778.0
+        ],
+        [
+          180,
+          778.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "g",
+      "b": "defesa",
+      "ap": "l",
+      "bp": "r",
+      "pts": [
+        [
+          607,
+          778.0
+        ],
+        [
+          540,
+          778.0
+        ]
+      ],
+      "label": "Não",
+      "lp": [
+        580,
+        766
+      ],
+      "data": false
+    },
+    {
+      "a": "g",
+      "b": "fix",
+      "ap": "b",
+      "bp": "l",
+      "pts": [
+        [
+          630.0,
+          801
+        ],
+        [
+          630,
+          889
+        ],
+        [
+          685,
+          889.0
+        ]
+      ],
+      "label": "Sim",
+      "lp": [
+        615,
+        845
+      ],
+      "data": false
+    },
+    {
+      "a": "fix",
+      "b": "review",
+      "ap": "r",
+      "bp": "r",
+      "pts": [
+        [
+          915,
+          889.0
+        ],
+        [
+          970,
+          889
+        ],
+        [
+          970,
+          778
+        ],
+        [
+          945,
+          778.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "bib",
+      "b": "base",
+      "ap": "b",
+      "bp": "t",
+      "pts": [
+        [
+          550.0,
+          173
+        ],
+        [
+          550.0,
+          210
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": true
+    },
+    {
+      "a": "intro",
+      "b": "c1",
+      "ap": "b",
+      "bp": "t",
+      "pts": [
+        [
+          840.0,
+          173
+        ],
+        [
+          840.0,
+          210
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": true
+    },
+    {
+      "a": "ref",
+      "b": "c2",
+      "ap": "b",
+      "bp": "t",
+      "pts": [
+        [
+          840.0,
+          381
+        ],
+        [
+          840.0,
+          422
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": true
+    },
+    {
+      "a": "tec",
+      "b": "c3",
+      "ap": "b",
+      "bp": "t",
+      "pts": [
+        [
+          550.0,
+          381
+        ],
+        [
+          550.0,
+          422
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": true
+    },
+    {
+      "a": "met",
+      "b": "c4",
+      "ap": "b",
+      "bp": "t",
+      "pts": [
+        [
+          260.0,
+          381
+        ],
+        [
+          260.0,
+          422
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": true
+    },
+    {
+      "a": "prop",
+      "b": "c5",
+      "ap": "b",
+      "bp": "t",
+      "pts": [
+        [
+          260.0,
+          596
+        ],
+        [
+          260.0,
+          640
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": true
+    },
+    {
+      "a": "poc",
+      "b": "inc",
+      "ap": "b",
+      "bp": "t",
+      "pts": [
+        [
+          550.0,
+          596
+        ],
+        [
+          550.0,
+          640
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": true
+    },
+    {
+      "a": "status",
+      "b": "c6",
+      "ap": "b",
+      "bp": "t",
+      "pts": [
+        [
+          840.0,
+          596
+        ],
+        [
+          840.0,
+          640
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": true
+    }
+  ]
+}

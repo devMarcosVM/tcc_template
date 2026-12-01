@@ -1,0 +1,291 @@
+{
+  "title": "Modelar e revisar a solução",
+  "nodes": {
+    "s": {
+      "text": "Início",
+      "x": 70,
+      "y": 135,
+      "w": 30,
+      "h": 30,
+      "kind": "start"
+    },
+    "req": {
+      "text": "Examinar requisitos\ne atividades",
+      "x": 140,
+      "y": 117,
+      "w": 190,
+      "h": 66,
+      "kind": "task"
+    },
+    "roles": {
+      "text": "Definir papéis\ne artefatos",
+      "x": 420,
+      "y": 117,
+      "w": 190,
+      "h": 66,
+      "kind": "task"
+    },
+    "views": {
+      "text": "Elaborar as\nvistas UML",
+      "x": 730,
+      "y": 117,
+      "w": 210,
+      "h": 66,
+      "kind": "task"
+    },
+    "check": {
+      "text": "Revisar notação\ne consistência",
+      "x": 730,
+      "y": 345,
+      "w": 210,
+      "h": 66,
+      "kind": "task"
+    },
+    "g": {
+      "text": "Há inconsistências?",
+      "x": 557,
+      "y": 355,
+      "w": 46,
+      "h": 46,
+      "kind": "xor"
+    },
+    "save": {
+      "text": "Registrar modelos\ne decisões",
+      "x": 280,
+      "y": 345,
+      "w": 210,
+      "h": 66,
+      "kind": "task"
+    },
+    "end": {
+      "text": "Modelos revistos",
+      "x": 100,
+      "y": 363,
+      "w": 30,
+      "h": 30,
+      "kind": "end"
+    },
+    "input": {
+      "text": "Objetivos e requisitos",
+      "x": 143,
+      "y": 30,
+      "w": 185,
+      "h": 60,
+      "kind": "data"
+    },
+    "output": {
+      "text": "Modelos UML\ne decisões",
+      "x": 295,
+      "y": 455,
+      "w": 185,
+      "h": 60,
+      "kind": "data"
+    }
+  },
+  "edges": [
+    {
+      "a": "s",
+      "b": "req",
+      "ap": "r",
+      "bp": "l",
+      "pts": [
+        [
+          100,
+          150.0
+        ],
+        [
+          140,
+          150.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "req",
+      "b": "roles",
+      "ap": "r",
+      "bp": "l",
+      "pts": [
+        [
+          330,
+          150.0
+        ],
+        [
+          420,
+          150.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "roles",
+      "b": "views",
+      "ap": "r",
+      "bp": "l",
+      "pts": [
+        [
+          610,
+          150.0
+        ],
+        [
+          730,
+          150.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "views",
+      "b": "check",
+      "ap": "b",
+      "bp": "t",
+      "pts": [
+        [
+          835.0,
+          183
+        ],
+        [
+          835.0,
+          345
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "check",
+      "b": "g",
+      "ap": "l",
+      "bp": "r",
+      "pts": [
+        [
+          730,
+          378.0
+        ],
+        [
+          603,
+          378.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "g",
+      "b": "save",
+      "ap": "l",
+      "bp": "r",
+      "pts": [
+        [
+          557,
+          378.0
+        ],
+        [
+          490,
+          378.0
+        ]
+      ],
+      "label": "Não",
+      "lp": [
+        525,
+        366
+      ],
+      "data": false
+    },
+    {
+      "a": "save",
+      "b": "end",
+      "ap": "l",
+      "bp": "r",
+      "pts": [
+        [
+          280,
+          378.0
+        ],
+        [
+          130,
+          378.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "g",
+      "b": "views",
+      "ap": "t",
+      "bp": "bl",
+      "pts": [
+        [
+          580.0,
+          355
+        ],
+        [
+          580,
+          260
+        ],
+        [
+          772,
+          260
+        ],
+        [
+          772.0,
+          183
+        ]
+      ],
+      "label": "Sim: revisar",
+      "lp": [
+        690,
+        250
+      ],
+      "data": false
+    },
+    {
+      "a": "input",
+      "b": "req",
+      "ap": "b",
+      "bp": "t",
+      "pts": [
+        [
+          235.5,
+          90
+        ],
+        [
+          235.0,
+          117
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": true
+    },
+    {
+      "a": "save",
+      "b": "output",
+      "ap": "b",
+      "bp": "t",
+      "pts": [
+        [
+          385.0,
+          411
+        ],
+        [
+          387.5,
+          455
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": true
+    }
+  ]
+}

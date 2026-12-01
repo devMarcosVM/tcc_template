@@ -1,0 +1,345 @@
+{
+  "title": "Construir e verificar um incremento",
+  "nodes": {
+    "s": {
+      "text": "Início",
+      "x": 70,
+      "y": 130,
+      "w": 30,
+      "h": 30,
+      "kind": "start"
+    },
+    "goal": {
+      "text": "Definir objetivo e\nrecorte do incremento",
+      "x": 145,
+      "y": 112,
+      "w": 210,
+      "h": 66,
+      "kind": "task"
+    },
+    "plan": {
+      "text": "Definir cenário e\ncritérios de verificação",
+      "x": 440,
+      "y": 112,
+      "w": 210,
+      "h": 66,
+      "kind": "task"
+    },
+    "build": {
+      "text": "Construir o incremento",
+      "x": 740,
+      "y": 112,
+      "w": 200,
+      "h": 66,
+      "kind": "sub"
+    },
+    "verify": {
+      "text": "Executar verificações\ne conservar evidências",
+      "x": 740,
+      "y": 345,
+      "w": 200,
+      "h": 66,
+      "kind": "task"
+    },
+    "ok": {
+      "text": "Critérios atendidos?",
+      "x": 587,
+      "y": 355,
+      "w": 46,
+      "h": 46,
+      "kind": "xor"
+    },
+    "learn": {
+      "text": "Registrar aprendizados\ne limites do incremento",
+      "x": 315,
+      "y": 345,
+      "w": 210,
+      "h": 66,
+      "kind": "task"
+    },
+    "end": {
+      "text": "Incremento verificado",
+      "x": 125,
+      "y": 363,
+      "w": 30,
+      "h": 30,
+      "kind": "end"
+    },
+    "fix": {
+      "text": "Registrar falhas\ne ajustar o incremento",
+      "x": 660,
+      "y": 500,
+      "w": 230,
+      "h": 66,
+      "kind": "task"
+    },
+    "criteria": {
+      "text": "Critérios e\ncenário sintético",
+      "x": 455,
+      "y": 218,
+      "w": 185,
+      "h": 60,
+      "kind": "data"
+    },
+    "records": {
+      "text": "Commit, evidências\ne registro da verificação",
+      "x": 320,
+      "y": 500,
+      "w": 220,
+      "h": 60,
+      "kind": "data"
+    }
+  },
+  "edges": [
+    {
+      "a": "s",
+      "b": "goal",
+      "ap": "r",
+      "bp": "l",
+      "pts": [
+        [
+          100,
+          145.0
+        ],
+        [
+          145,
+          145.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "goal",
+      "b": "plan",
+      "ap": "r",
+      "bp": "l",
+      "pts": [
+        [
+          355,
+          145.0
+        ],
+        [
+          440,
+          145.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "plan",
+      "b": "build",
+      "ap": "r",
+      "bp": "l",
+      "pts": [
+        [
+          650,
+          145.0
+        ],
+        [
+          740,
+          145.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "build",
+      "b": "verify",
+      "ap": "b",
+      "bp": "t",
+      "pts": [
+        [
+          840.0,
+          178
+        ],
+        [
+          840.0,
+          345
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "verify",
+      "b": "ok",
+      "ap": "l",
+      "bp": "r",
+      "pts": [
+        [
+          740,
+          378.0
+        ],
+        [
+          633,
+          378.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "ok",
+      "b": "learn",
+      "ap": "l",
+      "bp": "r",
+      "pts": [
+        [
+          587,
+          378.0
+        ],
+        [
+          525,
+          378.0
+        ]
+      ],
+      "label": "Sim",
+      "lp": [
+        555,
+        366
+      ],
+      "data": false
+    },
+    {
+      "a": "learn",
+      "b": "end",
+      "ap": "l",
+      "bp": "r",
+      "pts": [
+        [
+          315,
+          378.0
+        ],
+        [
+          155,
+          378.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "ok",
+      "b": "fix",
+      "ap": "b",
+      "bp": "l",
+      "pts": [
+        [
+          610.0,
+          401
+        ],
+        [
+          610,
+          533
+        ],
+        [
+          660,
+          533.0
+        ]
+      ],
+      "label": "Não",
+      "lp": [
+        595,
+        466
+      ],
+      "data": false
+    },
+    {
+      "a": "fix",
+      "b": "build",
+      "ap": "r",
+      "bp": "r",
+      "pts": [
+        [
+          890,
+          533.0
+        ],
+        [
+          965,
+          533
+        ],
+        [
+          965,
+          145
+        ],
+        [
+          940,
+          145.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "plan",
+      "b": "criteria",
+      "ap": "b",
+      "bp": "t",
+      "pts": [
+        [
+          545.0,
+          178
+        ],
+        [
+          547.5,
+          218
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": true
+    },
+    {
+      "a": "criteria",
+      "b": "verify",
+      "ap": "r",
+      "bp": "tl",
+      "pts": [
+        [
+          640,
+          248.0
+        ],
+        [
+          780,
+          248
+        ],
+        [
+          780.0,
+          345
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": true
+    },
+    {
+      "a": "learn",
+      "b": "records",
+      "ap": "b",
+      "bp": "t",
+      "pts": [
+        [
+          420.0,
+          411
+        ],
+        [
+          430.0,
+          500
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": true
+    }
+  ]
+}

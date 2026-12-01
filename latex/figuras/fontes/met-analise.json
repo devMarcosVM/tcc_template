@@ -1,0 +1,401 @@
+{
+  "title": "Coletar e analisar a aplicação",
+  "nodes": {
+    "s": {
+      "text": "Preparação",
+      "x": 65,
+      "y": 135,
+      "w": 30,
+      "h": 30,
+      "kind": "start"
+    },
+    "access": {
+      "text": "Confirmar autorização\ne selecionar repositórios",
+      "x": 145,
+      "y": 117,
+      "w": 220,
+      "h": 66,
+      "kind": "task"
+    },
+    "freeze": {
+      "text": "Fixar commits, versão\ne configuração da coleta",
+      "x": 430,
+      "y": 117,
+      "w": 220,
+      "h": 66,
+      "kind": "task"
+    },
+    "audit": {
+      "text": "Executar auditorias\ne registrar resultados",
+      "x": 725,
+      "y": 117,
+      "w": 220,
+      "h": 66,
+      "kind": "task"
+    },
+    "invite": {
+      "text": "Confirmar participantes\ne obter consentimento",
+      "x": 725,
+      "y": 365,
+      "w": 220,
+      "h": 66,
+      "kind": "task"
+    },
+    "read": {
+      "text": "Coletar apreciações\ndos pareceres e anexos",
+      "x": 430,
+      "y": 365,
+      "w": 220,
+      "h": 66,
+      "kind": "task"
+    },
+    "analyze": {
+      "text": "Analisar registros\ne respostas",
+      "x": 145,
+      "y": 365,
+      "w": 220,
+      "h": 66,
+      "kind": "task"
+    },
+    "report": {
+      "text": "Documentar resultados\ne limitações",
+      "x": 145,
+      "y": 600,
+      "w": 220,
+      "h": 66,
+      "kind": "task"
+    },
+    "end": {
+      "text": "Análise documentada",
+      "x": 475,
+      "y": 618,
+      "w": 30,
+      "h": 30,
+      "kind": "end"
+    },
+    "auth": {
+      "text": "Autorização e lista\nde repositórios elegíveis",
+      "x": 148,
+      "y": 245,
+      "w": 215,
+      "h": 60,
+      "kind": "data"
+    },
+    "reg": {
+      "text": "Ficha de auditoria,\npareceres e anexos",
+      "x": 725,
+      "y": 245,
+      "w": 220,
+      "h": 60,
+      "kind": "data"
+    },
+    "answers": {
+      "text": "Instrumento preenchido\ne consentimentos",
+      "x": 430,
+      "y": 500,
+      "w": 220,
+      "h": 60,
+      "kind": "data"
+    },
+    "result": {
+      "text": "Análise e limites\nda aplicação",
+      "x": 145,
+      "y": 710,
+      "w": 220,
+      "h": 60,
+      "kind": "data"
+    }
+  },
+  "edges": [
+    {
+      "a": "s",
+      "b": "access",
+      "ap": "r",
+      "bp": "l",
+      "pts": [
+        [
+          95,
+          150.0
+        ],
+        [
+          145,
+          150.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "access",
+      "b": "freeze",
+      "ap": "r",
+      "bp": "l",
+      "pts": [
+        [
+          365,
+          150.0
+        ],
+        [
+          430,
+          150.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "freeze",
+      "b": "audit",
+      "ap": "r",
+      "bp": "l",
+      "pts": [
+        [
+          650,
+          150.0
+        ],
+        [
+          725,
+          150.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "audit",
+      "b": "invite",
+      "ap": "r",
+      "bp": "r",
+      "pts": [
+        [
+          945,
+          150.0
+        ],
+        [
+          975,
+          150
+        ],
+        [
+          975,
+          398
+        ],
+        [
+          945,
+          398.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "invite",
+      "b": "read",
+      "ap": "l",
+      "bp": "r",
+      "pts": [
+        [
+          725,
+          398.0
+        ],
+        [
+          650,
+          398.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "read",
+      "b": "analyze",
+      "ap": "l",
+      "bp": "r",
+      "pts": [
+        [
+          430,
+          398.0
+        ],
+        [
+          365,
+          398.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "analyze",
+      "b": "report",
+      "ap": "l",
+      "bp": "l",
+      "pts": [
+        [
+          145,
+          398.0
+        ],
+        [
+          110,
+          398
+        ],
+        [
+          110,
+          633
+        ],
+        [
+          145,
+          633.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "report",
+      "b": "end",
+      "ap": "r",
+      "bp": "l",
+      "pts": [
+        [
+          365,
+          633.0
+        ],
+        [
+          475,
+          633.0
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": false
+    },
+    {
+      "a": "access",
+      "b": "auth",
+      "ap": "b",
+      "bp": "t",
+      "pts": [
+        [
+          255.0,
+          183
+        ],
+        [
+          255.5,
+          245
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": true
+    },
+    {
+      "a": "audit",
+      "b": "reg",
+      "ap": "b",
+      "bp": "t",
+      "pts": [
+        [
+          835.0,
+          183
+        ],
+        [
+          835.0,
+          245
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": true
+    },
+    {
+      "a": "reg",
+      "b": "read",
+      "ap": "l",
+      "bp": "t",
+      "pts": [
+        [
+          725,
+          275.0
+        ],
+        [
+          540,
+          275
+        ],
+        [
+          540.0,
+          365
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": true
+    },
+    {
+      "a": "read",
+      "b": "answers",
+      "ap": "b",
+      "bp": "t",
+      "pts": [
+        [
+          540.0,
+          431
+        ],
+        [
+          540.0,
+          500
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": true
+    },
+    {
+      "a": "answers",
+      "b": "analyze",
+      "ap": "l",
+      "bp": "b",
+      "pts": [
+        [
+          430,
+          530.0
+        ],
+        [
+          255,
+          530
+        ],
+        [
+          255.0,
+          431
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": true
+    },
+    {
+      "a": "report",
+      "b": "result",
+      "ap": "b",
+      "bp": "t",
+      "pts": [
+        [
+          255.0,
+          666
+        ],
+        [
+          255.0,
+          710
+        ]
+      ],
+      "label": "",
+      "lp": null,
+      "data": true
+    }
+  ]
+}
