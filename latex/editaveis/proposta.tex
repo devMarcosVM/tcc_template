@@ -148,7 +148,7 @@ A Figura~\ref{fig-atividades-auditoria} apresenta o fluxo nominal de uma auditor
 
 O agente de Segurança identifica os achados que exigem esclarecimentos e consulta os agentes de Qualidade e de Requisitos e Documentação. Depois das consultas, os especialistas encaminham suas conclusões ao Auditor, que aplica as regras e registra o parecer.
 
-Ao concluir ou dispensar as consultas, o agente de Segurança sinalizará o encerramento da etapa aos agentes responsáveis pelas respostas. O atendimento terminará após esse sinal e o tratamento das pendências, ou ao vencer o prazo definido no marco M0. Esse encerramento ocorrerá antes do envio das conclusões ao Auditor, inclusive quando nenhuma consulta for necessária.
+Ao concluir ou dispensar as consultas, o agente de Segurança sinalizará o encerramento da etapa aos agentes responsáveis pelas respostas. O atendimento terminará após esse sinal e o tratamento das pendências, ou ao vencer o prazo definido no marco M0. Esse encerramento ocorrerá antes do envio das conclusões ao Auditor, inclusive quando nenhuma consulta for necessária. No diagrama, o sinal aparece como uma ação de envio de sinal na partição do agente de Segurança. O atendimento das consultas pelos outros dois especialistas fica em uma região interrompível, tracejada, encerrada pela aceitação do evento de fim das consultas ou do prazo \cite{omgUml}.
 
 Uma consulta sem resposta manterá a conclusão do especialista, encaminhada ao Auditor com essa indicação. Falhas ou análises parciais das ferramentas também serão registradas e tratadas pela política de decisão.
 
