@@ -42,7 +42,7 @@ Essa análise pode ser estática ou dinâmica. A análise estática examina o c�
 
 Os achados da análise estática precisam ser examinados antes de sustentar uma conclusão. Em entrevistas com 20 desenvolvedores, \citeonline{johnson2013} identificaram os falsos positivos e a forma de apresentação dos alertas entre as barreiras ao uso dessas ferramentas.
 
-Os achados de segurança costumam ser classificados por referências mantidas pela comunidade. A \textit{Common Weakness Enumeration} (CWE) é uma lista de fraquezas comuns de software e de hardware. Uma fraqueza é uma condição que, em certas circunstâncias, pode contribuir para a introdução de vulnerabilidades \cite{cweAbout}. O OWASP Top 10, em sua edição de 2025, agrupa 248 dessas fraquezas em dez categorias de risco para aplicações \cite{owaspTop10}. Neste trabalho, essas referências servem para confrontar os achados documentados, isto é, para verificar se a classificação registrada no parecer corresponde à fonte que a ferramenta indica.
+Os achados de segurança costumam ser classificados por referências mantidas pela comunidade. A \textit{Common Weakness Enumeration} (CWE) é uma lista de fraquezas comuns de software e de hardware. Uma fraqueza é uma condição que, em certas circunstâncias, pode contribuir para a introdução de vulnerabilidades \cite{cweAbout}. O OWASP Top 10, mantido pelo \textit{Open Worldwide Application Security Project} (OWASP), em sua edição de 2025, agrupa 248 dessas fraquezas em dez categorias de risco para aplicações \cite{owaspTop10}. Neste trabalho, essas referências servem para confrontar os achados documentados, isto é, para verificar se a classificação registrada no parecer corresponde à fonte que a ferramenta indica.
 
 A terceira atividade trata dos componentes de terceiros. As ferramentas de análise de composição de software (\textit{Software Composition Analysis}, SCA) ajudam a identificar as bibliotecas e os pacotes que o software utiliza e a apontar os que estão desatualizados ou têm vulnerabilidades conhecidas. Como uma nova vulnerabilidade pode ser divulgada a qualquer momento, os componentes precisam ser acompanhados continuamente \cite{blackIr8397}. Na edição de 2025 do OWASP Top 10, a categoria A03:2025, \textit{Software Supply Chain Failures}, amplia a antiga categoria de componentes vulneráveis e passa a abranger as falhas na cadeia de suprimentos de software \cite{owaspTop10}.
 
@@ -103,7 +103,7 @@ A distribuição de funções entre agentes também é tratada na literatura com
 
 Nesta proposta, o agente de Qualidade examinará as métricas e as ocorrências relacionadas à qualidade do código, enquanto o de Segurança tratará dos achados no código e nas dependências. As consultas P2P permitirão compartilhar informações entre os especialistas, com apoio do contexto fornecido pelo agente de Requisitos e Documentação.
 
-A distribuição das tarefas caberá ao Orquestrador, e a consolidação das conclusões em um parecer, ao Agente Auditor, que exercerá o controle semi-centralizado. Essas responsabilidades são detalhadas no Capítulo~\ref{cap-proposta}.
+Nesta proposta, o controle semi-centralizado ficará repartido entre dois nós. O Orquestrador concentrará a coordenação, isto é, a distribuição das tarefas, e o Agente Auditor concentrará a decisão, isto é, a consolidação das conclusões em um parecer. Essas responsabilidades são detalhadas no Capítulo~\ref{cap-proposta}.
 
 \subsection{Modelos de agentes}
 \label{rt-2-3-2}
@@ -123,7 +123,7 @@ Essa separação tem limites. No trabalho de \citeonline{yesil2026}, uma consult
 
 Para reduzi-lo, a OWASP recomenda identificar e separar o conteúdo externo, validar a saída por código determinístico e restringir os privilégios do modelo ao mínimo necessário \cite{owaspLlm01}.
 
-O uso de modelos de linguagem também é objeto de auditoria. \citeonline{mokander2024} propõem três camadas complementares. A primeira examina a governança dos fornecedores; a segunda, o modelo antes de sua liberação; e a terceira, as aplicações construídas sobre ele. Os autores recomendam realismo quanto ao alcance dessas auditorias.
+O uso de modelos de linguagem também é objeto de auditoria. \citeonline{mokander2024} propõem três camadas complementares. A primeira examina a governança dos fornecedores, a segunda examina o modelo antes de sua liberação, e a terceira examina as aplicações construídas sobre ele. Os autores recomendam realismo quanto ao alcance dessas auditorias.
 
 Como o modelo de linguagem é um componente de terceiros, esta pesquisa se concentrará em seu uso na aplicação. Seu papel será interpretar documentos do projeto para fornecer contexto aos achados, enquanto a recomendação permanecerá a cargo de regras explícitas.
 
@@ -137,16 +137,16 @@ Agentes especializados precisam trocar informações para concluir suas análise
 \subsection{Mensagens, finalidade e transporte}
 \label{rt-2-4-1}
 
-Para que uma mensagem seja interpretada, importam o conteúdo transmitido e a finalidade da comunicação. Linguagens de comunicação de agentes, como KQML e FIPA-ACL, representam essas finalidades. Elas permitem distinguir, por exemplo, o fornecimento de uma informação de uma consulta dirigida a outro agente \cite{finin1994,fipaCAL2002,lazarin2025}.
+Para que uma mensagem seja interpretada, importam o conteúdo transmitido e a finalidade da comunicação. Linguagens de comunicação de agentes, como a KQML (\textit{Knowledge Query and Manipulation Language}) e a FIPA-ACL (\textit{Foundation for Intelligent Physical Agents -- Agent Communication Language}), representam essas finalidades. Elas permitem distinguir, por exemplo, o fornecimento de uma informação de uma consulta dirigida a outro agente \cite{finin1994,fipaCAL2002,lazarin2025}.
 
 A representação da mensagem e o seu transporte são aspectos distintos. \citeonline{lazarin2025} transportam mensagens KQML por protocolos de correio eletrônico e traduzem os elementos entre a linguagem dos agentes e o formato de envio. O canal, portanto, pode variar, desde que os participantes consigam interpretar a mensagem. Neste trabalho, o formato das mensagens e o protocolo de transporte são especificados nos Capítulos~\ref{cap-suporte-tecnologico} e~\ref{cap-proposta}.
 
 \subsection{Interações P2P e reavaliação das conclusões}
 \label{rt-2-4-2}
 
-Segundo \citeonline{flores2005}, em uma rede P2P os participantes se comunicam diretamente, e cada um pode fornecer e consumir recursos (seção~\ref{rt-2-3-1}). Neste trabalho, o recurso trocado é uma informação, e a comunicação P2P toma a forma de uma pergunta e de uma resposta entre agentes especialistas. Uma pergunta do agente de Segurança pode ser dirigida ao de Qualidade ou ao de Requisitos e Documentação, e a resposta retorna ao solicitante.
+Segundo \citeonline{flores2005}, em uma rede P2P os participantes se comunicam diretamente, e cada um pode fornecer e consumir recursos (seção~\ref{rt-2-3-1}). Neste trabalho, o recurso trocado é uma informação, e a comunicação P2P toma a forma de uma pergunta e de uma resposta entre agentes especialistas. Todo especialista poderá perguntar aos demais, e a resposta retornará ao solicitante. No projeto piloto, as perguntas partirão do agente de Segurança e serão dirigidas ao de Qualidade ou ao de Requisitos e Documentação.
 
-A comunicação direta entre agentes não exige uma rede sem intermediários. As arquiteturas híbridas combinam conexões P2P com funções concentradas de registro, descoberta e intermediação \cite{wang2026}. Aqui, P2P designa a interação lógica entre os especialistas. O transporte usa SPADE sobre XMPP, com um servidor de mensagens \cite{spadeDocs,rfc6120}, conforme o Capítulo~\ref{cap-suporte-tecnologico}.
+A comunicação direta entre agentes não exige uma rede sem intermediários. As arquiteturas híbridas combinam conexões P2P com funções concentradas de registro, descoberta e intermediação \cite{wang2026}. Aqui, P2P designa a interação lógica entre os especialistas. O transporte usa o SPADE (\textit{Smart Python Agent Development Environment}) sobre o XMPP (\textit{Extensible Messaging and Presence Protocol}), com um servidor de mensagens \cite{spadeDocs,rfc6120}, conforme o Capítulo~\ref{cap-suporte-tecnologico}.
 
 A cooperação, a coordenação e a negociação fazem parte do contexto de interação dos sistemas multiagentes \cite{lazarin2025}. Aqui, a cooperação toma a forma de uma consulta. Um especialista pede uma informação que outro pode fornecer e examina sua pertinência antes de concluir a própria análise. A resposta pode sustentar a manutenção ou a revisão da conclusão.
 
@@ -168,7 +168,7 @@ As conclusões dos agentes só apoiam uma decisão se forem consolidadas por cri
 
 A governança de segurança define como uma organização estabelece, comunica e acompanha sua estratégia e suas políticas de gestão de riscos. No \textit{Cybersecurity Framework} 2.0, do NIST, a função Governar orienta as demais funções conforme a missão da organização. Entre seus resultados esperados está a compreensão dos requisitos legais, regulatórios e contratuais aplicáveis \cite{nistCsf2}.
 
-Para sistemas de inteligência artificial, o NIST publicou o AI RMF 1.0, de adoção voluntária. Ele organiza a gestão de riscos nas funções Governar, Mapear, Medir e Gerenciar, sendo Governar transversal às demais \cite{nistAiRmf}. Na proposta, esse referencial também abrange o uso do modelo de linguagem na interpretação documental.
+Para sistemas de inteligência artificial, o NIST publicou o \textit{Artificial Intelligence Risk Management Framework} (AI RMF) 1.0, de adoção voluntária. Ele organiza a gestão de riscos nas funções Governar, Mapear, Medir e Gerenciar, sendo Governar transversal às demais \cite{nistAiRmf}. Na proposta, esse referencial também abrange o uso do modelo de linguagem na interpretação documental.
 
 No desenvolvimento de software, a governança se traduz em políticas e em verificações de conformidade. O modelo de maturidade OWASP SAMM reúne essas atividades na prática Política e Conformidade. Essa prática busca atender às exigências legais e regulatórias externas e manter padrões internos de segurança alinhados ao propósito do negócio. Um de seus caminhos de melhoria é transformar padrões e obrigações em requisitos das aplicações, o que facilita auditorias mais eficientes e automatizadas \cite{owaspSamm}.
 

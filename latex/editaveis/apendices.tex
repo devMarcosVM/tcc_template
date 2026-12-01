@@ -2,10 +2,10 @@
 
 \partapendices
 
-\chapter{Ficha de Registro de Auditoria (Proposta)}
+\chapter{Ficha de Registro de Auditoria}
 \label{ap-ficha}
 
-Esta ficha é uma proposta, a ser revista com a orientação antes da coleta. Ela será preenchida uma vez para cada execução. Os campos sem informação registram o motivo, que pode ser não coletado, indisponível, não se aplica ou falha.
+A ficha de registro de auditoria é o documento que reúne, para cada execução da solução, as informações necessárias para rastrear o parecer até suas evidências (seção~\ref{met-coleta}). Ela será preenchida uma vez para cada execução, com os blocos de campos da Tabela~\ref{tab-ficha}. Os campos sem informação registram o motivo, que pode ser ``não coletado'', ``indisponível'', ``não se aplica'' ou ``falha''.
 
 \begin{table}[H]
 \centering
@@ -19,12 +19,12 @@ Esta ficha é uma proposta, a ser revista com a orientação antes da coleta. El
 \hline
 \textbf{Bloco} & \textbf{Campos} \\ \hline
 Identificação & Código da auditoria, código do repositório, \textit{commit}, critério de inclusão, data, código da execução e, se for reexecução, a execução de origem e o motivo \\ \hline
-Configuração & Versões da solução, das ferramentas e da política do Auditor; conjuntos de regras dos scanners; identificação e data das bases de vulnerabilidades; modelo, quantização, parâmetros de geração e versão das instruções; somas de verificação dos insumos preservados e limitações de reprodução \\ \hline
+Configuração & Versões da solução, das ferramentas e da política do Auditor; conjuntos de regras dos \textit{scanners}; identificação e data das bases de vulnerabilidades; modelo, quantização, parâmetros de geração e versão das instruções; somas de verificação dos insumos preservados e limitações de reprodução \\ \hline
 Estado & Concluída, parcial ou com falha, com a descrição do ocorrido \\ \hline
 Achados & Número de achados de qualidade, de segurança e de dependências, com a referência ao relatório original de cada ferramenta \\ \hline
 Consultas P2P & Para cada consulta, o solicitante, o destinatário, o achado a que se refere, a situação da resposta (respondida ou sem resposta no prazo), a conclusão do especialista antes e depois da consulta, a severidade original e a prioridade antes e depois \\ \hline
 Contexto documental & Para cada resposta do agente de Requisitos e Documentação, o documento, o trecho utilizado, o nível de associação entre o trecho e o componente e o resultado da verificação do trecho pelo autor \\ \hline
-Parecer & Categoria da recomendação, regras aplicadas, seu tipo, fundamento e situação de validação, pontos de atenção, lacunas e questão encaminhada ao responsável humano \\ \hline
+Parecer & Categoria da recomendação, regras aplicadas, seu tipo, fundamento e situação de validação, pontos de atenção, lacunas e questão encaminhada ao responsável humano e, quando houver conclusão revisada em consulta P2P, a versão consolidada a partir das conclusões anteriores às consultas \\ \hline
 Correspondência & Para cada afirmação do parecer verificada pelo autor, a evidência citada e o resultado da verificação \\ \hline
 Tempos & Início e fim de cada etapa da auditoria, para o cálculo da duração \\ \hline
 Divulgação & Restrições de divulgação e local de guarda dos registros originais \\ \hline
@@ -33,10 +33,10 @@ Divulgação & Restrições de divulgação e local de guarda dos registros orig
 \legend{Fonte: elaboração do autor.}
 \end{table}
 
-\chapter{Instrumento de Apreciação dos Pareceres (Proposta)}
+\chapter{Instrumento de Apreciação dos Pareceres}
 \label{ap-instrumento}
 
-Este instrumento é uma proposta e não foi validado. Ele será respondido uma vez por especialista para cada parecer, depois da leitura do material descrito na seção~\ref{met-apreciacao}.
+O instrumento de apreciação é o questionário com que cada especialista julgará os pareceres (seção~\ref{met-apreciacao}). Ele tem cinco partes e será respondido uma vez por especialista para cada parecer, depois da leitura do material. Antes da coleta, o instrumento será testado com um parecer do cenário sintético.
 
 \section*{Parte 1. Perfil do especialista}
 
@@ -61,8 +61,8 @@ Para cada afirmação, o participante indica seu grau de concordância em uma es
 \section*{Parte 3. Adequação da recomendação}
 
 \begin{enumerate}
-    \item Diante do material apresentado, a recomendação do parecer é adequada? As opções são sim, em parte, não e o material não é suficiente para julgar.
-    \item Justifique a resposta. Se respondeu em parte ou não, indique o que mudaria na recomendação.
+    \item Diante do material apresentado, a recomendação do parecer é adequada? As opções são ``sim'', ``em parte'', ``não'' e ``o material não é suficiente para julgar''.
+    \item Justifique a resposta. Se respondeu ``em parte'' ou ``não'', indique o que mudaria na recomendação.
 \end{enumerate}
 
 \section*{Parte 4. Comentários}
@@ -73,10 +73,19 @@ Para cada afirmação, o participante indica seu grau de concordância em uma es
     \item Outros comentários.
 \end{enumerate}
 
-\chapter[Roteiro do TCLE (Proposta)]{Roteiro do Termo de Consentimento Livre e Esclarecido (Proposta)}
+\section*{Parte 5. Comparação entre versões do parecer}
+
+Esta parte é respondida apenas nos pareceres em que ao menos uma conclusão foi revisada após consulta P2P. O especialista receberá duas versões do parecer, identificadas pelas letras A e B, em ordem sorteada.
+
+\begin{enumerate}
+    \item Qual versão está mais bem fundamentada nas evidências apresentadas? As opções são ``versão A'', ``versão B'' e ``sem diferença''.
+    \item Justifique a escolha, indicando o trecho ou a evidência que a motivou.
+\end{enumerate}
+
+\chapter[Roteiro do TCLE]{Roteiro do Termo de Consentimento Livre e Esclarecido}
 \label{ap-tcle}
 
-Este roteiro é uma proposta do conteúdo do termo. A redação final e as exigências institucionais aplicáveis serão definidas com a orientação.
+O Termo de Consentimento Livre e Esclarecido é o documento em que o participante declara aceitar a participação depois de informado sobre a pesquisa. Este roteiro reúne o conteúdo do termo que será apresentado aos especialistas.
 
 \begin{enumerate}
     \item Identificação da pesquisa, do pesquisador e dos orientadores, com os contatos.
@@ -84,7 +93,7 @@ Este roteiro é uma proposta do conteúdo do termo. A redação final e as exig�
     \item O que será pedido ao participante, com a estimativa de tempo por parecer.
     \item Caráter voluntário da participação e possibilidade de desistência a qualquer momento, sem prejuízo.
     \item Registro das respostas sem identificação nominal e forma de guarda dos dados.
-    \item Confidencialidade do material de leitura, que pode conter informações de repositórios da Empresa A.
+    \item Confidencialidade do material de leitura, que pode conter informações de repositórios da Empresa A, e compromisso do participante de manter sigilo sobre trechos de código e de documentos a que tiver acesso.
     \item Uso dos dados, restrito à monografia e a publicações dela derivadas.
     \item Espaço para a assinatura e para a data.
 \end{enumerate}

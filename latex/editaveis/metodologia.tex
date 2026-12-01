@@ -43,7 +43,7 @@ Esta pesquisa é predominantemente qualitativa. A análise se apoiará na leitur
 
 Segundo \citeonline{gil2002}, a pesquisa exploratória busca maior familiaridade com um problema, para torná-lo mais explícito, enquanto a pesquisa descritiva descreve as características de uma população ou de um fenômeno, com técnicas padronizadas de coleta, como a observação sistemática.
 
-Esta pesquisa é exploratória e descritiva. É exploratória porque busca compreender como os agentes podem articular evidências técnicas e documentais para apoiar a auditoria, em um portfólio que ainda será caracterizado. É descritiva porque cada auditoria realizada pelo projeto piloto será documentada, com seus achados, suas interações e seu parecer.
+Esta pesquisa é exploratória e descritiva. É exploratória porque busca compreender como os agentes podem articular evidências técnicas e documentais para apoiar a auditoria, no portfólio da Empresa A. É descritiva porque cada auditoria realizada pelo projeto piloto será documentada, com seus achados, suas interações e seu parecer.
 
 \subsection{Natureza de Pesquisa}
 \label{met-natureza}
@@ -53,15 +53,15 @@ Segundo \citeonline{silveira2009}, a pesquisa aplicada gera conhecimentos para a
 \subsection{Procedimento de Pesquisa}
 \label{met-procedimento}
 
-A pesquisa adota três procedimentos. O primeiro é a pesquisa bibliográfica. Segundo \citeonline{gil2002}, esse procedimento é desenvolvido com base em material já elaborado, constituído principalmente de livros e artigos científicos. A pesquisa bibliográfica sustenta o Referencial Teórico (Capítulo~\ref{cap-referencial-teorico}) e é detalhada na seção~\ref{met-exploratorio}.
+Segundo \citeonline{silveira2009}, a classificação quanto aos procedimentos considera a forma como a pesquisa é conduzida para obter seus dados. Esta pesquisa adota três procedimentos. O primeiro é a pesquisa bibliográfica. Segundo \citeonline{gil2002}, esse procedimento é desenvolvido com base em material já elaborado, constituído principalmente de livros e artigos científicos. A pesquisa bibliográfica sustenta o Referencial Teórico (Capítulo~\ref{cap-referencial-teorico}) e é detalhada na seção~\ref{met-exploratorio}.
 
 O segundo procedimento é a prova de conceito. O projeto piloto não pretende entregar uma solução plena, implantada na empresa, e sim indicar um caminho de solução para o apoio à auditoria de repositórios. O roteiro adotado é detalhado na seção~\ref{met-poc}.
 
-O terceiro procedimento é um estudo observacional transversal e descritivo. Nesse desenho, as variáveis são observadas em um único momento, sem acompanhar sua evolução \cite{zangirolami2018}. Por adaptação ao domínio de software, o autor aplicará a solução a versões identificadas de repositórios autorizados e registrará o funcionamento observado, sem estimar efeitos causais.
+O terceiro procedimento é um estudo observacional transversal e descritivo. Nesse desenho, as variáveis são observadas em um único momento, sem acompanhar sua evolução \cite{zangirolami2018}. Por adaptação ao domínio de software, o autor aplicará uma versão fixada da solução a versões identificadas de repositórios autorizados e registrará o funcionamento observado, sem estimar efeitos causais. O estudo é observacional porque a solução, as ferramentas, as regras e o modelo de linguagem não serão alterados durante a coleta.
 
 O planejamento também adapta diretrizes de \citeonline{runeson2009} para condução e relato de estudos de caso em engenharia de software. O estudo é detalhado na seção~\ref{met-analise}.
 
-A Figura~\ref{fig-metodo-investigativo} apresenta o encadeamento dos três procedimentos, modelado em BPMN (\textit{Business Process Model and Notation}). A BPMN é uma notação gráfica para processos, semelhante a um fluxograma e independente do ambiente de implementação \cite{omgBpmn}. Na figura, todas as atividades estão em uma única raia, pois são conduzidas pelo autor, e cada procedimento é delimitado por um grupo, elemento da notação que reúne atividades sem alterar o fluxo entre elas.
+A Figura~\ref{fig-metodo-investigativo} apresenta o encadeamento dos três procedimentos, modelado em BPMN (\textit{Business Process Model and Notation}). A BPMN é uma notação gráfica para processos, semelhante a um fluxograma e independente do ambiente de implementação \cite{omgBpmn}. Na figura, todas as atividades estão em uma única raia, pois são conduzidas pelo autor, e cada procedimento é delimitado por um grupo, elemento da notação que reúne atividades sem alterar o fluxo entre elas. No grupo da prova de conceito, a elaboração da proposta, conduzida pelo método da seção~\ref{met-modelagem}, antecede o desenvolvimento da solução. Os nomes das atividades são os mesmos dos processos e dos cronogramas da seção~\ref{met-cronogramas}, e o marcador ``+'' indica as atividades detalhadas em outras seções deste capítulo. Assim, a figura mostra como os três procedimentos se encadeiam, da fundamentação à análise dos resultados.
 
 \begin{figure}[H]
 \centering
@@ -88,11 +88,11 @@ A Tabela~\ref{tab-objetivos-metodos} relaciona cada objetivo específico, defini
 \hline
 \textbf{Objetivo específico} & \textbf{Método} & \textbf{Onde é apresentado} \\ \hline
 OE1, levantamento teórico e tecnológico & Pesquisa bibliográfica e consulta à documentação das ferramentas (seção~\ref{met-exploratorio}) & Capítulos~\ref{cap-referencial-teorico} e~\ref{cap-suporte-tecnologico} \\ \hline
-OE2, levantamento de trabalhos relacionados & Pesquisa bibliográfica com protocolo de busca e de seleção (seção~\ref{met-exploratorio}) & Seção~\ref{rt-2-6} \\ \hline
+OE2, levantamento de trabalhos relacionados & Pesquisa bibliográfica com protocolo de busca e de seleção (seção~\ref{met-exploratorio}) & seção~\ref{rt-2-6} \\ \hline
 OE3, modelagem dos agentes, do fluxo e da comunicação & Modelagem com diagramas UML (seção~\ref{met-modelagem}) & Capítulo~\ref{cap-proposta} \\ \hline
-OE4, implementação do projeto piloto & Provas de conceito em marcos, com práticas de Kanban (seções~\ref{met-poc} e~\ref{met-desenvolvimento}) & Capítulo~\ref{cap-proposta} e segunda etapa \\ \hline
+OE4, implementação do projeto piloto & Provas de conceito em marcos, organizadas pelo Scrum Solo e conduzidas com práticas de Kanban (seções~\ref{met-poc} e~\ref{met-desenvolvimento}) & Capítulo~\ref{cap-proposta} e segunda etapa \\ \hline
 OE5, rastreabilidade das interações & Registro padronizado das mensagens, das evidências e das conclusões (seção~\ref{met-coleta}) & Capítulo~\ref{cap-proposta} e análise de resultados \\ \hline
-OE6, incorporação do Agente Auditor & Regras versionadas, derivadas de insumos de governança (seção~\ref{rt-2-5-1}), a implementar nos marcos da prova de conceito & Capítulo~\ref{cap-proposta} e segunda etapa \\ \hline
+OE6, incorporação do Agente Auditor & Política de decisão com regras versionadas, derivadas de insumos de governança (seção~\ref{rt-2-5-1}) e implementadas nos marcos da prova de conceito (seção~\ref{met-poc}) & seção~\ref{prop-parecer} e segunda etapa \\ \hline
 OE7, análise dos resultados & Estudo observacional transversal e descritivo, com apreciação por especialistas (seção~\ref{met-analise}) & Análise de resultados, na segunda etapa \\ \hline
 OE8, documentação dos achados & Redação da monografia e conservação dos registros e dos instrumentos & Monografia e apêndices \\ \hline
 \end{tabularx}
@@ -103,7 +103,7 @@ OE8, documentação dos achados & Redação da monografia e conservação dos re
 \section{Método do Estudo Exploratório}
 \label{met-exploratorio}
 
-O estudo exploratório consistiu em pesquisa bibliográfica apoiada em um protocolo de busca e de seleção. Segundo \citeonline{kitchenham2007}, uma revisão sistemática da literatura em Engenharia de Software se organiza em três fases, que são o planejamento, a condução e o relato. Neste trabalho, essas fases orientaram o protocolo, mas o estudo não constitui uma revisão sistemática completa, porque a triagem foi feita por um único avaliador e não houve avaliação formal da qualidade dos estudos.
+Segundo \citeonline{kitchenham2007}, uma revisão sistemática da literatura em Engenharia de Software se organiza em três fases, que são o planejamento, a condução e o relato. Neste trabalho, essas fases orientaram o protocolo de busca e de seleção da pesquisa bibliográfica, que constituiu o estudo exploratório. O estudo segue o protocolo sem constituir uma revisão sistemática completa, porque a triagem foi feita por um único avaliador e não houve avaliação formal da qualidade dos estudos.
 
 O protocolo foi apoiado por duas ferramentas, descritas na seção~\ref{st-tcc}. O Parsifal recebeu a expressão de busca e os registros importados das bases e serviu para identificar os duplicados. Uma planilha do Microsoft Excel recebeu os registros que restaram e reuniu o protocolo, a triagem e a seleção. O percurso teve cinco passos.
 
@@ -122,7 +122,7 @@ A expressão de busca combinou três grupos de termos em inglês. O primeiro tra
 \texttt{("BDI" OR "belief-desire-intention" OR "peer-to-peer" OR "P2P" OR "decision support") AND ("software agent" OR "multi-agent" OR "multiagent" OR "agentic") AND ("governance" OR "auditing" OR "compliance" OR "security" OR "shadow AI" OR "citizen developer" OR "software quality")}
 \end{quote}
 
-Na Scopus, no IEEE e na Web of Science, a busca foi restrita a textos em inglês, das áreas de computação e de engenharia, publicados de 2019 a 2027. Depois da filtragem no Parsifal, restaram 92 registros da Web of Science, 85 da IEEE Xplore e 63 da Scopus.
+Nas três bases, a busca foi restrita a textos em inglês, das áreas de computação e de engenharia, publicados a partir de 2019. Depois da filtragem no Parsifal, restaram 92 registros da Web of Science, 85 da IEEE Xplore e 63 da Scopus.
 
 \begin{table}[H]
 \centering
@@ -155,7 +155,7 @@ Os critérios de inclusão foram alternativos. Bastava cumprir um deles, e a pla
 
 O IC1 permitiu manter estudos conceituais sem avaliação experimental. É o caso de \citeonline{rousek2026}, que declara não realizar validação empírica, e de \citeonline{yan2025}, que deixa a experimentação para trabalhos futuros.
 
-A triagem considerou o título e o resumo de cada registro e foi feita por um único avaliador, o autor. A Figura~\ref{fig-triagem} apresenta o resultado, em um fluxograma adaptado do modelo do PRISMA 2020 \cite{page2021}. Dos 240 registros, 202 foram excluídos, a maior parte por não tratar de sistemas multiagentes ou de auditoria de software (EC1) ou por pertencer a domínio alheio ao desenvolvimento de software (EC4). Os 38 registros restantes foram mantidos.
+A triagem considerou o título e o resumo de cada registro e foi feita por um único avaliador, o autor. A Figura~\ref{fig-triagem} apresenta o resultado, em um fluxograma adaptado do modelo do PRISMA (\textit{Preferred Reporting Items for Systematic Reviews and Meta-Analyses}) 2020 \cite{page2021}. Dos 240 registros, 202 foram excluídos, a maior parte por não tratar de sistemas multiagentes ou de auditoria de software (EC1) ou por pertencer a domínio alheio ao desenvolvimento de software (EC4). Os 38 registros restantes foram mantidos.
 
 \begin{figure}[H]
 \centering
@@ -171,20 +171,20 @@ Dessa leitura resultaram os nove trabalhos discutidos na seção~\ref{rt-2-6}. C
 
 Além dos registros do protocolo, o trabalho usa fontes complementares. Elas incluem normas e publicações técnicas da ISO, do IEEE, do NIST e da OWASP, trabalhos indicados pela orientação e artigos encontrados em buscas dirigidas na internet, sobre temas como DevSecOps e redes P2P. Essas fontes não passaram pelos critérios da Tabela~\ref{tab-criterios} nem integram a contagem da Figura~\ref{fig-triagem}.
 
-A documentação oficial das ferramentas fundamenta o Capítulo~\ref{cap-suporte-tecnologico} e também não integra essa seleção. Como não há registro de aplicação de \textit{snowballing}, a técnica não é declarada como procedimento do estudo.
+A documentação oficial das ferramentas fundamenta o Capítulo~\ref{cap-suporte-tecnologico} e também não integra essa seleção. O estudo não empregou \textit{snowballing}. Assim, os trabalhos relacionados resultam de um percurso registrado em cada passo, da busca à leitura, que permite rastrear a origem da comparação apresentada na seção~\ref{rt-2-6}.
 
 \section{Método da Modelagem}
 \label{met-modelagem}
 
-A modelagem representa a estrutura da solução e o comportamento esperado de seus participantes. Neste trabalho, os diagramas UML serão elaborados a partir dos objetivos, dos requisitos e das atividades de auditoria discutidas no Referencial Teórico. As notações e a ferramenta de desenho são apresentadas na seção~\ref{st-modelagem}.
+Segundo a \citeonline{omgUml}, a UML oferece a arquitetos, engenheiros e desenvolvedores de software ferramentas para a análise, o projeto e a implementação de sistemas baseados em software. Neste trabalho, a modelagem representou a estrutura da solução e o comportamento esperado de seus participantes. Os diagramas UML foram elaborados a partir dos objetivos, dos requisitos e das atividades de auditoria discutidas no Capítulo~\ref{cap-referencial-teorico}. As notações e a ferramenta de desenho são apresentadas na seção~\ref{st-modelagem}.
 
-O procedimento começa pela atribuição de responsabilidades aos agentes e pela identificação dos artefatos que cada um consome e produz. Essas definições orientam o diagrama de componentes, no qual serão representados os agentes, as interfaces e as dependências com ferramentas e serviços.
+O procedimento começou pela atribuição de responsabilidades aos agentes e pela identificação dos artefatos que cada um consome e produz. Essas definições orientaram o diagrama de componentes, que representa os agentes, as interfaces e as dependências com ferramentas e serviços.
 
-Em seguida, o diagrama de atividades descreverá o percurso de uma auditoria. Serão explicitados a distribuição das tarefas, as consultas P2P, o encerramento das análises e a consolidação pelo Auditor. A vista de implantação complementará esses modelos ao relacionar os componentes aos ambientes de execução.
+Em seguida, o diagrama de atividades descreveu o percurso de uma auditoria, com a distribuição das tarefas, as consultas P2P, o encerramento das análises e a consolidação pelo Auditor. A vista de implantação complementou esses modelos ao relacionar os componentes aos ambientes de execução.
 
-A revisão verificará a correspondência entre as vistas. Cada interação deverá envolver participantes definidos, cada evidência utilizada deverá ter uma origem identificável, e as condições de encerramento deverão permitir distinguir conclusão, falha e informação insuficiente. Também serão conferidas as regras da notação UML \cite{omgUml}.
+A revisão verificou a correspondência entre as vistas. Cada interação precisava envolver participantes definidos, cada evidência utilizada precisava ter uma origem identificável, e as condições de encerramento precisavam distinguir conclusão, falha e informação insuficiente. Também foram conferidas as regras da notação UML \cite{omgUml}.
 
-A Figura~\ref{fig-met-modelagem} apresenta esse procedimento. Quando forem encontradas inconsistências, os modelos retornarão à elaboração. As versões revistas serão conservadas e poderão receber novos ajustes a partir das verificações da PoC. Os modelos resultantes são apresentados no Capítulo~\ref{cap-proposta}.
+A Figura~\ref{fig-met-modelagem} apresenta esse procedimento. Quando foram encontradas inconsistências, os modelos retornaram à elaboração, e as versões revistas foram conservadas para receber os ajustes que as verificações da PoC indicarem. Assim, os modelos apresentados no Capítulo~\ref{cap-proposta} foram conferidos entre si antes de orientar a construção dos marcos.
 
 \begin{figure}[H]
 \centering
@@ -199,7 +199,7 @@ A Figura~\ref{fig-met-modelagem} apresenta esse procedimento. Quando forem encon
 
 Uma prova de conceito permite examinar a viabilidade de uma solução antes de seu desenvolvimento completo. A metodologia de \citeonline{prasanna2021}, proposta para iniciativas de Internet das Coisas, destaca a definição do problema, o potencial da solução e sua avaliação. Essas contribuições orientam a organização dos incrementos deste trabalho.
 
-Para a presente pesquisa, o roteiro foi adaptado em cinco atividades, que correspondem às tarefas da Figura~\ref{fig-met-poc}.
+Para a presente pesquisa, o roteiro foi adaptado em cinco atividades, que correspondem às tarefas da Figura~\ref{fig-met-poc}. Na figura, a tarefa Registrar falhas e ajustar o incremento representa o retorno previsto na quarta atividade.
 
 \begin{itemize}
     \item \textbf{Definir o objetivo e o recorte do incremento.} Delimitam-se o problema investigado e a parte da solução completa que o incremento consegue demonstrar;
@@ -227,16 +227,18 @@ A Figura~\ref{fig-met-poc} apresenta o ciclo de um incremento. Se o critério n�
 
 Os marcos específicos estão na Tabela~\ref{tab-marcos}, no Capítulo~\ref{cap-proposta}. Os marcos M0 a M4 utilizarão material sintético, e o M5 prevê a aplicação a repositórios autorizados da Empresa A. A verificação dos incrementos e o estudo observacional terão registros separados, pois cumprem finalidades diferentes.
 
-A primeira etapa já conta com uma exploração técnica por meio de um \textit{toy agent}, com comunicação com o Prosody e consulta ao SonarQube executado em Docker. Esse avanço antecede a demonstração integrada de M0. Seu estado e as capacidades ainda pendentes são registrados no Capítulo~\ref{cap-status-atual}.
+Na primeira etapa, foi realizada uma exploração técnica por meio de um \textit{toy agent}, que se comunica com o Prosody e consulta o SonarQube executado em Docker. Esse avanço antecede a demonstração integrada de M0. O Capítulo~\ref{cap-status-atual} registra o que essa exploração já realiza e o que o marco M0 acrescentará.
 
 \section{Método de Desenvolvimento}
 \label{met-desenvolvimento}
 
-O desenvolvimento será individual e organizado em fluxo contínuo de tarefas, com práticas de Kanban. A visualização do trabalho, a limitação dos itens em progresso e a definição de critérios explícitos de conclusão permitem acompanhar o fluxo e identificar impedimentos \cite{boeg2010}.
+Segundo \citeonline{pagotto2016}, o Scrum Solo adapta as práticas do Scrum ao desenvolvimento de software conduzido por uma única pessoa, com um \textit{backlog} do produto, ciclos curtos de desenvolvimento e entregas validadas junto aos interessados. Segundo \citeonline{boeg2010}, o Kanban organiza o trabalho em fluxo, com a visualização das tarefas, a limitação dos itens em progresso e critérios explícitos de conclusão, o que permite acompanhar o andamento e identificar impedimentos.
 
-O acompanhamento será feito em um quadro do GitHub Projects, cuja adoção está planejada. A ferramenta permite organizar itens de trabalho e relacioná-los a registros do repositório \cite{githubProjects}. O quadro terá quatro colunas: A Fazer, Em Andamento, Em Verificação e Concluído.
+Neste trabalho, as duas práticas serão combinadas. Do Scrum Solo vêm o \textit{backlog} do produto, formado pelas tarefas dos marcos M0 a M5, e os ciclos, que corresponderão aos marcos. Cada ciclo terminará com a demonstração do incremento à orientação, que valida a entrega e ajusta as prioridades do ciclo seguinte. Dentro de cada ciclo, as tarefas seguirão o fluxo contínuo do Kanban, e o autor selecionará a próxima tarefa quando concluir a atual.
 
-Cada tarefa será associada a um marco da PoC e conterá seu objetivo, as dependências e o critério de conclusão. O autor selecionará a próxima tarefa quando finalizar a atual. Inicialmente, será mantido um único item entre as colunas Em Andamento e Em Verificação. Impedimentos serão registrados no próprio item.
+O acompanhamento será feito em um quadro do GitHub Projects, ferramenta que permite organizar itens de trabalho e relacioná-los a registros do repositório \cite{githubProjects}. O quadro terá as colunas A Fazer, Em Andamento, Em Verificação e Concluído.
+
+Cada tarefa será associada a um marco da PoC e conterá seu objetivo, as dependências e o critério de conclusão. O limite de trabalho em progresso será de um item, somadas as colunas Em Andamento e Em Verificação, e os impedimentos serão registrados no próprio item.
 
 Ao finalizar a implementação, o autor executará as verificações previstas e conservará o resultado. Se houver falha, a tarefa retornará ao desenvolvimento. Sua conclusão exigirá o atendimento do critério definido e a identificação do \textit{commit} e dos registros correspondentes. A Figura~\ref{fig-met-desenvolvimento} apresenta o fluxo de tratamento de uma tarefa.
 
@@ -248,21 +250,21 @@ Ao finalizar a implementação, o autor executará as verificações previstas e
 \legend{Fonte: elaboração do autor, com a notação BPMN \cite{omgBpmn}. Ferramenta: draw.io.}
 \end{figure}
 
-As revisões com a orientação fornecerão subsídios para ajustar prioridades, modelos e escopo. As decisões serão registradas junto às tarefas afetadas. O código, as regras do Auditor e as configurações serão versionados com o Git, enquanto o Docker Compose conservará a configuração dos serviços necessários à execução.
+As demonstrações à orientação fornecerão subsídios para ajustar prioridades, modelos e escopo, e as decisões serão registradas junto às tarefas afetadas. O código, as regras do Auditor e as configurações serão versionados com o Git, enquanto o Docker Compose conservará a configuração dos serviços necessários à execução. Desse modo, cada marco terá um ciclo planejado e validado, e cada tarefa terá um percurso verificável dentro dele.
 
 \section{Método de Análise de Resultados}
 \label{met-analise}
 
-A análise da aplicação está planejada para a segunda etapa, por meio do estudo observacional transversal e descritivo da seção~\ref{met-procedimento}. Ela descreverá a articulação das evidências, as interações P2P e a fundamentação dos pareceres. Sua unidade será a auditoria de um \textit{commit} de repositório, com configurações identificadas das ferramentas, das regras e do modelo de linguagem.
+Segundo \citeonline{zangirolami2018}, em estudos observacionais os fenômenos são registrados de forma sistemática e padronizada, sem intervenção do pesquisador. A análise da aplicação seguirá esse desenho na segunda etapa, por meio do estudo observacional transversal e descritivo da seção~\ref{met-procedimento}. Ela descreverá a articulação das evidências, as interações P2P e a fundamentação dos pareceres. Sua unidade será a auditoria de um \textit{commit} de repositório, com configurações identificadas das ferramentas, das regras e do modelo de linguagem.
 
-O acesso aos repositórios da Empresa A e a participação dos especialistas ainda dependem de confirmação. A preparação dessas condições poderá acompanhar o desenvolvimento. A coleta começará após a autorização de uso dos repositórios e a fixação da versão da solução.
+A autorização de uso dos repositórios da Empresa A e o convite aos especialistas serão providenciados durante o desenvolvimento. A coleta começará após a autorização de uso dos repositórios e a fixação da versão da solução.
 
 Cada auditoria terá uma execução principal. Seus resultados serão conservados e contabilizados mesmo em caso de falha ou execução parcial. Eventuais reexecuções serão registradas e apresentadas separadamente.
 
 \subsection{Seleção dos Repositórios}
 \label{met-selecao}
 
-O estudo transversal permite descrever a frequência de um fenômeno em uma população definida \cite{zangirolami2018}. Neste trabalho, os repositórios deverão ter uso autorizado pela Empresa A e conter código em linguagem coberta pelas ferramentas, isto é, Python, TypeScript, JavaScript ou PHP.
+Segundo \citeonline{zangirolami2018}, o estudo transversal observa uma população definida em um único momento. Neste trabalho, essa população corresponde aos repositórios do portfólio da Empresa A, e os repositórios deverão ter uso autorizado pela Empresa A e conter código em linguagem coberta pelas ferramentas, isto é, Python, TypeScript, JavaScript ou PHP.
 
 A seleção será por disponibilidade e autorização, sem amostragem probabilística. Antes da coleta, serão registrados os repositórios elegíveis, os selecionados e os motivos de exclusão. A quantidade dependerá do acesso concedido e será informada no relato do estudo.
 
@@ -271,24 +273,26 @@ A existência de documentação não será critério de seleção. Exigi-la excl
 \subsection{Coleta dos Registros}
 \label{met-coleta}
 
-Em estudos observacionais, os fenômenos são registrados de forma sistemática e padronizada, sem intervenção do pesquisador \cite{zangirolami2018}. Como o autor desenvolve a solução, essa condição será adaptada. Durante a coleta, ele não modificará os repositórios nem a configuração do sistema. As versões das ferramentas, das regras e do modelo serão mantidas, e qualquer mudança será registrada.
+Segundo \citeonline{runeson2009}, a análise independente dos artefatos produzidos durante o trabalho é uma das formas de coleta em estudos de engenharia de software. Neste estudo, os artefatos serão os registros gerados por cada auditoria. Como o autor desenvolve a solução, a condição de não intervenção será assegurada pela fixação do sistema, isto é, durante a coleta ele não modificará os repositórios nem a configuração do sistema. As versões das ferramentas, das regras e do modelo serão mantidas, e qualquer mudança será registrada.
 
 Em cada repositório, será examinado o \textit{commit} mais recente do ramo principal no início da coleta. As auditorias ocorrerão em uma janela única, definida previamente. Serão conservados os identificadores do repositório e do \textit{commit}, os achados e relatórios originais, as consultas P2P e as conclusões antes e depois delas. Também serão registrados o contexto documental e as regras que originaram os itens do parecer.
 
-O registro incluirá os conjuntos de regras dos scanners, as bases de vulnerabilidades e as configurações de inferência. Para o modelo de linguagem, serão identificados modelo, quantização, parâmetros de geração e versão das instruções. Quando possível, esses insumos terão cópia preservada ou soma de verificação.
+O registro incluirá os conjuntos de regras dos \textit{scanners}, as bases de vulnerabilidades e as configurações de inferência. Para o modelo de linguagem, serão identificados modelo, quantização, parâmetros de geração e versão das instruções. Quando possível, esses insumos terão cópia preservada ou soma de verificação.
 
-Se uma base externa não puder ser fixada, serão conservados a data da consulta e o relatório obtido, com indicação da limitação de reprodução. A ficha proposta para esses registros consta no Apêndice~\ref{ap-ficha}.
+Se uma base externa não puder ser fixada, serão conservados a data da consulta e o relatório obtido, com indicação da limitação de reprodução. A ficha desses registros consta no Apêndice~\ref{ap-ficha}. Com ela, cada afirmação de um parecer poderá ser rastreada até a evidência, a consulta ou a regra que a originou.
 
 \subsection{Apreciação por Especialistas}
 \label{met-apreciacao}
 
-Está prevista a apreciação dos pareceres por especialistas em segurança de software atuantes no mercado, conforme a seção~\ref{1-metodologia}. Os convites e a confirmação da disponibilidade antecederão a aplicação do instrumento. A participação será voluntária, mediante Termo de Consentimento Livre e Esclarecido (TCLE), proposto no Apêndice~\ref{ap-tcle}. Os participantes não deverão ter integrado o desenvolvimento da solução e responderão de forma independente, sem conhecer as avaliações dos demais.
+Neste trabalho, a apreciação por especialistas é o julgamento de profissionais externos ao desenvolvimento sobre a clareza, a coerência e a fundamentação dos pareceres, sem repetir a auditoria. Os pareceres serão apreciados por três especialistas em segurança de software atuantes no mercado, perfil indicado na seção~\ref{1-metodologia}. Os convites e a confirmação da disponibilidade antecederão a aplicação do instrumento. A participação será voluntária, mediante Termo de Consentimento Livre e Esclarecido (TCLE), proposto no Apêndice~\ref{ap-tcle}. Os participantes não deverão ter integrado o desenvolvimento da solução e responderão de forma independente, sem conhecer as avaliações dos demais. Como o material contém trechos de código e de documentos da Empresa A, o TCLE incluirá o compromisso de sigilo sobre esse conteúdo.
 
-Cada participante receberá o parecer na tela descrita na seção~\ref{st-nextjs}, acompanhado das evidências, consultas P2P, trechos documentais e regras aplicadas. Ele julgará a clareza, a coerência com as evidências e a fundamentação nas fontes, sem repetir a auditoria. O número e o perfil dos participantes e a distribuição dos pareceres serão definidos antes da coleta e documentados. A apreciação incidirá sobre o parecer e seus anexos, sem exigir uma nova auditoria nem uma categoria de referência produzida pelo participante.
+Cada participante receberá o parecer na tela descrita na seção~\ref{st-nextjs}, acompanhado das evidências, consultas P2P, trechos documentais e regras aplicadas. Ele julgará a clareza, a coerência com as evidências e a fundamentação nas fontes, sem produzir uma categoria de referência própria. A distribuição dos pareceres entre os três especialistas será registrada.
 
-O instrumento proposto no Apêndice~\ref{ap-instrumento} tem quatro partes. A primeira registra o perfil do especialista. A segunda reúne afirmações sobre clareza, coerência e fundamentação, avaliadas por grau de concordância em escala de cinco pontos, do tipo proposto por \citeonline{likert1932}.
+O instrumento do Apêndice~\ref{ap-instrumento} tem cinco partes. A primeira registra o perfil do especialista. A segunda reúne afirmações sobre clareza, coerência e fundamentação, avaliadas por grau de concordância em escala de cinco pontos, do tipo proposto por \citeonline{likert1932}.
 
 Na terceira parte, o especialista indica se a recomendação é adequada às evidências, com as opções sim, em parte e não. Pode também declarar que o material é insuficiente para julgar. A quarta parte contém três perguntas abertas, cujas respostas serão agrupadas por tema a partir dos critérios do instrumento.
+
+A quinta parte examina o efeito das consultas P2P. Nos pareceres em que ao menos uma conclusão foi revisada após consulta, o especialista receberá também uma segunda versão, consolidada pelo Auditor a partir das conclusões anteriores às consultas, que a ficha do Apêndice~\ref{ap-ficha} conserva. As duas versões serão identificadas apenas por letras, em ordem sorteada, sem indicar qual incorporou as consultas. O especialista indicará a versão mais bem fundamentada nas evidências, ou a ausência de diferença, e justificará a escolha. Assim, a apreciação avaliará os pareceres e também a contribuição das consultas diretas entre os especialistas.
 
 Antes da aplicação aos participantes, o instrumento será testado com um parecer do cenário sintético para verificar a compreensão das perguntas e a suficiência do material de leitura. Os ajustes serão registrados e a versão final será fixada antes da coleta.
 
@@ -315,18 +319,19 @@ Consultas P2P & Consultas respondidas e conclusões mantidas ou revisadas depois
 Contexto documental & Respostas com trecho identificado, com informação ausente e com informação conflitante & Registro do agente de Requisitos e Documentação \\ \hline
 Parecer & Pareceres por categoria de recomendação e afirmações que correspondem à evidência citada & Pareceres e evidências \\ \hline
 Apreciação & Respostas sobre clareza, coerência e fundamentação, e julgamentos sobre a adequação da recomendação & Instrumento de apreciação \\ \hline
+Efeito das consultas P2P & Escolhas entre as versões anterior e posterior às consultas, nos pareceres com conclusão revisada & Instrumento de apreciação, quinta parte \\ \hline
 \end{tabularx}
 \endgroup
 \legend{Fonte: elaboração do autor.}
 \end{table}
 
-A taxa de acerto mencionada na seção~\ref{1-metodologia} será operacionalizada como taxa de adequação percebida. Ela corresponderá à proporção de julgamentos sim entre as respostas sim, em parte e não. As respostas de material insuficiente serão contadas separadamente, e a distribuição completa dos julgamentos também será apresentada.
+A taxa de acerto mencionada na seção~\ref{1-metodologia} será operacionalizada como taxa de adequação percebida. Ela corresponderá à proporção de julgamentos ``sim'' entre as respostas ``sim'', ``em parte'' e ``não''. As respostas de material insuficiente serão contadas separadamente, e a distribuição completa dos julgamentos também será apresentada.
 
-Essa medida expressa a avaliação da recomendação diante do material fornecido. Não mede a acurácia na detecção de vulnerabilidades, pois o especialista não utilizará um gabarito sobre cada repositório.
+Essa medida expressa a avaliação da recomendação diante do material fornecido. A acurácia na detecção de vulnerabilidades fica fora de seu alcance, pois o especialista não utilizará um gabarito sobre cada repositório. O efeito das consultas P2P será expresso pela proporção de comparações em que a versão posterior às consultas foi indicada como mais bem fundamentada, acompanhada da distribuição completa das escolhas.
 
 Também será conferida a correspondência das classificações dos achados com as referências indicadas pelas ferramentas, como CWE e OWASP Top 10 \cite{cweAbout,owaspTop10}. As regras do Auditor serão confrontadas com suas fontes normativas, como a LGPD \cite{lgpd2018}. Essa conferência examina a coerência com as fontes, sem comprovar a existência de uma vulnerabilidade explorável.
 
-A Figura~\ref{fig-met-analise} resume o procedimento, desde a preparação da coleta até o tratamento dos registros. O acesso autorizado é condição para iniciar as auditorias, e a participação confirmada e o consentimento são condições para a apreciação. Os três grupos da figura correspondem aos subprocessos Realizar as auditorias, Conduzir a apreciação e Analisar os resultados do processo da segunda etapa (Figura~\ref{fig-atividades-etapa2}). A falta dessas condições será registrada e exigirá reavaliar o alcance do estudo com a orientação.
+A Figura~\ref{fig-met-analise} resume o procedimento, desde a preparação da coleta até o tratamento dos registros. O acesso autorizado é condição para iniciar as auditorias, e a participação confirmada e o consentimento são condições para a apreciação. Os três grupos da figura correspondem aos subprocessos Realizar as auditorias, Conduzir a apreciação e Analisar os resultados do processo da segunda etapa (Figura~\ref{fig-atividades-etapa2}). A falta dessas condições será registrada e exigirá reavaliar o alcance do estudo com a orientação. O procedimento liga, assim, cada resultado relatado a um registro conservado durante a coleta.
 
 \begin{figure}[H]
 \centering
@@ -339,14 +344,22 @@ A Figura~\ref{fig-met-analise} resume o procedimento, desde a preparação da co
 \subsection{Limitações do Estudo}
 \label{met-limitacoes}
 
-O estudo abrangerá poucos repositórios de uma única organização, o que impede generalizar os resultados. Como o autor desenvolve a solução e conduzirá as auditorias, há risco de viés favorável à proposta. Para reduzi-lo, os critérios serão fixados antes da coleta, e está prevista a apreciação dos pareceres por especialistas externos ao desenvolvimento.
+Segundo \citeonline{runeson2009}, as ameaças à validade de um estudo em engenharia de software podem ser analisadas quanto à validade de construto, à validade interna, à validade externa e à confiabilidade. Esta seção aplica essas quatro dimensões ao estudo e indica a mitigação adotada para cada ameaça.
 
-Há também limitações técnicas. O Semgrep comunitário pode deixar de detectar vulnerabilidades (seção~\ref{st-semgrep}), e as respostas do modelo de linguagem podem variar. Os resultados dos cenários sintéticos serão distinguidos dos obtidos na Empresa A. A apreciação dos especialistas avaliará os pareceres e não assegurará que os repositórios estejam livres de problemas.
+Quanto ao construto, a apreciação medirá a percepção dos especialistas sobre os pareceres, sem um gabarito das vulnerabilidades de cada repositório. Por isso, os resultados indicarão a fundamentação percebida das recomendações, e não a segurança dos repositórios. A comparação entre as versões anterior e posterior às consultas delimita o que pode ser atribuído às interações P2P.
+
+Quanto à validade interna, o autor desenvolve a solução, conduz as auditorias e confere a correspondência entre as afirmações e as evidências, o que cria risco de viés favorável à proposta. Para reduzi-lo, os critérios e a versão do sistema serão fixados antes da coleta, as versões comparadas não serão identificadas, e os pareceres serão apreciados por especialistas externos ao desenvolvimento.
+
+Quanto à validade externa, o estudo abrangerá poucos repositórios de uma única organização, com código em Python, TypeScript, JavaScript ou PHP, o que impede generalizar os resultados. Os resultados dos cenários sintéticos dos marcos M0 a M4 serão distinguidos dos obtidos na Empresa A.
+
+Quanto à confiabilidade, as respostas do modelo de linguagem podem variar, e as bases de vulnerabilidades mudam com o tempo. Os parâmetros de geração serão fixados e registrados, e as consultas às bases externas terão data conservada (seção~\ref{met-coleta}). A seleção da literatura também depende da ordenação por relevância de cada base e da triagem por um único avaliador (seção~\ref{met-exploratorio}).
+
+Há ainda limitações técnicas e de execução. O Semgrep CE analisa cada função isoladamente e pode deixar de detectar vulnerabilidades (seção~\ref{st-semgrep}), e o desenvolvimento por um único autor, em prazo curto, restringe o número de marcos e de repositórios. Essas ameaças delimitam o alcance das conclusões da segunda etapa.
 
 \section{Processos e Cronogramas de Atividades}
 \label{met-cronogramas}
 
-Esta seção reúne os métodos anteriores nos processos das duas etapas do TCC. Os diagramas mostram a ordem das atividades, os subprocessos e os principais produtos. As tabelas descrevem as atividades e seus estados.
+Segundo a \citeonline{omgBpmn}, um processo descreve a sequência ou o fluxo de atividades de uma organização com o objetivo de realizar um trabalho. Esta seção reúne os métodos anteriores nos processos das duas etapas do TCC. Os diagramas mostram a ordem das atividades, os subprocessos e os principais produtos. As tabelas descrevem as atividades e seus estados.
 
 Cada subprocesso é detalhado em um procedimento deste capítulo. Na primeira etapa, a pesquisa bibliográfica segue a seção~\ref{met-exploratorio}, a elaboração da proposta segue a Figura~\ref{fig-met-modelagem}, e o início da prova de conceito segue a Figura~\ref{fig-met-poc}. Na segunda etapa, o desenvolvimento da solução segue as Figuras~\ref{fig-met-poc} e~\ref{fig-met-desenvolvimento}, e as auditorias, a apreciação e a análise seguem a Figura~\ref{fig-met-analise}. As revisões e os ajustes são partes das atividades de elaboração e finalização da monografia. Por isso, seu detalhamento nos fluxos não acrescenta períodos aos cronogramas.
 
@@ -379,14 +392,14 @@ A Figura~\ref{fig-atividades-etapa1} apresenta o processo. O desenvolvimento da 
 \hline
 \textbf{Atividade} & \textbf{Descrição} & \textbf{Situação} & \textbf{Produto gerado} \\ \hline
 Definir o tema & Escolha do tema e do recorte, com o apoio da orientação & Concluída & Título e recorte do trabalho \\ \hline
-Realizar a pesquisa bibliográfica & Protocolo de busca e de seleção (seção~\ref{met-exploratorio}) & Triagem concluída, leitura em andamento & Planilha de levantamento e base de referências \\ \hline
-Contextualizar o trabalho & Contextualização, questão de pesquisa, justificativa e objetivos & Consolidada & Capítulo~\ref{1-introducao} \\ \hline
-Escrever o referencial teórico & Conceitos e trabalhos relacionados & Em revisão & Capítulo~\ref{cap-referencial-teorico} \\ \hline
-Elaborar o suporte tecnológico & Seleção e descrição das ferramentas & Em revisão & Capítulo~\ref{cap-suporte-tecnologico} \\ \hline
-Especificar a metodologia & Definição dos métodos e dos cronogramas & Em revisão & Capítulo~\ref{cap-metodologia} \\ \hline
-Elaborar a proposta & Modelagem e revisão da solução, conforme a seção~\ref{met-modelagem} & Em andamento & Capítulo~\ref{cap-proposta} \\ \hline
-Iniciar a prova de conceito & Exploração técnica e preparação do fluxo integrado de M0 & Exploração inicial realizada & Comunicação com Prosody e consulta ao SonarQube \\ \hline
-Registrar o estado do trabalho & Síntese do estágio alcançado, das limitações e dos próximos passos & Em andamento & Capítulo~\ref{cap-status-atual} \\ \hline
+Realizar a pesquisa bibliográfica & Protocolo de busca e de seleção (seção~\ref{met-exploratorio}) & Concluída & Planilha de levantamento e base de referências \\ \hline
+Contextualizar o trabalho & Contextualização, questão de pesquisa, justificativa e objetivos & Concluída & Capítulo~\ref{1-introducao} \\ \hline
+Escrever o referencial teórico & Conceitos e trabalhos relacionados & Concluída & Capítulo~\ref{cap-referencial-teorico} \\ \hline
+Elaborar o suporte tecnológico & Seleção e descrição das ferramentas & Concluída & Capítulo~\ref{cap-suporte-tecnologico} \\ \hline
+Especificar a metodologia & Definição dos métodos e dos cronogramas & Concluída & Capítulo~\ref{cap-metodologia} \\ \hline
+Elaborar a proposta & Modelagem e revisão da solução, conforme a seção~\ref{met-modelagem} & Concluída & Capítulo~\ref{cap-proposta} \\ \hline
+Iniciar a prova de conceito & Exploração técnica e preparação do fluxo integrado de M0 & Exploração técnica realizada & Comunicação com Prosody e consulta ao SonarQube \\ \hline
+Registrar o estado do trabalho & Síntese do estágio alcançado, das limitações e dos próximos passos & Concluída & Capítulo~\ref{cap-status-atual} \\ \hline
 Apresentar a proposta à banca & Submissão à orientação, ajustes da monografia e apresentação & A realizar & Monografia da primeira etapa \\ \hline
 \end{tabularx}
 \endgroup
@@ -407,7 +420,7 @@ A Tabela~\ref{tab-cronograma1} apresenta o cronograma da primeira etapa, no segu
 \hline
 \textbf{Atividade} & \textbf{Ago} & \textbf{Set} & \textbf{Out} & \textbf{Nov} & \textbf{Dez} \\ \hline
 Definir o tema & X & & & & \\ \hline
-Realizar a pesquisa bibliográfica & X &  &  & & \\ \hline
+Realizar a pesquisa bibliográfica & X & X &  & & \\ \hline
 Contextualizar o trabalho &  & X & &  & \\ \hline
 Escrever o referencial teórico & & X &  &  & \\ \hline
 Elaborar o suporte tecnológico & & X &  &  & \\ \hline
@@ -424,11 +437,11 @@ Apresentar a proposta à banca & & & & & X \\ \hline
 \subsection{Atividades da Segunda Etapa}
 \label{met-etapa2}
 
-A segunda etapa começa pela incorporação dos apontamentos da banca. O desenvolvimento prosseguirá pelos marcos da PoC, com verificações técnicas e registro dos aprendizados a cada incremento. Essa análise acompanha a construção e alimenta a atualização da proposta, conforme os métodos das seções~\ref{met-poc} e~\ref{met-desenvolvimento}.
+A segunda etapa começará pela incorporação dos apontamentos da banca. O desenvolvimento prosseguirá pelos marcos da PoC, com verificações técnicas e registro dos aprendizados a cada incremento. Esse registro acompanhará a construção e alimentará a atualização da proposta, conforme os métodos das seções~\ref{met-poc} e~\ref{met-desenvolvimento}.
 
-A aplicação na Empresa A constitui um momento distinto. Com acesso autorizado e uma versão identificada da solução, serão realizadas as auditorias. A apreciação dos pareceres dependerá da confirmação dos especialistas e de seu consentimento. Os registros técnicos e as respostas obtidas subsidiarão a análise descritiva.
+A aplicação na Empresa A constitui um momento distinto. Com acesso autorizado e uma versão identificada da solução, serão realizadas as auditorias. A apreciação dos pareceres será feita pelos especialistas convidados, mediante consentimento. Os registros técnicos e as respostas obtidas subsidiarão a análise descritiva.
 
-A Figura~\ref{fig-atividades-etapa2} apresenta o processo, e a Tabela~\ref{tab-atividades2} descreve as atividades previstas. Depois do desenvolvimento, a realização das auditorias e a atualização dos Capítulos~\ref{1-introducao} a~\ref{cap-proposta} ocorrem em paralelo. A conclusão é submetida à orientação e ajustada, quando necessário, antes da defesa. Eventuais correções da banca integram a finalização do trabalho.
+A Figura~\ref{fig-atividades-etapa2} apresenta o processo, e a Tabela~\ref{tab-atividades2} descreve as atividades previstas. Depois do desenvolvimento, a realização das auditorias e a atualização dos Capítulos~\ref{1-introducao} a~\ref{cap-proposta} ocorrerão em paralelo. A conclusão será submetida à orientação e ajustada, quando necessário, antes da defesa, e as correções da banca integrarão a finalização do trabalho.
 
 \begin{figure}[H]
 \centering
@@ -492,8 +505,8 @@ Apresentar o trabalho final & & & & & X \\ \hline
 \section{Resumo do Capítulo}
 \label{met-resumo}
 
-Neste capítulo, foi apresentada a metodologia do trabalho. A pesquisa é aplicada, exploratória e descritiva, com abordagem predominantemente qualitativa, e se apoia na pesquisa bibliográfica, na prova de conceito e em um estudo observacional transversal e descritivo. A triagem da pesquisa bibliográfica foi concluída, e a modelagem da solução adotou diagramas UML.
+A pesquisa é aplicada, exploratória e descritiva, com abordagem predominantemente qualitativa, e se apoia na pesquisa bibliográfica, na prova de conceito e em um estudo observacional transversal e descritivo. A pesquisa bibliográfica foi concluída, e a modelagem da solução adotou diagramas UML conferidos entre si.
 
-A PoC avançará por incrementos, com tarefas acompanhadas por práticas de Kanban e verificações registradas durante o desenvolvimento. Na segunda etapa, a coleta em repositórios autorizados e a apreciação dos pareceres seguirão um procedimento próprio, condicionado à confirmação do acesso e dos participantes.
+A PoC avançará por marcos, organizados como ciclos do Scrum Solo e conduzidos em fluxo contínuo de tarefas, com práticas de Kanban. Na segunda etapa, a coleta em repositórios autorizados e a apreciação dos pareceres, inclusive a comparação das versões anterior e posterior às consultas P2P, seguirão o procedimento da seção~\ref{met-analise}, e as ameaças à validade delimitam o alcance dos resultados.
 
 Os processos BPMN relacionam as atividades aos produtos das duas etapas, e os cronogramas registram seus meses de execução. O Capítulo~\ref{cap-proposta} apresenta a arquitetura e os marcos aos quais esses métodos serão aplicados.
