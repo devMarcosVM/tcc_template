@@ -81,14 +81,14 @@ Outra contribuição é a de \citeonline{carvalho2026}, sobre agentes autônomos
 Neste trabalho, a auditoria de repositório reúne essas atividades, e seus termos formam uma cadeia. As ferramentas produzem achados de qualidade, de segurança e de dependências, e as evidências permitem conferi-los. Falta, porém, saber o que cada achado significa para a organização. Na metodologia de avaliação de riscos da OWASP, o impacto para o negócio é, em última análise, o fator mais importante \cite{owaspRiskRating}. Por isso, a proposta acrescenta aos achados o contexto documental, isto é, as informações registradas sobre a finalidade e a criticidade do componente examinado.
 
 Um exemplo ilustra essa relação. % V8: frase encurtada, pois repetia a definição de evidência.
-Quando uma ferramenta aponta uma vulnerabilidade em um componente, o achado pode ser conferido pelo relatório e pelo trecho de código. Se os documentos informam que o componente trata dados pessoais, essa informação acrescenta contexto à análise de seu impacto. O parecer reúne esses elementos para apoiar a decisão do responsável humano. A Figura~\ref{fig-cadeia-auditoria} resume a cadeia, com um exemplo em cada etapa.
+Quando uma ferramenta aponta uma vulnerabilidade em um componente, o achado pode ser conferido pelo relatório e pelo trecho de código. Se os documentos informam que o componente trata dados pessoais, essa informação acrescenta contexto à análise de seu impacto. O parecer reúne esses elementos para apoiar a decisão do responsável humano. A Figura~\ref{fig-cadeia-auditoria} resume essa cadeia.
 
 \begin{figure}[H]
 \centering
 \caption{Cadeia entre achado, evidência, contexto documental, conclusão e parecer}
 \label{fig-cadeia-auditoria}
 \includegraphics[width=\textwidth]{figuras/fig07-cadeia-auditoria.png}
-\legend{Fonte: elaboração do autor, com base em \citeonline{iso19011} e \citeonline{oliveira2026}.}
+\legend{Fonte: elaboração do autor, com base na ISO 19011 \cite{iso19011} e em \citeonline{oliveira2026}.}
 \end{figure}
 
 
@@ -127,9 +127,9 @@ A arquitetura híbrida descrita por \citeonline{wang2026} se aproxima do segundo
 A distribuição de funções entre agentes também é tratada na literatura como medida de segurança. \citeonline{mosciatti2026} adotam a separação de deveres como princípio de projeto. Nenhum agente reúne o contexto completo da tarefa, todas as credenciais e o acesso irrestrito às ferramentas. Trata-se de uma separação de responsabilidades dentro do sistema, que limita o efeito de um comportamento indevido. Ela não equivale à independência de auditoria discutida na seção~\ref{rt-2-1}.
 
 % V8: o Orquestrador entrou na frase, para ficar coerente com a Seção 2.4.2 e com o diagrama do Capítulo 5. Confirme com a orientadora.
-Nesta proposta, os especialistas se consultarão diretamente por P2P. O agente de Qualidade analisará os achados de qualidade. O agente de Segurança tratará das vulnerabilidades no código e nas dependências, com apoio do contexto documental fornecido pelo agente de Requisitos e Documentação.
+Nesta proposta, o agente de Qualidade examinará as métricas e as ocorrências relacionadas à qualidade do código, enquanto o de Segurança tratará dos achados no código e nas dependências. As consultas P2P permitirão compartilhar informações entre os especialistas, com apoio do contexto fornecido pelo agente de Requisitos e Documentação.
 
-O Agente Auditor exercerá o controle semi-centralizado ao consolidar as conclusões em um parecer. O Orquestrador distribuirá as tarefas, sem julgar os resultados. Essa distribuição de responsabilidades é detalhada no Capítulo~\ref{cap-proposta}.
+A distribuição das tarefas caberá ao Orquestrador, e a consolidação das conclusões em um parecer, ao Agente Auditor, que exercerá o controle semi-centralizado. Essas responsabilidades são detalhadas no Capítulo~\ref{cap-proposta}.
 
 \subsection{Modelos de agentes}
 \label{rt-2-3-2}
@@ -153,9 +153,9 @@ Para reduzi-lo, a OWASP recomenda identificar e separar o conteúdo externo, val
 
 O uso de modelos de linguagem também é objeto de auditoria. \citeonline{mokander2024} propõem três camadas complementares. A primeira examina a governança dos fornecedores; a segunda, o modelo antes de sua liberação; e a terceira, as aplicações construídas sobre ele. Os autores recomendam realismo quanto ao alcance dessas auditorias.
 
-Nesta proposta, o modelo de linguagem é um componente de terceiros. O exame se concentra em seu uso na aplicação, para interpretar documentos do projeto.
+Como o modelo de linguagem é um componente de terceiros, esta pesquisa se concentrará em seu uso na aplicação. Seu papel será interpretar documentos do projeto para fornecer contexto aos achados, enquanto a recomendação permanecerá a cargo de regras explícitas.
 
-Nesta pesquisa, a interpretação documental e a decisão permanecerão separadas. O modelo de linguagem será usado apenas na interpretação dos documentos do projeto, para fornecer o contexto documental de um achado, e a recomendação resulta de regras explícitas. Uma menção genérica a uma funcionalidade em um documento não indica quais arquivos a implementam, e uma criticidade declarada é diferente de uma criticidade inferida.
+Essa interpretação exigirá cuidado com o alcance das informações documentais. Uma menção genérica a uma funcionalidade não identifica os arquivos que a implementam. Da mesma forma, a criticidade declarada em um documento precisa ser distinguida daquela inferida pelo modelo.
 
 \section{Comunicação e Cooperação entre Agentes}
 \label{rt-2-4}
@@ -233,7 +233,7 @@ Os registros permitem inspecionar o procedimento, mas não asseguram a correçã
 
 A revisão humana também está sujeita a falhas. A dependência excessiva da automação pode prejudicar o monitoramento e enviesar decisões \cite{parasuraman1997}. Em uma tarefa de monitoramento, \citeonline{skitka1999} observaram que participantes deixaram de notar eventos não sinalizados pelo auxílio automatizado. Também seguiram suas recomendações quando elas contrariavam outros indicadores válidos. Os autores denominam esse fenômeno viés de automação.
 
-Neste trabalho, a explicabilidade será tratada como rastreabilidade estrutural. O parecer relacionará a recomendação às evidências e à regra aplicada, identificando as fontes e as lacunas. Os registros preservarão esse encadeamento para conferência pelo responsável. A utilidade das explicações será examinada pela apreciação dos especialistas em segurança, definida no Capítulo~\ref{cap-metodologia}.
+A explicabilidade será tratada neste trabalho como rastreabilidade estrutural. Para permitir a conferência pelo responsável, o parecer relacionará a recomendação às evidências e à regra aplicada, identificando as fontes e as lacunas. A utilidade dessas explicações será examinada na apreciação dos especialistas em segurança, definida no Capítulo~\ref{cap-metodologia}.
 
 \section{Trabalhos Relacionados}
 \label{rt-2-6}

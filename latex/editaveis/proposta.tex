@@ -92,9 +92,9 @@ As Figuras~\ref{fig-componentes} e~\ref{fig-componentes-ferramentas} apresentam 
 \legend{Fonte: elaboração do autor. Arquivo editável em draw.io.}
 \end{sidewaysfigure}
 
-Entre subsistemas, cada ligação apresenta as portas dos componentes cliente e fornecedor, as interfaces requerida e provida e uma dependência de uso, identificada por «use». Essa dependência indica que o cliente utiliza operações da interface do fornecedor.
+Entre subsistemas, cada ligação apresenta as portas dos componentes cliente e fornecedor, as interfaces requerida e provida e uma dependência de uso, identificada por «usa». Essa dependência indica que o cliente utiliza operações da interface do fornecedor.
 
-Dentro de Análise Especializada, as consultas P2P usam conectores de montagem. Conectores de delegação ligam as portas do subsistema aos agentes internos. Segurança requer a interface IConsultaP2P, provida por Qualidade e por Requisitos e Documentação. A resposta integra o mesmo contrato e não representa uma consulta no sentido inverso. A Tabela~\ref{tab-interfaces} descreve as interfaces.
+Dentro de Análise Especializada, as consultas P2P usam conectores de montagem. Conectores de delegação ligam as portas do subsistema aos agentes internos. O agente de Segurança requer a interface IConsultaP2P, provida pelos agentes de Qualidade e de Requisitos e Documentação. A resposta integra o mesmo contrato e não representa uma consulta no sentido inverso. A Tabela~\ref{tab-interfaces} descreve as interfaces.
 
 \begin{table}[H]
 \centering
@@ -152,9 +152,9 @@ Auditor & Aplica as regras da política de decisão às conclusões & Política 
 
 A Figura~\ref{fig-atividades-auditoria} apresenta o fluxo nominal de uma auditoria, da solicitação à decisão humana. O Orquestrador obtém a versão do repositório e distribui as tarefas aos três especialistas, que trabalham em paralelo.
 
-Segurança identifica os achados que exigem esclarecimentos e consulta Qualidade e Requisitos e Documentação. Depois das consultas, os especialistas encaminham suas conclusões ao Auditor, que aplica as regras e registra o parecer.
+O agente de Segurança identifica os achados que exigem esclarecimentos e consulta os agentes de Qualidade e de Requisitos e Documentação. Depois das consultas, os especialistas encaminham suas conclusões ao Auditor, que aplica as regras e registra o parecer.
 
-Ao concluir ou dispensar as consultas, Segurança sinalizará o fim da etapa a Qualidade e Requisitos e Documentação. O atendimento terminará após esse sinal e o tratamento das pendências, ou ao vencer o prazo definido no marco M0. Esse encerramento ocorrerá antes do envio das conclusões ao Auditor, inclusive quando nenhuma consulta for necessária.
+Ao concluir ou dispensar as consultas, o agente de Segurança sinalizará o encerramento da etapa aos agentes responsáveis pelas respostas. O atendimento terminará após esse sinal e o tratamento das pendências, ou ao vencer o prazo definido no marco M0. Esse encerramento ocorrerá antes do envio das conclusões ao Auditor, inclusive quando nenhuma consulta for necessária.
 
 Uma consulta sem resposta manterá a conclusão do especialista, encaminhada ao Auditor com essa indicação. Falhas ou análises parciais das ferramentas também serão registradas e tratadas pela política de decisão.
 
@@ -166,7 +166,7 @@ Uma consulta sem resposta manterá a conclusão do especialista, encaminhada ao 
 \legend{Fonte: elaboração do autor. Ferramenta: draw.io.}
 \end{figure}
 
-Segurança consultará Qualidade sobre a complexidade da função associada ao achado e Requisitos e Documentação sobre a finalidade e a criticidade do componente. Se o SonarQube não fornecer a medida da função, Qualidade retornará a do arquivo, identificando essa granularidade. A medida agregada não permite atribuir a complexidade a uma função específica (seção~\ref{rt-2-1-1}).
+As consultas ao agente de Qualidade buscarão a complexidade da função associada ao achado. Já as dirigidas ao agente de Requisitos e Documentação buscarão a finalidade e a criticidade do componente. Se o SonarQube não fornecer a medida da função, o agente de Qualidade retornará a do arquivo, identificando essa granularidade. A medida agregada não permite atribuir a complexidade a uma função específica (seção~\ref{rt-2-1-1}).
 
 Cada consulta identificará a auditoria e o achado. Com a resposta, o especialista manterá ou revisará sua conclusão, conservando as versões anterior e posterior (seção~\ref{met-coleta}). Quando não houver consulta, encaminhará a conclusão inicial ao Auditor.
 
@@ -331,11 +331,11 @@ O problema é verificar se agentes SPADE, comunicando-se por XMPP, conseguem dis
 
 \subsubsection*{Solução ``Ótima'' e Potencial}
 
-A solução completa é a arquitetura da Figura~\ref{fig-componentes}, com os cinco agentes, todas as ferramentas e a tela. O marco M0 demonstrará a parte central dessa solução, isto é, a distribuição das tarefas, uma consulta P2P registrada e a consolidação por regra.
+A solução completa é a arquitetura das Figuras~\ref{fig-componentes} e~\ref{fig-componentes-ferramentas}, com os cinco agentes, todas as ferramentas e a tela. O marco M0 demonstrará a parte central dessa solução, isto é, a distribuição das tarefas, uma consulta P2P registrada e a consolidação por regra.
 
 \subsubsection*{Projeto da PoC}
 
-O ambiente reunirá Prosody e SonarQube em contêineres, conforme a Figura~\ref{fig-implantacao}. Orquestrador, Qualidade, Segurança e Auditor atuarão sobre um repositório sintético preparado pelo autor. Como as ferramentas de segurança entram no marco M1, Segurança partirá de um achado sintético para consultar Qualidade.
+O ambiente reunirá Prosody e SonarQube em contêineres, conforme a Figura~\ref{fig-implantacao}. Os agentes Orquestrador, Qualidade, Segurança e Auditor atuarão sobre um repositório sintético preparado pelo autor. Como as ferramentas de segurança entram no marco M1, o agente de Segurança partirá de um achado sintético para consultar o de Qualidade.
 
 O marco será verificado pela geração de um parecer que cite a regra aplicada e a evidência de qualidade, preservando a consulta P2P realizada.
 
