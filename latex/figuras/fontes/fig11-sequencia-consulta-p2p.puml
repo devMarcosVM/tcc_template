@@ -1,0 +1,71 @@
+@startuml fig11-sequencia-consulta-p2p
+' Diagrama de sequência de uma auditoria com consulta P2P (UML 2.5.1)
+' Mensagens entre agentes: assíncronas (seta aberta, linha cheia), trocadas por XMPP,
+' com a performativa FIPA-ACL antes do nome da mensagem.
+' Autochamadas: execuções internas de cada agente (seta cheia).
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 15
+skinparam sequenceMessageAlign center
+skinparam ParticipantPadding 6
+skinparam BoxPadding 8
+hide footbox
+mainframe **sd** AuditoriaComConsultaP2P
+
+participant ":AgenteOrquestrador" as O
+participant ":AgenteDeQualidade" as Q
+participant ":AgenteDeSegurança" as S
+participant ":AgenteDeRequisitos\nEDocumentação" as R
+participant ":AgenteAuditor" as A
+
+[->> O : solicitarAuditoria(\nrepositório, <i>commit</i>)
+activate O
+par
+  O ->> Q : <i>request</i>: tarefa(<i>commit</i>)
+  activate Q
+  Q -> Q : executar\nSonarQube
+  activate Q #DDDDDD
+  deactivate Q
+else
+  O ->> S : <i>request</i>: tarefa(<i>commit</i>)
+  activate S
+  S -> S : executar Semgrep\ne análise de\ndependências
+  activate S #DDDDDD
+  deactivate S
+else
+  O ->> R : <i>request</i>: tarefa(<i>commit</i>)
+  activate R
+  R -> R : interpretar os\ndocumentos
+  activate R #DDDDDD
+  deactivate R
+end
+deactivate O
+
+opt um achado exige esclarecimento
+  S ->> Q : <i>query-ref</i>: consultaP2P(achado,\ncomplexidade da função)
+  Q ->> S : <i>inform</i>: resposta(valor\ne unidade da medida)
+  S ->> R : <i>query-ref</i>: consultaP2P(achado,\nfinalidade e criticidade)
+  R ->> S : <i>inform</i>: resposta(\ntrecho do documento)
+  S -> S : manter ou revisar\na conclusão
+  activate S #DDDDDD
+  deactivate S
+end
+
+Q ->> A : <i>inform</i>: conclusão(\nachados, evidências)
+deactivate Q
+activate A
+R ->> A : <i>inform</i>: conclusão(\ncontexto documental)
+deactivate R
+S ->> A : <i>inform</i>: conclusão(antes e\ndepois da consulta)
+deactivate S
+
+A -> A : aplicar as regras da\npolítica de decisão
+activate A #DDDDDD
+deactivate A
+A ->> O : <i>inform</i>: parecer\nconsolidado
+deactivate A
+activate O
+[<<- O : parecer consolidado
+deactivate O
+@enduml

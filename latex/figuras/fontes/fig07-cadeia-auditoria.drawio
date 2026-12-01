@@ -1,0 +1,58 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="d1" name="Cadeia achado-parecer">
+    <mxGraphModel dx="1371" dy="659" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1040" pageHeight="560" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;strokeWidth=1.5;fontFamily=Helvetica;fontSize=14;fillColor=#FFFFFF;" value="&lt;b&gt;Ferramenta de análise&lt;/b&gt;&lt;br&gt;aplica uma regra ao código" vertex="1">
+          <mxGeometry height="86" width="166" x="20" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;strokeWidth=1.5;fontFamily=Helvetica;fontSize=14;fillColor=#DAE8FC;" value="&lt;b&gt;Achado&lt;/b&gt;&lt;br&gt;ocorrência reportada pela ferramenta" vertex="1">
+          <mxGeometry height="86" width="166" x="226" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;strokeWidth=1.5;fontFamily=Helvetica;fontSize=14;fillColor=#DAE8FC;" value="&lt;b&gt;Conclusão&lt;/b&gt;&lt;br&gt;interpretação registrada por cada agente especialista" vertex="1">
+          <mxGeometry height="86" width="166" x="432" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;strokeWidth=1.5;fontFamily=Helvetica;fontSize=14;fillColor=#DAE8FC;" value="&lt;b&gt;Parecer&lt;/b&gt;&lt;br&gt;recomendação por regras explícitas, pontos de atenção e lacunas" vertex="1">
+          <mxGeometry height="86" width="166" x="638" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;strokeWidth=1.5;fontFamily=Helvetica;fontSize=14;fillColor=#FFFFFF;" value="&lt;b&gt;Decisão&lt;/b&gt;&lt;br&gt;tomada pelo responsável humano" vertex="1">
+          <mxGeometry height="86" width="166" x="844" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="c1" style="endArrow=block;endFill=1;html=1;rounded=0;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;fontFamily=Helvetica;fontSize=14;fontSize=12;labelBackgroundColor=#FFFFFF;" target="c2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="c2" style="endArrow=block;endFill=1;html=1;rounded=0;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;fontFamily=Helvetica;fontSize=14;fontSize=12;labelBackgroundColor=#FFFFFF;" target="c3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="c3" style="endArrow=block;endFill=1;html=1;rounded=0;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;fontFamily=Helvetica;fontSize=14;fontSize=12;labelBackgroundColor=#FFFFFF;" target="c4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="c4" style="endArrow=block;endFill=1;html=1;rounded=0;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;fontFamily=Helvetica;fontSize=14;fontSize=12;labelBackgroundColor=#FFFFFF;" target="c5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;strokeWidth=1.5;fontFamily=Helvetica;fontSize=14;fillColor=#FFFFFF;" value="&lt;b&gt;Evidências&lt;/b&gt;&lt;br&gt;relatório da ferramenta e trecho de código" vertex="1">
+          <mxGeometry height="80" width="166" x="226" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;strokeWidth=1.5;fontFamily=Helvetica;fontSize=14;fillColor=#FFFFFF;" value="&lt;b&gt;Contexto documental&lt;/b&gt;&lt;br&gt;finalidade e criticidade do componente" vertex="1">
+          <mxGeometry height="86" width="166" x="432" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=12;fillColor=#FFFFFF;fontFamily=Helvetica;fontSize=14;fontSize=12;" value="Documentos do projeto" vertex="1">
+          <mxGeometry height="78" width="166" x="20" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="c10" style="endArrow=block;endFill=1;html=1;rounded=0;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;fontFamily=Helvetica;fontSize=14;fontSize=12;labelBackgroundColor=#FFFFFF;" target="c2" value="permitem conferir o">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="c11" style="endArrow=block;endFill=1;html=1;rounded=0;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;fontFamily=Helvetica;fontSize=14;fontSize=12;labelBackgroundColor=#FFFFFF;" target="c3" value="ajuda a interpretar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="c12" style="endArrow=block;endFill=1;html=1;rounded=0;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;fontFamily=Helvetica;fontSize=14;fontSize=12;labelBackgroundColor=#FFFFFF;dashed=1;" target="c11" value="informam o">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" parent="1" style="text;html=1;strokeColor=none;fillColor=none;" value="" vertex="1">
+          <mxGeometry height="1" width="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
