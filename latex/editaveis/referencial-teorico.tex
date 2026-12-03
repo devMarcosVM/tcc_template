@@ -2,7 +2,7 @@
 \chapter{Referencial Teórico}
 \label{cap-referencial-teorico}
 
-Com foco em segurança de software e ênfase em auditoria, o capítulo começa apresentando a auditoria de repositórios de software (seção~\ref{rt-2-1}), cobrindo, dentre outros tópicos, aspectos de qualidade e DevSecOps. Na sequência, e como uma reflexão sobre as práticas de mercado nessa área, há menção à diversidade das automações, às plataformas \textit{low-code/no-code} e à \textit{Shadow AI} (seção~\ref{rt-2-2}), entendida como o uso de diferentes ferramentas de inteligência artificial por funcionários de uma empresa sem o conhecimento, a aprovação ou o controle dessa empresa. 
+Com foco em Segurança de Software e ênfase em auditoria, o capítulo começa apresentando a auditoria de repositórios de software (seção~\ref{rt-2-1}), cobrindo, dentre outros tópicos, aspectos de qualidade e DevSecOps. Na sequência, e como uma reflexão sobre as práticas de mercado nessa área, há menção à diversidade das automações, às plataformas \textit{low-code/no-code} e à \textit{Shadow AI} (seção~\ref{rt-2-2}), entendida como o uso de diferentes ferramentas de inteligência artificial por funcionários de uma empresa sem o conhecimento, a aprovação ou o controle dessa empresa. 
 
 O paradigma de Sistemas Multiagentes é abordado na seção~\ref{rt-2-3}, considerando, dentre outros pontos, a comunicação e a cooperação entre agentes (seção~\ref{rt-2-4}). Há um olhar ainda para governança e apoio à decisão (seção~\ref{rt-2-5}) e para os trabalhos relacionados, comparados à proposta deste trabalho (seção~\ref{rt-2-6}). Por fim, a seção~\ref{rt-resumo} resume o capítulo.
 
@@ -15,7 +15,7 @@ A independência mencionada na definição refere-se à relação entre quem ava
 
 Dois conceitos da literatura de auditoria descrevem o que esse exame produz, que são as evidências e os achados. Evidências são registros, declarações de fatos ou outras informações pertinentes aos critérios da auditoria e que podem ser verificadas \cite[item 3.10]{iso19011}. Achados são os resultados da avaliação dessas evidências em relação aos critérios \cite[item 3.11]{iso19011}. A norma trata de auditorias de sistemas de gestão, e os dois conceitos são adotados aqui por analogia.
 
-Em segurança de software, o termo achado tem um uso mais amplo. O \textit{Static Analysis Results Interchange Format} (SARIF), padrão da OASIS para a saída de ferramentas de análise estática, denomina resultado um item reportado que descreve uma condição presente em um artefato. Nesse padrão, uma regra de análise é um critério específico de correção verificado por uma ferramenta \cite{sarif210}.
+Em Segurança de Software, o termo achado tem um uso mais amplo. O \textit{Static Analysis Results Interchange Format} (SARIF), padrão da OASIS para a saída de ferramentas de análise estática, denomina resultado um item reportado que descreve uma condição presente em um artefato. Nesse padrão, uma regra de análise é um critério específico de correção verificado por uma ferramenta \cite{sarif210}.
 
 Na monografia de \citeonline{oliveira2026}, achado designa qualquer ocorrência reportada automaticamente por uma ferramenta de análise. Este trabalho adota esse uso. O relatório da ferramenta e o trecho de código apontado constituem as evidências que permitem conferir a ocorrência. Como a autora observa sobre os \textit{security hotspots}, um achado não equivale a uma vulnerabilidade confirmada e exige revisão \cite{oliveira2026}.
 
@@ -24,7 +24,7 @@ Neste trabalho, o documento que registra essa conclusão é chamado de parecer. 
 
 As subseções seguintes apresentam as atividades de uma auditoria de repositório. A última relaciona essas atividades à prática DevSecOps e ao uso que este trabalho faz delas.
 
-\subsection{Verificação de qualidade}
+\subsection{Verificação de Qualidade}
 \label{rt-2-1-1}
 
 A primeira atividade examina a qualidade do produto. A ISO/IEC 25010 define um modelo de qualidade composto por nove características, divididas em subcaracterísticas, que apoia a especificação de requisitos e a avaliação da qualidade ao longo do ciclo de vida \cite{iso25010}. Como o modelo reúne várias características, uma medida isolada não descreve a qualidade de um produto.
@@ -33,7 +33,7 @@ Parte dessas características é examinada por métricas. A complexidade ciclom�
 
 No SonarQube, a complexidade é calculada para cada função. Seu contador começa em 1 e aumenta quando o fluxo de controle se divide, com pequenas variações conforme a linguagem \cite{sonarMetrics99}. A interpretação precisa respeitar essa granularidade. Um valor apresentado para um arquivo não indica qual de suas funções concentra a complexidade.
 
-\subsection{Análise de código e de componentes}
+\subsection{Análise de Código e de Componentes}
 \label{rt-2-1-2}
 
 A segunda atividade procura problemas de segurança no código. O \textit{Secure Software Development Framework} (SSDF), do \textit{National Institute of Standards and Technology} (NIST), recomenda revisar ou analisar o código para identificar vulnerabilidades e verificar os requisitos de segurança. Também recomenda registrar e triar os problemas encontrados \cite{nistSsdf}.
@@ -46,7 +46,7 @@ Os achados de segurança costumam ser classificados por referências mantidas pe
 
 A terceira atividade trata dos componentes de terceiros. As ferramentas de análise de composição de software (\textit{Software Composition Analysis}, SCA) ajudam a identificar as bibliotecas e os pacotes que o software utiliza e a apontar os que estão desatualizados ou têm vulnerabilidades conhecidas. Como uma nova vulnerabilidade pode ser divulgada a qualquer momento, os componentes precisam ser acompanhados continuamente \cite{blackIr8397}. Na edição de 2025 do OWASP Top 10, a categoria A03:2025, \textit{Software Supply Chain Failures}, amplia a antiga categoria de componentes vulneráveis e passa a abranger as falhas na cadeia de suprimentos de software \cite{owaspTop10}.
 
-\subsection{DevSecOps e interpretação dos resultados}
+\subsection{DevSecOps e Interpretação dos Resultados}
 \label{rt-2-1-3}
 
 Essas atividades costumam ser reunidas na prática DevSecOps, isto é, na integração de princípios e práticas de segurança ao DevOps \cite{rajapakse2022}. Nessa prática, as etapas de construção e entrega do software são organizadas em esteiras de integração e entrega contínuas (CI/CD) \cite{chandramouli2024}.
@@ -86,14 +86,14 @@ O desenvolvimento por usuários de negócio e o uso não autorizado de IA são f
 \section{Sistemas Multiagentes}
 \label{rt-2-3}
 
-A auditoria de repositório envolve atividades distintas, e cada uma pede um tipo de conhecimento. Segundo \citeonline{dorri2018}, os sistemas multiagentes resolvem problemas complexos ao dividi-los em tarefas menores, atribuídas a entidades autônomas, os agentes. Essa divisão permite distribuir as atividades da auditoria entre participantes especializados. Esta seção define agente e sistema multiagente, discute a organização semi-centralizada adotada, apresenta um modelo usado nos trabalhos relacionados e delimita o papel do modelo de linguagem na proposta.
+A auditoria de repositório envolve atividades distintas, e cada uma pede um tipo de conhecimento. Segundo \citeonline{dorri2018}, os Sistemas Multiagentes resolvem problemas complexos ao dividi-los em tarefas menores, atribuídas a entidades autônomas, os agentes. Essa divisão permite distribuir as atividades da auditoria entre participantes especializados. Esta seção define agente e Sistema Multiagentes, discute a organização semi-centralizada adotada, apresenta um modelo usado nos trabalhos relacionados e delimita o papel do modelo de linguagem na proposta.
 
-\subsection{Agentes de software e responsabilidades}
+\subsection{Agentes de Software e Responsabilidades}
 \label{rt-2-3-1}
 
-Um agente de software pode ser caracterizado por autonomia, capacidade de interação social, reação às mudanças percebidas e iniciativa orientada a objetivos \cite{wooldridge1995}. Um sistema multiagente (SMA) reúne agentes que atuam e interagem em um ambiente para alcançar objetivos individuais ou coletivos \cite{wooldridge2009,lazarin2025}. Essas interações podem envolver cooperação, coordenação e negociação \cite{wooldridge2009}.
+Um agente de software pode ser caracterizado por autonomia, capacidade de interação social, reação às mudanças percebidas e iniciativa orientada a objetivos \cite{wooldridge1995}. Um Sistema Multiagentes (SMA) reúne agentes que atuam e interagem em um ambiente para alcançar objetivos individuais ou coletivos \cite{wooldridge2009,lazarin2025}. Essas interações podem envolver cooperação, coordenação e negociação \cite{wooldridge2009}.
 
-Os sistemas multiagentes são associados a cenários distribuídos. Em uma revisão sobre a interconexão de agentes, \citeonline{wang2026} observam que as implantações reais envolvem agentes distribuídos em muitos dispositivos e locais. Os autores descrevem arquiteturas híbridas, nas quais conexões P2P entre agentes convivem com agentes que concentram o registro, a descoberta e a intermediação. Eles associam os sistemas multiagentes tradicionais a uma orquestração centralizada ou semi-centralizada.
+Os Sistemas Multiagentes são associados a cenários distribuídos. Em uma revisão sobre a interconexão de agentes, \citeonline{wang2026} observam que as implantações reais envolvem agentes distribuídos em muitos dispositivos e locais. Os autores descrevem arquiteturas híbridas, nas quais conexões P2P entre agentes convivem com agentes que concentram o registro, a descoberta e a intermediação. Eles associam os Sistemas Multiagentes tradicionais a uma orquestração centralizada ou semi-centralizada.
 
 Essa distribuição pede uma arquitetura compatível. Segundo \citeonline{flores2005}, em uma rede \textit{peer-to-peer} (P2P), os participantes têm papéis equivalentes, comunicam-se diretamente e podem fornecer e consumir recursos. O autor distingue organizações descentralizadas e semi-centralizadas. Nas primeiras, não há ponto central e os nós têm a mesma importância. Nas segundas, um ou alguns nós concentram informações de controle.
 
@@ -105,7 +105,7 @@ Nesta proposta, o agente de Qualidade examinará as métricas e as ocorrências 
 
 Nesta proposta, o controle semi-centralizado ficará repartido entre dois nós. O Orquestrador concentrará a coordenação, isto é, a distribuição das tarefas, e o Agente Auditor concentrará a decisão, isto é, a consolidação das conclusões em um parecer. Essas responsabilidades são detalhadas no Capítulo~\ref{cap-proposta}.
 
-\subsection{Modelos de agentes}
+\subsection{Modelos de Agentes}
 \label{rt-2-3-2}
 
 Parte dos trabalhos relacionados descreve seus agentes pelo modelo \textit{Belief-Desire-Intention} (BDI). Nesse modelo, crenças representam o conhecimento e as percepções do agente, desejos representam seus objetivos, e intenções representam os compromissos assumidos com os objetivos selecionados. Planos descrevem as maneiras de persegui-los \cite{raoGeorgeff1995,lazarin2025}.
@@ -114,7 +114,7 @@ Parte dos trabalhos relacionados descreve seus agentes pelo modelo \textit{Belie
 
 Esta proposta aproveita dessa literatura a especialização dos agentes e a consolidação explícita dos resultados.
 
-\subsection{Interpretação documental apoiada por modelos de linguagem}
+\subsection{Interpretação Documental Apoiada por Modelos de Linguagem}
 \label{rt-2-3-3}
 
 Um modelo de linguagem pode servir a um agente como recurso para interpretar textos. No trabalho de \citeonline{yesil2026}, modelos de linguagem extraem informações dos documentos, e a decisão de autorização fica em uma camada de regras explícitas. Interpretar o conteúdo e decidir são, portanto, funções separadas.
@@ -134,21 +134,21 @@ Essa interpretação exigirá cuidado com o alcance das informações documentai
 
 Agentes especializados precisam trocar informações para concluir suas análises. Esta seção apresenta como as mensagens são representadas e define a comunicação P2P e a cooperação adotadas neste trabalho.
 
-\subsection{Mensagens, finalidade e transporte}
+\subsection{Mensagens, Finalidade e Transporte}
 \label{rt-2-4-1}
 
 Para que uma mensagem seja interpretada, importam o conteúdo transmitido e a finalidade da comunicação. Linguagens de comunicação de agentes, como a KQML (\textit{Knowledge Query and Manipulation Language}) e a FIPA-ACL (\textit{Foundation for Intelligent Physical Agents -- Agent Communication Language}), representam essas finalidades. Elas permitem distinguir, por exemplo, o fornecimento de uma informação de uma consulta dirigida a outro agente \cite{finin1994,fipaCAL2002,lazarin2025}.
 
 A representação da mensagem e o seu transporte são aspectos distintos. \citeonline{lazarin2025} transportam mensagens KQML por protocolos de correio eletrônico e traduzem os elementos entre a linguagem dos agentes e o formato de envio. O canal, portanto, pode variar, desde que os participantes consigam interpretar a mensagem. Neste trabalho, o formato das mensagens e o protocolo de transporte são especificados nos Capítulos~\ref{cap-suporte-tecnologico} e~\ref{cap-proposta}.
 
-\subsection{Interações P2P e reavaliação das conclusões}
+\subsection{Interações P2P e Reavaliação das Conclusões}
 \label{rt-2-4-2}
 
 Segundo \citeonline{flores2005}, em uma rede P2P os participantes se comunicam diretamente, e cada um pode fornecer e consumir recursos (seção~\ref{rt-2-3-1}). Neste trabalho, o recurso trocado é uma informação, e a comunicação P2P toma a forma de uma pergunta e de uma resposta entre agentes especialistas. Todo especialista poderá perguntar aos demais, e a resposta retornará ao solicitante. No projeto piloto, as perguntas partirão do agente de Segurança e serão dirigidas ao de Qualidade ou ao de Requisitos e Documentação.
 
 A comunicação direta entre agentes não exige uma rede sem intermediários. As arquiteturas híbridas combinam conexões P2P com funções concentradas de registro, descoberta e intermediação \cite{wang2026}. Aqui, P2P designa a interação lógica entre os especialistas. O transporte usa o SPADE (\textit{Smart Python Agent Development Environment}) sobre o XMPP (\textit{Extensible Messaging and Presence Protocol}), com um servidor de mensagens \cite{spadeDocs,rfc6120}, conforme o Capítulo~\ref{cap-suporte-tecnologico}.
 
-A cooperação, a coordenação e a negociação fazem parte do contexto de interação dos sistemas multiagentes \cite{lazarin2025}. Aqui, a cooperação toma a forma de uma consulta. Um especialista pede uma informação que outro pode fornecer e examina sua pertinência antes de concluir a própria análise. A resposta pode sustentar a manutenção ou a revisão da conclusão.
+A cooperação, a coordenação e a negociação fazem parte do contexto de interação dos Sistemas Multiagentes \cite{lazarin2025}. Aqui, a cooperação toma a forma de uma consulta. Um especialista pede uma informação que outro pode fornecer e examina sua pertinência antes de concluir a própria análise. A resposta pode sustentar a manutenção ou a revisão da conclusão.
 
 O significado dessas trocas depende do contexto. Ao estudar \textit{bots} da Wikipédia, \citeonline{geiger2017} mostraram que interações antes classificadas como conflitos eram, em muitos casos, atividades rotineiras e colaborativas. Por isso, as perguntas, as respostas e as conclusões serão registradas, o que permite identificar quais informações foram compartilhadas e como entraram na análise.
 
@@ -163,7 +163,7 @@ O termo negociação não é usado para essas consultas. Ele fica reservado a me
 
 As conclusões dos agentes só apoiam uma decisão se forem consolidadas por critérios conhecidos e registradas de modo verificável. Esta seção trata das políticas de governança que dão origem a esses critérios, do parecer que os aplica e dos registros que permitem explicá-lo e revisá-lo.
 
-\subsection{Governança de segurança de software, políticas e regras}
+\subsection{Governança de Segurança de Software, Políticas e Regras}
 \label{rt-2-5-1}
 
 A governança de segurança define como uma organização estabelece, comunica e acompanha sua estratégia e suas políticas de gestão de riscos. No \textit{Cybersecurity Framework} 2.0, do NIST, a função Governar orienta as demais funções conforme a missão da organização. Entre seus resultados esperados está a compreensão dos requisitos legais, regulatórios e contratuais aplicáveis \cite{nistCsf2}.
@@ -176,11 +176,11 @@ Entre as exigências legais brasileiras está a Lei Geral de Proteção de Dados
 
 Para orientar um sistema de agentes, essas políticas precisam de representação explícita. \citeonline{ait2025} propõem uma linguagem específica de domínio para representar participantes, papéis, escopos e procedimentos de governança em projetos de software. Essa organização torna explícitas as responsabilidades e a forma como as decisões são tomadas.
 
-Em sistemas multiagentes normativos, as regras podem representar obrigações, permissões e proibições. Processá-las é diferente de aplicar sanções, que exigem consequências e mecanismos próprios de execução \cite{yan2025}.
+Em Sistemas Multiagentes normativos, as regras podem representar obrigações, permissões e proibições. Processá-las é diferente de aplicar sanções, que exigem consequências e mecanismos próprios de execução \cite{yan2025}.
 
 Nesta proposta, os insumos de governança serão traduzidos em regras versionadas para o Agente Auditor. Uma diretriz corporativa não é, por si só, uma regra executável. Por isso, distinguem-se as regras demonstrativas, usadas para exercitar a solução, das institucionais, cuja tradução será acordada com os responsáveis da Empresa A. Cada regra terá registros separados de sua fonte, do critério operacional e da situação de validação.
 
-\subsection{Pareceres e delimitação da decisão}
+\subsection{Pareceres e Delimitação da Decisão}
 \label{rt-2-5-2}
 
 O apoio à decisão organiza informações e critérios para que o responsável decida com base em material que pode ser examinado. No trabalho de \citeonline{zuev2025}, a coleta dos resultados, seu processamento e a recomendação ao usuário são etapas separadas, e varreduras malsucedidas ou em número insuficiente limitam o que se pode concluir.
@@ -189,7 +189,7 @@ Neste trabalho, o parecer reunirá os achados, as conclusões dos especialistas,
 
 A recomendação não é uma decisão. Ela não aprova nem impede, de forma automática, a entrega de uma automação. A decisão cabe ao responsável humano, e o parecer identificará as situações que precisam ser encaminhadas a ele. 
 
-\subsection{Explicabilidade, rastreabilidade e revisão humana}
+\subsection{Explicabilidade, Rastreabilidade e Revisão Humana}
 \label{rt-2-5-3}
 
 Um parecer só pode ser revisado se for possível entender como ele foi produzido. \citeonline{phillips2021} propõem quatro princípios para sistemas de inteligência artificial explicáveis. O sistema deve fornecer evidências ou razões para suas saídas, e essas explicações devem ser compreensíveis para quem as recebe e refletir corretamente o processo que gerou a saída. Além disso, o sistema deve operar apenas nas condições para as quais foi projetado. Os autores distinguem a exatidão da explicação da exatidão da decisão, de modo que uma explicação fiel não torna a decisão correta.
@@ -209,7 +209,7 @@ Esta seção compara com a proposta nove trabalhos identificados na pesquisa bib
 
 Dois trabalhos tratam da passagem dos resultados de ferramentas para uma decisão. O módulo de \citeonline{zuev2025}, apresentado na seção~\ref{rt-2-1-3}, calcula indicadores e aplica regras sobre os relatórios das análises. O artigo não descreve uma arquitetura de agentes. Seu experimento, com cerca de 100 varreduras, ilustra o funcionamento do módulo, sem relatar o julgamento de especialistas sobre as recomendações.
 
-O GateLens, de \citeonline{khoee2026}, analisa dados de \textit{releases} de software automotivo. Ele usa álgebra relacional entre a consulta em linguagem natural e o código executável, permitindo inspecionar cada transformação. Os autores contrastam essa escolha com sistemas multiagentes e avaliam as respostas por comparação com um gabarito preparado por especialistas. A Figura~\ref{fig-khoee2026} apresenta esse fluxo.
+O GateLens, de \citeonline{khoee2026}, analisa dados de \textit{releases} de software automotivo. Ele usa álgebra relacional entre a consulta em linguagem natural e o código executável, permitindo inspecionar cada transformação. Os autores contrastam essa escolha com Sistemas Multiagentes e avaliam as respostas por comparação com um gabarito preparado por especialistas. A Figura~\ref{fig-khoee2026} apresenta esse fluxo.
 
 \begin{figure}[H]
 \centering
@@ -227,7 +227,7 @@ Em \citeonline{mosciatti2026}, agentes separados cuidam da obtenção de acesso,
 
 \begin{figure}[H]
 \centering
-\caption{Arquitetura multiagente proposta por Yesil, Tezel e Challenger}
+\caption{Arquitetura multiagentes proposta por Yesil, Tezel e Challenger}
 \label{fig-yesil2026}
 \includegraphics[width=0.85\textwidth]{figuras/yesil2026-arquitetura.png}
 \legend{Fonte: \citeonline{yesil2026}, sob licença CC BY-NC 4.0.}
@@ -276,4 +276,4 @@ Essa observação delimita o que a proposta examina. Na auditoria de repositóri
 
 A auditoria de repositório avalia uma versão identificada do código e de seus artefatos. Suas atividades produzem achados de qualidade, de segurança e de dependências, e as evidências permitem conferi-los. O contexto documental ajuda a interpretar o que cada achado significa para a organização. Cada agente especialista registra sua interpretação em uma conclusão, e o parecer reúne essas conclusões para apoiar a decisão do responsável humano. Esse apoio não constitui uma auditoria independente no sentido das normas.
 
-Os sistemas multiagentes distribuem essas atividades entre especialistas, que trocam informações por comunicação P2P. Um modelo de linguagem apoia apenas a obtenção do contexto documental. No controle semi-centralizado, o Agente Auditor reúne as conclusões dos especialistas e as consolida por regras derivadas de insumos de governança. Os registros de proveniência permitem explicar e revisar como cada parecer foi produzido. As tecnologias que materializam esses elementos são descritas no Capítulo~\ref{cap-suporte-tecnologico}, os procedimentos de coleta e análise, no Capítulo~\ref{cap-metodologia}, e os papéis, os fluxos e as regras da solução, no Capítulo~\ref{cap-proposta}.
+Os Sistemas Multiagentes distribuem essas atividades entre especialistas, que trocam informações por comunicação P2P. Um modelo de linguagem apoia apenas a obtenção do contexto documental. No controle semi-centralizado, o Agente Auditor reúne as conclusões dos especialistas e as consolida por regras derivadas de insumos de governança. Os registros de proveniência permitem explicar e revisar como cada parecer foi produzido. As tecnologias que materializam esses elementos são descritas no Capítulo~\ref{cap-suporte-tecnologico}, os procedimentos de coleta e análise, no Capítulo~\ref{cap-metodologia}, e os papéis, os fluxos e as regras da solução, no Capítulo~\ref{cap-proposta}.

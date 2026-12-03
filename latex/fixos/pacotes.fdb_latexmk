@@ -1,7 +1,7 @@
 # Fdb version 4
-["pdflatex"] 1793941960.31535 "/home/marcos/Documentos/TCC/tcc_template/latex/fixos/pacotes.tex" "pacotes.pdf" "pacotes" 1793941961.42767 2
+["pdflatex"] 1796327215.887 "/home/marcos/Documentos/TCC/tcc_template/latex/fixos/pacotes.tex" "pacotes.pdf" "pacotes" 1796327216.87469 2
   "/etc/texmf/web2c/texmf.cnf" 1778442623.3051 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/marcos/Documentos/TCC/tcc_template/latex/fixos/pacotes.tex" 1788061893.28788 675 4d385cd32fa83ea58baf3835515addfb ""
+  "/home/marcos/Documentos/TCC/tcc_template/latex/fixos/pacotes.tex" 1796327215.39929 673 397ef7e535ea78bb88bb7a342c0ed994 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmr10.tfm" 1136768653 1296 45809c5a464d5f32c8f98ba97c1bb47f ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmr12.tfm" 1136768653 1288 655e228510b4c2a1abe905c368440826 ""
@@ -127,8 +127,8 @@
   "/usr/share/texmf/tex/latex/lm/t1lmr.fd" 1616454256 1867 996fe743d88a01aca041ed22cc10e1bb ""
   "/usr/share/texmf/web2c/texmf.cnf" 1741904018 41538 c016915c1d51223b6dbbfe27341748a8 ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1778443601 3347373 7acc2155b192916b467697be29190e7f ""
-  "pacotes.aux" 1793941952.31404 32 3985256e7290058c681f74d7a3565a19 "pdflatex"
-  "pacotes.tex" 1788061893.28788 675 4d385cd32fa83ea58baf3835515addfb ""
+  "pacotes.aux" 1796327207.88638 32 3985256e7290058c681f74d7a3565a19 "pdflatex"
+  "pacotes.tex" 1796327215.39929 673 397ef7e535ea78bb88bb7a342c0ed994 ""
   (generated)
   "pacotes.aux"
   "pacotes.log"
