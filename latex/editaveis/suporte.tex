@@ -2,21 +2,21 @@
 \chapter{Suporte Tecnológico}
 \label{cap-suporte-tecnologico}
 
-Voltado às tecnologias que levarão os conceitos do Capítulo~\ref{cap-referencial-teorico} ao projeto piloto, o capítulo inicia pelas tecnologias de desenvolvimento (seção~\ref{st-desenvolvimento}), entre as quais se destacam a linguagem Python, o SPADE e o XMPP, que sustentarão os agentes e suas mensagens. Em seguida, como suporte à interpretação documental e às análises, são descritos o SPADE-LLM e o Ollama (seções~\ref{st-spade-llm} e~\ref{st-ollama}), as ferramentas de análise de qualidade, de segurança e de dependências (seções~\ref{st-sonar} a~\ref{st-dependencias}) e as tecnologias de apresentação, de implantação e de versionamento, isto é, o Next.js, o Docker e o Git.
+Este capítulo é voltado às tecnologias que estão sendo utilizadas para a obtenção do projeto piloto. O capítulo inicia-se pelas tecnologias de desenvolvimento (seção~\ref{st-desenvolvimento}), entre as quais se destacam a linguagem Python, o SPADE e o XMPP, que apoiam o desenvolvimento dos agentes e protocolam suas mensagens. Em seguida, como suporte à interpretação documental e às análises, são descritos o SPADE-LLM e o Ollama (seções~\ref{st-spade-llm} e~\ref{st-ollama}); as ferramentas de análise de qualidade, segurança e dependências (seções~\ref{st-sonar} a~\ref{st-dependencias}), e as tecnologias de apresentação, implantação e versionamento, sendo o Next.js, o Docker e o Git (seções~\ref{st-nextjs} a~\ref{st-git}).
 
-A seção~\ref{st-modelagem} trata das notações e das ferramentas de modelagem, com destaque para a UML (\textit{Unified Modeling Language}) e a BPMN (\textit{Business Process Model and Notation}). As ferramentas de apoio à pesquisa e à escrita completam o capítulo (seção~\ref{st-tcc}), e a seção~\ref{st-resumo} reúne as ferramentas, suas finalidades e suas versões.
+A seção~\ref{st-modelagem} trata das notações e das ferramentas de modelagem, com destaque para UML (\textit{Unified Modeling Language}) e BPMN (\textit{Business Process Model and Notation}). As ferramentas de apoio à pesquisa e à escrita completam o capítulo (seção~\ref{st-tcc}), e a seção~\ref{st-resumo} reúne as ferramentas, suas finalidades e suas versões.
 
 \section{Tecnologias de Desenvolvimento}
 \label{st-desenvolvimento}
 
-Esta seção apresenta as tecnologias empregadas no projeto piloto. Elas serão executadas localmente, o que manterá o processamento dos repositórios e dos documentos no ambiente definido para a pesquisa, observadas as condições de acesso aos dados da organização.
+Esta seção apresenta as tecnologias empregadas no projeto piloto. Elas estão sendo executadas localmente, o que mantém o processamento dos repositórios e dos documentos no ambiente definido para a pesquisa, observadas as condições de acesso aos dados da organização.
 
 \subsection{Python}
 \label{st-python}
 
-O Python será usado na implementação dos agentes e dos adaptadores das ferramentas de análise. Sua escolha decorre da compatibilidade com o SPADE e da experiência do autor. Ela independe das linguagens dos repositórios analisados.
+O Python tem sido usado na implementação dos agentes e dos adaptadores das ferramentas de análise. Sua escolha decorre da compatibilidade com o SPADE e da experiência do autor. Ela independe das linguagens dos repositórios analisados.
 
-A biblioteca padrão \texttt{asyncio} oferece programação assíncrona, comunicação de rede e controle de subprocessos \cite{pythonAsyncio}. Esses recursos apoiarão a troca de mensagens e o acompanhamento das ferramentas externas. Será adotado o Python 3.12, pois o SPADE-LLM, apresentado na seção~\ref{st-spade-llm}, exige Python 3.11 ou 3.12 \cite{spadeLlmPypi}. Na exploração técnica da primeira etapa, que não utiliza o SPADE-LLM, o \textit{toy agent} foi executado com Python 3.12 e, na execução registrada na seção~\ref{status-exploracao}, com Python 3.13.7. Como bibliotecas complementares, o Pydantic validará a estrutura das evidências e das conclusões trocadas pelos agentes e poderá gerar seu esquema JSON (\textit{JavaScript Object Notation}) \cite{pydanticDocs}. O HTTPX, cliente HTTP (\textit{Hypertext Transfer Protocol}) com interface assíncrona, fará as consultas às interfaces das ferramentas, como a do SonarQube, sem bloquear os demais comportamentos do agente \cite{httpxDocs}. O PyYAML carregará as regras do Agente Auditor, mantidas em arquivos YAML (\textit{YAML Ain't Markup Language}) \cite{pyyamlDocs}.
+A biblioteca padrão \texttt{asyncio} oferece programação assíncrona, comunicação de rede e controle de subprocessos \cite{pythonAsyncio}. Esses recursos apoiam a troca de mensagens e o acompanhamento das ferramentas externas. Adota-se o Python 3.12, pois o SPADE-LLM, apresentado na seção~\ref{st-spade-llm}, exige Python 3.11 ou 3.12 \cite{spadeLlmPypi}. Na exploração técnica da primeira etapa, que não utiliza o SPADE-LLM, o \textit{toy agent} foi executado com Python 3.12 e, na execução registrada na seção~\ref{status-exploracao}, com Python 3.13.7. Como bibliotecas complementares, o Pydantic busca validar a estrutura das evidências e das conclusões trocadas pelos agentes, podendo gerar seu esquema JSON (\textit{JavaScript Object Notation}) \cite{pydanticDocs}. O HTTPX, cliente HTTP (\textit{Hypertext Transfer Protocol}) com interface assíncrona, preocupa-se com as consultas às interfaces das ferramentas, como a do SonarQube, sem bloquear os demais comportamentos do agente \cite{httpxDocs}. O PyYAML carregará as regras do Agente Auditor, mantidas em arquivos YAML (\textit{YAML Ain't Markup Language}) \cite{pyyamlDocs}.
 
 \subsection{SPADE}
 \label{st-spade}
@@ -25,7 +25,7 @@ SPADE, sigla de \textit{Smart Python Agent Development Environment}, é uma plat
 
 A plataforma aproveita recursos do XMPP, como autenticação, diretório e canais de comunicação, próximos aos de plataformas compatíveis com a FIPA (seção~\ref{rt-2-4-1}). Em 2017, foi reescrita em Python 3 com \texttt{asyncio} \cite{spadeForeword}, reformulação apresentada por \citeonline{palanca2020}.
 
-O modelo de agente do SPADE reúne a conexão com a plataforma, o despachante de mensagens e os comportamentos \cite{palanca2020,spadeModel}. Cada agente possui um JID (\textit{Jabber ID}), composto pelo usuário e pelo domínio do servidor, como em \texttt{myagent@localhost}. Com esse identificador e uma senha, mantém uma conexão persistente com o servidor XMPP \cite{spadeModel}. A Figura~\ref{fig-spade-modelo} apresenta um diagrama de classes simplificado da UML \cite{omgUml}, com as principais classes da plataforma e os nomes usados na interface de programação (API, \textit{Application Programming Interface}) do SPADE \cite{spadeApi}. Por ser simplificado, o diagrama omite os atributos e as operações e mostra apenas as classes e suas relações. A classe \texttt{Agent} reúne os comportamentos, a presença, a interface \textit{web} e o cliente XMPP, e seu método \texttt{dispatch()} entrega cada mensagem aos comportamentos cujos modelos ela satisfaz \cite{spadeApi}. Os comportamentos derivam de \texttt{CyclicBehaviour}, cujo método \texttt{run()} é abstrato, e o \texttt{Template} e a \texttt{Message} derivam de \texttt{MessageBase}.
+O modelo de agente do SPADE reúne a conexão com a plataforma, o despachante de mensagens e os comportamentos \cite{palanca2020,spadeModel}. Cada agente possui um JID (\textit{Jabber ID}), composto pelo usuário e pelo domínio do servidor, como em \texttt{myagent@localhost}. Com esse identificador e uma senha, mantém-se uma conexão persistente com o servidor XMPP \cite{spadeModel}. A Figura~\ref{fig-spade-modelo} apresenta um diagrama de classes simplificado da UML \cite{omgUml}, com as principais classes da plataforma e os nomes usados na interface de programação (API, \textit{Application Programming Interface}) do SPADE \cite{spadeApi}. Por ser simplificado, o diagrama omite os atributos e as operações, e mostra apenas as classes e suas relações. A classe \texttt{Agent} reúne os comportamentos, a presença, a interface \textit{web} e o cliente XMPP, e seu método \texttt{dispatch()} entrega cada mensagem aos comportamentos cujos modelos ela satisfaz \cite{spadeApi}. Os comportamentos derivam de \texttt{CyclicBehaviour}, cujo método \texttt{run()} é abstrato, e o \texttt{Template} e a \texttt{Message} derivam de \texttt{MessageBase}.
 
 \begin{figure}[htbp]
 \centering
@@ -35,34 +35,34 @@ O modelo de agente do SPADE reúne a conexão com a plataforma, o despachante de
 \legend{Fonte: elaboração do autor, com base em \citeonline{spadeApi}. Ferramenta: draw.io.}
 \end{figure}
 
-Um agente pode executar vários comportamentos ao mesmo tempo, que podem ser cíclicos, periódicos, de execução única, de tempo limite ou organizados em máquina de estados finitos \cite{spadeModel}. As mensagens podem carregar metadados FIPA, representados nos formulários de dados do XMPP \cite{spadeDocs}. Cada agente pode ainda iniciar uma interface \textit{web} e registrar rotas próprias com respostas JSON \cite{spadeWeb}.
+Um agente pode executar vários comportamentos ao mesmo tempo, que podem ser cíclicos, periódicos, de execução única, de tempo limite, ou organizados em máquina de estados finitos \cite{spadeModel}. As mensagens podem carregar metadados FIPA, representados nos formulários de dados do XMPP \cite{spadeDocs}. Cada agente pode ainda iniciar uma interface \textit{web} e registrar rotas próprias com respostas JSON \cite{spadeWeb}.
 
 No projeto piloto, as rotas do Orquestrador receberão pedidos de auditoria e devolverão o andamento e o parecer, conforme a seção~\ref{st-nextjs}. Como a interface oferece ações de controle do agente, sua porta ficará restrita à rede interna dos contêineres (seção~\ref{st-docker}).
 
-Os servidores XMPP podem formar uma federação, semelhante à do correio eletrônico, mas uma aplicação SPADE também pode usar um servidor privado, sem conexão com outros servidores \cite{palanca2020}. Este trabalho adota essa opção, conforme a execução local prevista. A plataforma foi escolhida pelas características a seguir.
+Os servidores XMPP podem formar uma federação, semelhante à federação do correio eletrônico, mas uma aplicação SPADE também pode usar um servidor privado, sem conexão com outros servidores \cite{palanca2020}. Este trabalho adota essa opção, conforme a execução local prevista. A plataforma foi escolhida pelas características a seguir.
 
 \begin{itemize}
 \item \textbf{Linguagem única.} Por ser escrito em Python, o SPADE permite que os agentes e os adaptadores das ferramentas de análise sejam escritos na mesma linguagem.
-\item \textbf{Identidade dos agentes.} Como cada agente se conecta ao servidor com uma identidade própria, a origem de cada mensagem pode ser registrada, o que apoia a rastreabilidade das consultas entre os especialistas.
+\item \textbf{Identidade dos agentes.} Como cada agente conecta-se ao servidor com uma identidade própria, a origem de cada mensagem pode ser registrada, o que apoia a rastreabilidade das consultas entre os especialistas.
 \item \textbf{Interface \textit{web}.} Cada agente pode expor rotas HTTP próprias, o que permite ao Orquestrador receber os pedidos de auditoria sem um servidor adicional.
-\item \textbf{Execução assíncrona.} Os comportamentos assíncronos permitem que um agente aguarde a resposta de uma consulta ou o término de uma ferramenta sem interromper os demais agentes.
+\item \textbf{Execução assíncrona.} Os comportamentos assíncronos permitem que um agente aguarde a resposta de uma consulta, ou o término de uma ferramenta, sem interromper os demais agentes.
 \end{itemize}
 
-No projeto piloto, cada agente terá uma identidade SPADE própria e trocará mensagens por XMPP. A versão inicial reunirá Orquestrador, Qualidade, Segurança e Auditor. Requisitos e Documentação será acrescentado na etapa de interpretação documental. O SPADE fornecerá a infraestrutura, e os comportamentos e os critérios de análise são definidos neste trabalho (Capítulo~\ref{cap-proposta}).
+No projeto piloto, cada agente terá uma identidade SPADE própria e trocará mensagens por XMPP. Pretende-se que a versão inicial reúna agentes especializados, considerando: Orquestrador, Qualidade, Segurança e Auditor. O agente com foco em Requisitos e Documentação será acrescentado na etapa de interpretação documental. O SPADE fornecerá a infraestrutura, os comportamentos, e os critérios de análise definidos neste trabalho (Capítulo~\ref{cap-proposta}).
 
 \subsection{XMPP e Prosody}
 \label{st-xmpp}
 
 O XMPP é um protocolo para a troca, quase em tempo real, de dados estruturados entre entidades de rede \cite{rfc6120}. Como é o protocolo de transporte do SPADE, os agentes precisam de um servidor XMPP para se comunicar.
 
-O Prosody é um servidor XMPP escrito em Lua e distribuído sob a licença MIT. Ele se propõe a ser fácil de instalar, de configurar e de estender, além de econômico no uso de recursos \cite{prosodyHome}, e sua documentação cobre a configuração, os módulos e os certificados \cite{prosodyDocs}. O SPADE oferece um servidor embutido, mas sua documentação admite qualquer servidor XMPP e indica o Prosody como solução testada com a plataforma \cite{spadeUsage}. Por isso, o Prosody foi selecionado como servidor de mensagens do projeto piloto.
+O Prosody é um servidor XMPP escrito em Lua e distribuído sob a licença MIT. Ele se propõe a ser fácil de instalar, de configurar e de estender, além de econômico no uso de recursos \cite{prosodyHome}, e sua documentação cobre a configuração, os módulos e os certificados \cite{prosodyDocs}. O SPADE oferece um servidor embutido, mas sua documentação admite qualquer servidor XMPP, indicando o Prosody como solução testada com a plataforma \cite{spadeUsage}. Por isso, o Prosody foi selecionado como servidor de mensagens do projeto piloto.
 
 O servidor apenas transporta as mensagens. A comunicação P2P deste trabalho é a relação lógica entre os agentes que formulam e respondem às consultas, e não depende do caminho das mensagens pelo servidor.
 
 \subsection{SPADE-LLM}
 \label{st-spade-llm}
 
-O SPADE-LLM permite integrar modelos de linguagem de diferentes provedores aos agentes, inclusive modelos locais \cite{spadeLlmPlugin,spadeLlmPypi}. Ele oferece recuperação de documentos com armazenamento vetorial, respostas estruturadas segundo modelos do Pydantic e filtros de entrada e saída \cite{spadeLlmPypi}.
+O SPADE-LLM permite integrar modelos de linguagem de diferentes provedores aos agentes, inclusive modelos locais \cite{spadeLlmPlugin,spadeLlmPypi}. Ele oferece recuperação de documentos com armazenamento vetorial, respostas estruturadas, segundo modelos do Pydantic e filtros de entrada e saída \cite{spadeLlmPypi}.
 
 Esses recursos apoiarão o agente de Requisitos e Documentação na consulta aos documentos do projeto. A interpretação fornecerá contexto aos achados, em respostas com formato verificável.
 
@@ -71,16 +71,16 @@ A extensão também oferece ferramentas que o próprio modelo pode acionar e um 
 \subsection{Ollama e Modelo de Linguagem}
 \label{st-ollama}
 
-O Ollama executa modelos de linguagem na própria máquina e oferece uma interface de programação para que as aplicações os utilizem \cite{ollamaApi}. Ele também permite impor um esquema JSON às respostas do modelo \cite{ollamaStructured}, de modo que a resposta poderá ser validada pelos mesmos modelos do Pydantic usados no restante do projeto piloto. A execução local foi preferida por manter os documentos da organização no ambiente definido para a pesquisa, sem envio a serviços externos.
+O Ollama executa modelos de linguagem na própria máquina, e oferece uma interface de programação para que as aplicações os utilizem \cite{ollamaApi}. Ele também permite impor um esquema JSON às respostas do modelo \cite{ollamaStructured}, de modo que a resposta poderá ser validada pelos mesmos modelos do Pydantic usados no restante do projeto piloto. A execução local foi preferida por manter os documentos da organização no ambiente definido para a pesquisa, sem envio a serviços externos.
 
-O modelo selecionado é o Qwen3.5 9B, distribuído sob a licença Apache 2.0. Possui cerca de 9 bilhões de parâmetros, contexto nativo de 262.144 \textit{tokens} e suporte declarado a 201 línguas e dialetos \cite{qwen35Card}. No Ollama, essa versão ocupa entre 6,6 e 7,6 GB \cite{ollamaQwen35}.
+O modelo selecionado é o Qwen3.5 9B, distribuído sob a licença Apache 2.0. Possui cerca de 9 bilhões de parâmetros, contexto nativo de 262.144 \textit{tokens}, e suporte declarado a 201 línguas e dialetos \cite{qwen35Card}. No Ollama, essa versão ocupa entre 6,6 e 7,6 GB \cite{ollamaQwen35}.
 
 O contexto utilizado será limitado, pois seu aumento exige mais memória \cite{ollamaContext}. O modo de raciocínio, que pode ser desativado \cite{qwen35Card}, ficará desativado, pois a tarefa consiste em localizar trechos dos documentos e devolvê-los no esquema definido.
 
 \subsection{SonarQube e SonarScanner}
 \label{st-sonar}
 
-O SonarQube realiza análise estática de código e, conforme a edição, cobre até 29 linguagens \cite{sonarAnalysis99}. Suas regras identificam quatro tipos de ocorrência. Os \textit{bugs} afetam a confiabilidade, e as vulnerabilidades indicam código que pode ser explorado por um atacante. Os \textit{security hotspots} apontam código sensível à segurança, enquanto os \textit{code smells} indicam problemas de manutenibilidade \cite{sonarRules99}.
+O SonarQube realiza análise estática de código e, conforme a edição, cobre até 29 linguagens \cite{sonarAnalysis99}. Suas regras identificam quatro tipos de ocorrência. Os \textit{bugs} afetam a confiabilidade, e as vulnerabilidades indicam código que pode ser explorado por um atacante. Os \textit{security hotspots} apontam código sensível à segurança; enquanto os \textit{code smells} indicam problemas de manutenibilidade \cite{sonarRules99}.
 
 A distinção entre vulnerabilidade e \textit{security hotspot} depende da certeza sobre a necessidade de correção. Uma injeção de SQL é tratada como vulnerabilidade. Já a falta de uma proteção adicional, sem impacto direto, é tratada como \textit{hotspot} \cite{sonarSecurityRules99}.
 
@@ -88,20 +88,20 @@ Além de aplicar as regras, o SonarQube calcula medidas agrupadas em categorias 
 
 A análise é feita pelo SonarScanner, que examina os arquivos do projeto e envia o resultado ao servidor na forma de um relatório. O servidor coloca os relatórios em uma fila e os processa em segundo plano, de modo que a análise só está completa quando esse processamento termina \cite{sonarAnalysis99}.
 
-O SonarQube foi escolhido por reunir medidas de qualidade e regras de segurança, pela familiaridade do autor e por já estar instalado no ambiente de desenvolvimento. Ele fornecerá as evidências ao agente de Qualidade.
+O SonarQube foi escolhido por reunir medidas de qualidade e regras de segurança, pela familiaridade do autor, e por já estar instalado no ambiente de desenvolvimento. Ele fornecerá as evidências ao agente de Qualidade.
 
 \subsection{Semgrep}
 \label{st-semgrep}
 
-O Semgrep é uma ferramenta de análise estática de código aberto. Ele busca padrões para encontrar defeitos e verificar normas de codificação e segurança, com análise local e sem envio do código na configuração padrão \cite{semgrepReadme}. Sua edição comunitária, o Semgrep \textit{Community Edition} (Semgrep CE), adotada neste trabalho, cobre Python, TypeScript, JavaScript e PHP \cite{semgrepDocs}.
+O Semgrep é uma ferramenta de análise estática de código aberto. Essa ferramenta permite buscar padrões para encontrar defeitos e verificar normas de codificação e segurança, com análise local e sem envio do código na configuração padrão \cite{semgrepReadme}. Sua edição comunitária, o Semgrep \textit{Community Edition} (Semgrep CE), adotada neste trabalho, cobre Python, TypeScript, JavaScript e PHP \cite{semgrepDocs}.
 
 O Semgrep foi escolhido por cobrir, em um único analisador, as linguagens previstas para os repositórios da Empresa A. Ele fornecerá as evidências de análise estática ao agente de Segurança, sem executar o código examinado (seção~\ref{rt-2-1-2}).
 
-A análise é orientada por regras escritas em YAML, cada uma com um identificador, uma mensagem que explica a ocorrência e como corrigi-la, uma severidade, as linguagens-alvo e um padrão de código. Os padrões de uma regra podem ainda ser combinados por operadores lógicos \cite{semgrepRuleSyntax}. Eles se parecem com o próprio código, aceitam metavariáveis, como \texttt{\$X}, e são comparados de forma semântica, e não apenas textual \cite{semgrepPatternSyntax}. Cada correspondência é relatada com a mensagem e a severidade da regra, e esses relatos serão os achados que o agente de Segurança examinará.
+A análise é orientada por regras escritas em YAML, cada uma com um identificador; uma mensagem que explica a ocorrência e como corrigi-la; uma severidade; as linguagens-alvo, e um padrão de código. Os padrões de uma regra podem ainda ser combinados por operadores lógicos \cite{semgrepRuleSyntax}. Eles se parecem com o próprio código, aceitam metavariáveis, como \texttt{\$X}, e são comparados de forma semântica, e não apenas textual \cite{semgrepPatternSyntax}. Cada correspondência é relatada com a mensagem e a severidade da regra, e esses relatos serão os achados que o agente de Segurança examinará.
 
-Na edição comunitária, as linguagens citadas recebem suporte da comunidade em regime de melhor esforço, e a análise se limita ao interior de cada função \cite{semgrepDocs}. O fabricante reconhece que essa limitação pode deixar de detectar vulnerabilidades \cite{semgrepReadme}. Portanto, a ausência de achados não indica ausência de problemas.
+Na edição comunitária, as linguagens citadas recebem suporte da comunidade em regime de melhor esforço, e a análise limita-se ao interior de cada função \cite{semgrepDocs}. O fabricante reconhece que essa limitação pode deixar de detectar vulnerabilidades \cite{semgrepReadme}. Portanto, a ausência de achados não indica ausência de problemas.
 
-A edição comercial amplia a análise a outros arquivos \cite{semgrepIntro} e permite acompanhar dados não confiáveis entre funções, por análise de contaminação (\textit{taint analysis}) \cite{semgrepTaint}. Esses recursos ficam fora do escopo, restrito à edição comunitária local. O motor utiliza a licença LGPL 2.1, e as regras do fabricante têm uso restrito a fins internos \cite{semgrepLicensing}. As condições de uso e as limitações de cobertura serão registradas.
+A edição comercial amplia a análise a outros arquivos \cite{semgrepIntro}, e permite acompanhar dados não confiáveis entre funções, por análise de contaminação (\textit{taint analysis}) \cite{semgrepTaint}. Esses recursos permanecem fora do escopo, restrito à edição comunitária local. O motor utiliza a licença LGPL 2.1, e as regras do fabricante têm uso restrito a fins internos \cite{semgrepLicensing}. As condições de uso e as limitações de cobertura serão registradas.
 
 \subsection{Ferramentas de Análise de Dependências}
 \label{st-dependencias}
@@ -110,19 +110,19 @@ A análise de dependências identifica os componentes de terceiros e suas versõ
 
 \begin{itemize}
 \item \textbf{pip-audit.} Audita ambientes e arquivos de requisitos Python em busca de vulnerabilidades conhecidas, consultando o \textit{Python Packaging Advisory Database} ou o OSV (\textit{Open Source Vulnerabilities}) \cite{pipAuditDocs}. Seu recurso de correção automática não será usado, pois os agentes não alteram os repositórios analisados.
-\item \textbf{npm audit.} Comando do npm que envia ao registro de pacotes a descrição das dependências do projeto e recebe um relatório das vulnerabilidades conhecidas, com a correção indicada para cada uma \cite{npmAuditDocs}.
-\item \textbf{Composer audit.} No ecossistema PHP, confronta os pacotes com os avisos de vulnerabilidade do Packagist.org e detecta pacotes abandonados. A opção \texttt{--locked} permite auditar o arquivo de bloqueio sem instalar as dependências \cite{composerAuditDocs}.
+\item \textbf{npm audit.} Comando do npm que envia ao registro de pacotes a descrição das dependências do projeto, e recebe um relatório das vulnerabilidades conhecidas, com a correção indicada para cada uma \cite{npmAuditDocs}.
+\item \textbf{Composer audit.} No ecossistema PHP, confere os pacotes considerando os avisos de vulnerabilidade do \textit{Packagist.org} e detecta pacotes abandonados. A opção \texttt{--locked} permite auditar o arquivo de bloqueio sem instalar as dependências \cite{composerAuditDocs}.
 \item \textbf{Trivy.} \textit{Scanner} de código aberto que procura vulnerabilidades, configurações incorretas, segredos e licenças em diferentes alvos \cite{trivyDocs}. Neste trabalho, será usado sobre os arquivos do repositório, como complemento às demais ferramentas de dependências.
 \end{itemize}
 
-Diferentemente do Semgrep, essas ferramentas consultam bases de vulnerabilidades mantidas por terceiros. Essa troca de informações constará das condições de acesso acordadas com a Empresa A.
+Diferentemente do Semgrep, essas ferramentas consultam bases de vulnerabilidades mantidas por terceiros. Essa troca de informações será orientada às condições de acesso acordadas com a Empresa A.
 
 \subsection{Next.js}
 \label{st-nextjs}
 
 O Next.js é um \textit{framework} para aplicações \textit{web} baseadas em React. Ele acrescenta recursos de desenvolvimento e configura ferramentas como empacotadores e compiladores \cite{nextjsDocs}. Seus manipuladores de rota (\textit{Route Handlers}) permitem tratar requisições com as interfaces padrão da \textit{web} \cite{nextjsRouteHandlers}.
 
-Neste trabalho, o Next.js será usado na tela de solicitação das auditorias e de leitura dos pareceres. O responsável humano selecionará um repositório autorizado e sua versão, acompanhará a auditoria e consultará o resultado. A escolha decorre de seu uso como ferramenta oficial de \textit{front-end} da Empresa A.
+Neste trabalho, o Next.js será usado na tela de solicitação das auditorias e de leitura dos pareceres. O responsável humano selecionará um repositório autorizado e sua versão; acompanhará a auditoria, e consultará o resultado. A escolha decorre de seu uso como ferramenta oficial de \textit{front-end} da Empresa A.
 
 Os manipuladores de rota receberão os pedidos do navegador e os encaminharão às rotas do Orquestrador (seção~\ref{st-spade}). Isso manterá a porta do agente e a credencial dos repositórios fora do navegador. A tela apresentará o parecer JSON produzido pelo Auditor, sem calcular a recomendação.
 
@@ -159,22 +159,22 @@ Para a modelagem da arquitetura, cujos diagramas são apresentados no Capítulo~
 \section{Ferramentas de Apoio à Pesquisa e à Escrita}
 \label{st-tcc}
 
-As ferramentas de apoio à pesquisa são os recursos que sustentam o levantamento bibliográfico, a redação da monografia, a organização das referências e a comunicação com a orientação. Neste trabalho, foram utilizadas as ferramentas a seguir.
+As ferramentas de apoio à pesquisa são os recursos que sustentam o levantamento bibliográfico; a redação da monografia; a organização das referências, e a comunicação com a orientação. Neste trabalho, foram utilizadas as ferramentas a seguir.
 
 \begin{itemize}
-\item \textbf{Parsifal.} Ferramenta \textit{on-line} de apoio ao planejamento, à condução e ao relato de revisões sistemáticas da literatura em Engenharia de Software, organizada segundo as diretrizes de \citeonline{kitchenham2007}. Ela permite importar arquivos BibTeX das bases e identificar os duplicados entre as fontes \cite{parsifalAbout}. Neste trabalho, foi utilizada no registro da expressão de busca, na importação dos registros e na remoção dos duplicados (seção~\ref{met-exploratorio}).
+\item \textbf{Parsifal.} Ferramenta \textit{on-line} de apoio ao planejamento, à condução e ao relato de revisões sistemáticas da literatura em Engenharia de Software, organizada segundo as diretrizes de \citeonline{kitchenham2007}. Ela permite importar arquivos BibTeX das bases e identificar os duplicados entre as fontes \cite{parsifalAbout}. Neste trabalho, foi utilizada no registro da expressão de busca; na importação dos registros, e na remoção dos duplicados (seção~\ref{met-exploratorio}).
 \item \textbf{Microsoft Excel.} Aplicativo de planilhas e de análise de dados \cite{microsoftExcel}, utilizado no registro do protocolo, da triagem e da seleção dos registros da pesquisa bibliográfica.
 \item \textbf{LaTeX.} Sistema de preparação de documentos com recursos para textos científicos, referências cruzadas e bibliografias \cite{latexProject}, utilizado na redação da monografia.
-\item \textbf{Visual Studio Code.} Editor de código-fonte que combina a simplicidade de um editor a ferramentas de desenvolvimento, com suporte a centenas de linguagens e a extensões, disponível para macOS, Linux e Windows \cite{vscodeWhy}. Neste trabalho, foi utilizado na redação e na compilação da monografia em LaTeX e será utilizado no desenvolvimento do projeto piloto.
+\item \textbf{Visual Studio Code.} Editor de código-fonte que combina a simplicidade de um editor a ferramentas de desenvolvimento, com suporte a centenas de linguagens e a extensões, disponível para macOS, Linux e Windows \cite{vscodeWhy}. Neste trabalho, foi utilizado na redação e na compilação da monografia em LaTeX, e tem sido utilizado no desenvolvimento do projeto piloto.
 \item \textbf{Zotero.} Gerenciador de referências, utilizado na organização das referências deste trabalho. Ele permite reunir registros bibliográficos em coleções e associar arquivos e notas a cada item \cite{zoteroGuide}.
-\item \textbf{GitHub Projects.} Ferramenta de planejamento e acompanhamento integrada aos registros de trabalho do GitHub \cite{githubProjects}. Será usado para organizar as tarefas do projeto piloto em um quadro, conforme o método da seção~\ref{met-desenvolvimento}.
+\item \textbf{GitHub Projects.} Ferramenta de planejamento e acompanhamento integrada aos registros de trabalho do GitHub \cite{githubProjects}. Permite organizar as tarefas do projeto piloto em um quadro, conforme o método da seção~\ref{met-desenvolvimento}.
 \item \textbf{Slack.} Plataforma de comunicação que reúne pessoas, processos e dados em uma interface conversacional \cite{slackWhatIs}, utilizada na comunicação com os orientadores.
 \end{itemize}
 
 \section{Resumo do Capítulo}
 \label{st-resumo}
 
-Neste capítulo, foram apresentadas as tecnologias de desenvolvimento, de modelagem e de apoio à pesquisa. O SPADE e o XMPP sustentarão os agentes e suas mensagens, e o SonarQube e o Semgrep serão as fontes dos achados de qualidade e de segurança. O SPADE-LLM e o Ollama levarão o modelo de linguagem ao agente de Requisitos e Documentação.
+Neste capítulo, foram apresentadas as tecnologias de desenvolvimento, de modelagem e de apoio à pesquisa. O SPADE e o XMPP apoiam o desenvolvimento dos agentes e protocolam suas mensagens, e o SonarQube e o Semgrep são vistos como as fontes dos achados de qualidade e de segurança. O SPADE-LLM e o Ollama acordam o modelo de linguagem ao agente de Requisitos e Documentação.
 
 O Next.js apresentará os pareceres, e o Docker reunirá os serviços em contêineres. A Tabela~\ref{quadro-tecnologias} resume a finalidade, o endereço de acesso e a versão de cada ferramenta, e o Capítulo~\ref{cap-metodologia} apresenta os procedimentos que orientam o uso dessas ferramentas na pesquisa.
 
