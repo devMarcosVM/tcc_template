@@ -22,7 +22,7 @@ O sistema não corrigirá o código nem modificará o repositório. As análises
 
 A Tabela~\ref{tab-requisitos} apresenta os requisitos da solução, derivados dos objetivos específicos (seção~\ref{1-objetivos-especificos}) e dos conceitos do Capítulo~\ref{cap-referencial-teorico}.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Requisitos da solução}
 \label{tab-requisitos}
@@ -53,7 +53,7 @@ RNF05 & Executar os serviços em contêineres, com a mesma configuração em tod
 \legend{Fonte: elaboração do autor.}
 \end{table}
 
-Os requisitos ligam, assim, cada capacidade da solução a um objetivo específico, e são eles que a Tabela~\ref{tab-marcos-requisitos} distribui entre os marcos da prova de conceito.
+Os requisitos ligam, assim, cada capacidade da solução a um objetivo específico, e são eles que a Tabela~\ref{tab-marcos} distribui entre os marcos da prova de conceito.
 
 \section{Arquitetura da Solução}
 \label{prop-arquitetura}
@@ -62,7 +62,7 @@ Segundo \citeonline{flores2005}, em uma organização P2P semi-centralizada um o
 
 As Figuras~\ref{fig-componentes} e~\ref{fig-componentes-ferramentas} apresentam duas vistas do diagrama de componentes UML \cite{omgUml}. A primeira mostra a coordenação, as consultas P2P e a consolidação. A segunda detalha as dependências das ferramentas de análise.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \caption{Diagrama de componentes: coordenação, especialistas e consolidação}
 \label{fig-componentes}
@@ -75,7 +75,7 @@ As Figuras~\ref{fig-componentes} e~\ref{fig-componentes-ferramentas} apresentam 
 \legend{Fonte: elaboração do autor. Ferramenta: draw.io.}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \caption{Diagrama de componentes: dependências das ferramentas de análise}
 \label{fig-componentes-ferramentas}
@@ -92,7 +92,7 @@ Entre subsistemas, cada ligação apresenta as portas dos componentes cliente e 
 
 Dentro de Análise Especializada, as consultas P2P usam conectores de montagem. Conectores de delegação ligam as portas do subsistema aos agentes internos. O agente de Segurança requer a interface IConsultaP2P, provida pelos agentes de Qualidade e de Requisitos e Documentação. A resposta integra o mesmo contrato. Todo especialista terá identidade própria e canal para consultar os demais, e o recorte do projeto piloto exercita o agente de Segurança como solicitante, pois seus achados são os que mais dependem do contexto de qualidade e de documentação. A Tabela~\ref{tab-interfaces} descreve as interfaces.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Interfaces do diagrama de componentes}
 \label{tab-interfaces}
@@ -121,7 +121,7 @@ I10 -- IInferência & Ollama, para o agente de Requisitos e Documentação & Int
 
 A Tabela~\ref{tab-responsabilidades} resume a responsabilidade de cada agente, as fontes que usa e o que produz. A distribuição dos achados entre os agentes segue a seção~\ref{rt-2-3-1}. Com essa divisão, cada agente responde por um tipo de evidência, e nenhum deles reúne sozinho a análise e a decisão.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Responsabilidades dos agentes}
 \label{tab-responsabilidades}
@@ -143,6 +143,18 @@ Auditor & Aplica as regras da política de decisão às conclusões & Política 
 \legend{Fonte: elaboração do autor.}
 \end{table}
 
+Além dos componentes, a vista de implantação relaciona a solução aos ambientes de execução, conforme o método da seção~\ref{met-modelagem}. A Figura~\ref{fig-implantacao} apresenta a implantação do projeto piloto, com os contêineres, a rede interna e os acessos externos, isto é, o navegador do responsável, o GitHub e as bases de avisos de vulnerabilidades consultadas pelas ferramentas de dependências. Na figura, o computador hospedeiro e a estação do responsável são dispositivos, e o Docker Engine, cada contêiner e o navegador são ambientes de execução. Os agentes e o modelo de linguagem aparecem como artefatos, isto é, os arquivos implantados em cada ambiente. Os artefatos dos agentes manifestam os componentes de mesmo nome do diagrama de componentes (Figura~\ref{fig-componentes}), e a aplicação Next.js manifesta o componente Tela de pareceres. Os nós fora do computador hospedeiro, cujo ambiente não é controlado pelo projeto, levam o estereótipo «serviço externo», e cada caminho de comunicação indica o protocolo utilizado \cite{omgUml}.
+
+\begin{figure}[htbp]
+\centering
+\caption{Diagrama de implantação do projeto piloto}
+\label{fig-implantacao}
+\includegraphics[width=\textwidth]{figuras/fig09-implantacao-docker.png}
+\legend{Fonte: elaboração do autor. Ferramenta: draw.io.}
+\end{figure}
+
+A vista mostra, assim, que somente a tela fica exposta ao navegador e que os agentes, o servidor de mensagens e as ferramentas permanecem na rede interna dos contêineres (seção~\ref{st-docker}).
+
 \section{Fluxo de uma Auditoria e Comunicação P2P}
 \label{prop-fluxo}
 
@@ -154,7 +166,7 @@ Ao concluir ou dispensar as consultas, o agente de Segurança sinalizará o ence
 
 Uma consulta sem resposta manterá a conclusão do especialista, encaminhada ao Auditor com essa indicação. Falhas ou análises parciais das ferramentas também serão registradas e tratadas pela política de decisão.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \caption{Diagrama de atividades de uma auditoria}
 \label{fig-atividades-auditoria}
@@ -181,7 +193,7 @@ A severidade atribuída pela ferramenta permanecerá a mesma após a consulta. O
 
 Neste trabalho, o parecer é o documento em que o Agente Auditor reúne as conclusões dos especialistas e a recomendação resultante das regras (seção~\ref{rt-2-5}). O Agente Auditor aplicará as regras da política de decisão, mantida em um arquivo YAML versionado, às conclusões dos especialistas. As regras serão derivadas de insumos de governança (seção~\ref{rt-2-5-1}), e cada regra aplicada será registrada no parecer. Como a decisão cabe ao responsável humano (seção~\ref{prop-requisitos}), as categorias do parecer são nomeadas como recomendações, conforme a Tabela~\ref{tab-categorias}.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Categorias de recomendação do parecer}
 \label{tab-categorias}
@@ -194,18 +206,18 @@ Neste trabalho, o parecer é o documento em que o Agente Auditor reúne as concl
 \hline
 \textbf{Categoria} & \textbf{Condição} \\ \hline
 Bloqueio recomendado & Ao menos uma regra de bloqueio foi acionada, por exemplo, uma dependência com vulnerabilidade de pontuação CVSS (\textit{Common Vulnerability Scoring System}) entre 9,0 e 10,0 \cite{cvss31} ou um achado de código classificado como crítico pela regra do Semgrep \cite{semgrepRuleSyntax} \\ \hline
-Revisão manual recomendada & Nenhuma regra de bloqueio foi acionada, mas ao menos uma regra de revisão foi acionada, por exemplo, por falha de ferramenta, por lacuna exigida pela política ou por conclusão revisada em consulta P2P \\ \hline
+Revisão manual recomendada & Nenhuma regra de bloqueio foi acionada, mas ao menos uma regra de revisão foi acionada, por exemplo, por falha de ferramenta, por lacuna exigida pela política ou por achado de severidade alta em dependência \\ \hline
 Sem impedimentos identificados & A execução foi completa, e nenhuma regra de bloqueio ou de revisão foi acionada \\ \hline
 \end{tabularx}
 \endgroup
 \legend{Fonte: elaboração do autor.}
 \end{table}
 
-As classificações têm origens distintas. A pontuação CVSS vem das bases de avisos, enquanto a severidade do Semgrep é definida pelo autor da regra \cite{semgrepRuleSyntax}. Por isso, as severidades serão normalizadas antes da consolidação. Quando uma ferramenta de dependências não informar a pontuação CVSS, ela será obtida nas bases de avisos pelo identificador da vulnerabilidade, e a severidade de cada regra do Semgrep será convertida para a escala da política (baixa, média, alta e crítica) por uma tabela de correspondência registrada no próprio arquivo da política. Uma vulnerabilidade sem pontuação será registrada como lacuna. A política avaliará primeiro as regras de bloqueio e, depois, as de revisão.
+As classificações têm origens distintas. A pontuação CVSS vem das bases de avisos, enquanto a severidade do Semgrep é definida pelo autor da regra \cite{semgrepRuleSyntax}. Por isso, as severidades serão normalizadas antes da consolidação. Quando uma ferramenta de dependências não informar a pontuação CVSS, ela será obtida nas bases de avisos pelo identificador da vulnerabilidade, e a severidade de cada regra do Semgrep será convertida para a escala da política (baixa, média, alta e crítica) por uma tabela de correspondência registrada no próprio arquivo da política. Uma vulnerabilidade sem pontuação será registrada como lacuna. A política avaliará primeiro as regras de bloqueio e, depois, as de revisão. Por fim, as regras de atenção registrarão pontos de atenção, sem alterar a categoria da recomendação.
 
 A última categoria indica que nenhuma condição de bloqueio ou revisão foi encontrada com os insumos disponíveis, sem atestar a segurança do repositório. O \textit{quality gate} do SonarQube será incluído como evidência, sem determinar a categoria da recomendação.
 
-O Código~\ref{cod-politica} exemplifica a política em YAML para o cenário da Figura~\ref{fig-prototipo-parecer}. Cada regra contém identificador, tipo, natureza demonstrativa ou institucional, fundamento e condição de acionamento (seção~\ref{rt-2-5-1}). Todas as regras do exemplo são demonstrativas e foram propostas pelo autor, sem validação para uso institucional.
+O Código~\ref{cod-politica} exemplifica a política em YAML para o cenário da Figura~\ref{fig-prototipo-parecer}. O bloco de normalização converte a pontuação CVSS pelas faixas qualitativas da versão 3.1 \cite{cvss31} e a severidade das regras do Semgrep, inclusive seus níveis antigos, pela correspondência entre níveis indicada na documentação da ferramenta \cite{semgrepRuleSyntax}. Assim, as condições das regras usam uma única escala. Cada regra contém identificador, tipo, natureza demonstrativa ou institucional, fundamento e condição de acionamento (seção~\ref{rt-2-5-1}). A regra R-04 é de atenção, e por isso a revisão de uma conclusão após consulta P2P fica registrada no parecer sem determinar sua categoria. Todas as regras do exemplo são demonstrativas e foram propostas pelo autor, sem validação para uso institucional.
 
 O fundamento indica a fonte que motiva a regra, sem atribuir a ela o limiar ou a categoria escolhidos. O Art.~46 da LGPD, por exemplo, exige medidas de segurança, mas não determina o limiar de severidade média da regra R-03 \cite{lgpd2018}. As regras concretas serão elaboradas a partir do marco M0, com registro da origem e validação. Dessa forma, cada recomendação do parecer poderá ser explicada pela regra, pela evidência e pela fonte normativa que a sustentam.
 
@@ -216,21 +228,24 @@ O fundamento indica a fonte que motiva a regra, sem atribuir a ela o limiar ou a
 politica:
   versao: "0.1"
   status_validacao: proposta_nao_validada
-  ordem_avaliacao: [bloqueio, revisao]
+  ordem_avaliacao: [bloqueio, revisao, atencao]
+
+normalizacao:
+  escala: [baixa, media, alta, critica]
+  cvss_v31: {baixa: [0.1, 3.9], media: [4.0, 6.9], alta: [7.0, 8.9], critica: [9.0, 10.0]}
+  semgrep: {LOW: baixa, MEDIUM: media, HIGH: alta, CRITICAL: critica,
+            INFO: baixa, WARNING: media, ERROR: alta}
+  sem_pontuacao: lacuna
 
 regras:
   - id: R-00
     tipo: bloqueio
     natureza: demonstrativa
-    descricao: Achado crítico no código ou dependência com vulnerabilidade crítica
-    fundamento: CVSS v3.1, faixa crítica (dependências), e severidade do Semgrep (código)
+    descricao: Achado crítico no código ou nas dependências
+    fundamento: CVSS v3.1, faixa crítica, e severidade do Semgrep
     condicao:
-      ou:
-        - dominio: [dependencias]
-          cvss_minimo: 9.0
-        - dominio: [seguranca_codigo]
-          severidade: critica
-
+      dominio: [seguranca_codigo, dependencias]
+      severidade_minima: critica
   - id: R-01
     tipo: revisao
     natureza: demonstrativa
@@ -238,7 +253,6 @@ regras:
     fundamento: OWASP SAMM, prática Política e Conformidade
     condicao:
       lacuna_documental: criticidade_nao_declarada
-
   - id: R-02
     tipo: revisao
     natureza: demonstrativa
@@ -246,7 +260,6 @@ regras:
     fundamento: ISO 19011:2026, item 3.10 (evidência de auditoria)
     condicao:
       estado_ferramenta: [falha, parcial]
-
   - id: R-03
     tipo: revisao
     natureza: demonstrativa
@@ -258,15 +271,13 @@ regras:
       contexto_documental:
         trata_dados_pessoais: true
         trecho_citado: obrigatorio
-
   - id: R-04
-    tipo: revisao
+    tipo: atencao
     natureza: demonstrativa
     descricao: Conclusão de especialista revisada após consulta P2P
     fundamento: critério de rastreabilidade do projeto piloto
     condicao:
       conclusao_revisada_p2p: true
-
   - id: R-05
     tipo: revisao
     natureza: demonstrativa
@@ -281,7 +292,7 @@ regras:
 
 O parecer será gravado em JSON pelo Auditor e apresentado pela tela em Next.js, por meio das rotas \textit{web} do Orquestrador. A Figura~\ref{fig-prototipo-parecer} apresenta um protótipo dessa tela, com dados ilustrativos. No protótipo, a tela não atribui nota ao repositório. Ela mostra os limites de cobertura ao lado das contagens, liga cada ponto de atenção à evidência e exibe as consultas P2P, com a situação da conclusão e a prioridade antes e depois.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \caption{Protótipo da tela de parecer}
 \label{fig-prototipo-parecer}
@@ -292,49 +303,26 @@ O parecer será gravado em JSON pelo Auditor e apresentado pela tela em Next.js,
 \section{Provas de Conceito Elencadas}
 \label{prop-pocs}
 
-Neste trabalho, um marco é um incremento da solução com capacidade delimitada e critério observável de conclusão, conforme o método orientado a provas de conceito (seção~\ref{met-poc}). A solução será construída em seis marcos. A Tabela~\ref{tab-marcos} delimita suas capacidades, e a Tabela~\ref{tab-marcos-requisitos} relaciona cada marco aos requisitos que ele começa a atender.
+Neste trabalho, um marco é um incremento da solução com capacidade delimitada e critério observável de conclusão, conforme o método orientado a provas de conceito (seção~\ref{met-poc}). A solução será construída em seis marcos. A Tabela~\ref{tab-marcos} delimita a capacidade de cada marco e os requisitos que ele começa a atender.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
-\caption{Marcos da prova de conceito}
+\caption{Marcos da prova de conceito e requisitos atendidos}
 \label{tab-marcos}
 \begingroup
 \footnotesize
 \SingleSpacing
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.15}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.2cm}}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{1.6cm}}
 \hline
-\textbf{Marco} & \textbf{Capacidade acrescentada} & \textbf{Situação} \\ \hline
-M0 & Ambiente em contêineres com o Prosody e o SonarQube. Quatro agentes SPADE (Orquestrador, Qualidade, Segurança e Auditor), evidências de qualidade do SonarQube, um achado de segurança sintético, uma consulta P2P do agente de Segurança ao de Qualidade e uma regra do Auditor em arquivo YAML & Planejado \\ \hline
-M1 & Evidências de análise estática de segurança com o Semgrep, para Python, TypeScript, JavaScript e PHP & Planejado \\ \hline
-M2 & Agente de Requisitos e Documentação, com o SPADE-LLM e o modelo de linguagem executado pelo Ollama, e consultas P2P de contexto documental & Planejado \\ \hline
-M3 & Análise de dependências no agente de Segurança, com o pip-audit, o npm audit, o Composer audit e o Trivy & Planejado \\ \hline
-M4 & Tela em Next.js para solicitar auditorias e apresentar os pareceres, com as rotas \textit{web} do Orquestrador e o acesso aos repositórios privados por credencial somente de leitura & Planejado \\ \hline
-M5 & Aplicação a repositórios autorizados da Empresa A & Planejado \\ \hline
-\end{tabularx}
-\endgroup
-\legend{Fonte: elaboração do autor.}
-\end{table}
-
-\begin{table}[H]
-\centering
-\caption{Marcos da prova de conceito e requisitos atendidos}
-\label{tab-marcos-requisitos}
-\begingroup
-\footnotesize
-\SingleSpacing
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.15}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.2cm}}
-\hline
-\textbf{Marco} & \textbf{Objetivo do marco} & \textbf{Requisitos} \\ \hline
-M0 & Verificar a viabilidade da arquitetura com quatro agentes, uma consulta P2P e uma regra do Auditor & RF01, RF03, RF07, RF08, RNF01, RNF02, RNF05 \\ \hline
-M1 & Incluir a análise estática de segurança & RF04 \\ \hline
-M2 & Incluir o contexto documental com o modelo de linguagem & RF06, RNF03, RNF04 \\ \hline
-M3 & Incluir a análise de dependências & RF05 \\ \hline
-M4 & Apresentar os pareceres na tela e acessar repositórios privados & RF02, RF09 \\ \hline
-M5 & Aplicar a solução a repositórios autorizados da Empresa A & Todos \\ \hline
+\textbf{Marco} & \textbf{Capacidade acrescentada} & \textbf{Requisitos} & \textbf{Situação} \\ \hline
+M0 & Ambiente em contêineres com o Prosody e o SonarQube. Quatro agentes SPADE (Orquestrador, Qualidade, Segurança e Auditor), evidências de qualidade do SonarQube, um achado de segurança sintético, uma consulta P2P do agente de Segurança ao de Qualidade e uma regra do Auditor em arquivo YAML & RF01, RF03, RF07, RF08, RNF01, RNF02, RNF05 & Planejado \\ \hline
+M1 & Evidências de análise estática de segurança com o Semgrep, para Python, TypeScript, JavaScript e PHP & RF04 & Planejado \\ \hline
+M2 & Agente de Requisitos e Documentação, com o SPADE-LLM e o modelo de linguagem executado pelo Ollama, e consultas P2P de contexto documental & RF06, RNF03, RNF04 & Planejado \\ \hline
+M3 & Análise de dependências no agente de Segurança, com o pip-audit, o npm audit, o Composer audit e o Trivy & RF05 & Planejado \\ \hline
+M4 & Tela em Next.js para solicitar auditorias e apresentar os pareceres, com as rotas \textit{web} do Orquestrador e o acesso aos repositórios privados por credencial somente de leitura & RF02, RF09 & Planejado \\ \hline
+M5 & Aplicação a repositórios autorizados da Empresa A & Todos & Planejado \\ \hline
 \end{tabularx}
 \endgroup
 \legend{Fonte: elaboração do autor.}
@@ -354,7 +342,7 @@ O critério de verificação será a geração de um parecer que cite a regra ap
 
 \subsubsection*{Construir o incremento}
 
-Na primeira etapa, a exploração técnica inicial verificou a comunicação com o Prosody e a consulta ao SonarQube executado em Docker. A integração dos quatro agentes, a consulta P2P e a emissão do parecer por regra serão construídas em M0, pelo fluxo de tarefas da seção~\ref{met-desenvolvimento}.
+Na primeira etapa, a exploração técnica inicial com um \textit{toy agent} verificou a comunicação com o Prosody e a obtenção de evidências de uma análise do SonarQube vinculada a um \textit{commit}, conforme a seção~\ref{status-exploracao}. A integração dos quatro agentes, a consulta P2P e a emissão do parecer por regra serão construídas em M0, pelo fluxo de tarefas da seção~\ref{met-desenvolvimento}.
 
 \subsubsection*{Executar as verificações}
 
@@ -369,7 +357,7 @@ Ao fim do marco, serão conservados o \textit{commit}, as evidências e o que o 
 
 Segundo \citeonline{gurel2017}, a análise SWOT avalia as forças, as fraquezas, as oportunidades e as ameaças envolvidas em uma organização, um plano ou um projeto. A Figura~\ref{fig-swot} aplica essa análise à proposta. As forças e as fraquezas são fatores internos, ligados às escolhas deste trabalho, e as oportunidades e as ameaças são fatores externos, ligados ao contexto da Empresa A e das ferramentas.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \caption{Matriz SWOT da proposta}
 \label{fig-swot}

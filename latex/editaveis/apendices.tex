@@ -2,41 +2,10 @@
 
 \partapendices
 
-\chapter{Ficha de Registro de Auditoria}
-\label{ap-ficha}
-
-A ficha de registro de auditoria é o documento que reúne, para cada execução da solução, as informações necessárias para rastrear o parecer até suas evidências (seção~\ref{met-coleta}). Ela será preenchida uma vez para cada execução, com os blocos de campos da Tabela~\ref{tab-ficha}. Os campos sem informação registram o motivo, que pode ser ``não coletado'', ``indisponível'', ``não se aplica'' ou ``falha''.
-
-\begin{table}[H]
-\centering
-\caption{Campos da ficha de registro de auditoria}
-\label{tab-ficha}
-\begingroup
-\footnotesize
-\SingleSpacing
-\renewcommand{\arraystretch}{1.15}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}X}
-\hline
-\textbf{Bloco} & \textbf{Campos} \\ \hline
-Identificação & Código da auditoria, código do repositório, \textit{commit}, critério de inclusão, data, código da execução e, se for reexecução, a execução de origem e o motivo \\ \hline
-Configuração & Versões da solução, das ferramentas e da política do Auditor; conjuntos de regras dos \textit{scanners}; identificação e data das bases de vulnerabilidades; modelo, quantização, parâmetros de geração e versão das instruções; somas de verificação dos insumos preservados e limitações de reprodução \\ \hline
-Estado & Concluída, parcial ou com falha, com a descrição do ocorrido \\ \hline
-Achados & Número de achados de qualidade, de segurança e de dependências, com a referência ao relatório original de cada ferramenta \\ \hline
-Consultas P2P & Para cada consulta, o solicitante, o destinatário, o achado a que se refere, a situação da resposta (respondida ou sem resposta no prazo), a conclusão do especialista antes e depois da consulta, a severidade original e a prioridade antes e depois \\ \hline
-Contexto documental & Para cada resposta do agente de Requisitos e Documentação, o documento, o trecho utilizado, o nível de associação entre o trecho e o componente e o resultado da verificação do trecho pelo autor \\ \hline
-Parecer & Categoria da recomendação, regras aplicadas, seu tipo, fundamento e situação de validação, pontos de atenção, lacunas e questão encaminhada ao responsável humano e, quando houver conclusão revisada em consulta P2P, a versão consolidada a partir das conclusões anteriores às consultas \\ \hline
-Correspondência & Para cada afirmação do parecer verificada pelo autor, a evidência citada e o resultado da verificação \\ \hline
-Tempos & Início e fim de cada etapa da auditoria, para o cálculo da duração \\ \hline
-Divulgação & Restrições de divulgação e local de guarda dos registros originais \\ \hline
-\end{tabularx}
-\endgroup
-\legend{Fonte: elaboração do autor.}
-\end{table}
-
 \chapter{Instrumento de Apreciação dos Pareceres}
 \label{ap-instrumento}
 
-O instrumento de apreciação é o questionário com que cada especialista julgará os pareceres (seção~\ref{met-apreciacao}). Ele tem cinco partes e será respondido uma vez por especialista para cada parecer, depois da leitura do material. Antes da coleta, o instrumento será testado com um parecer do cenário sintético.
+O instrumento de apreciação é o questionário com que cada especialista julgará os pareceres (seção~\ref{met-apreciacao}). Ele tem quatro partes e será respondido uma vez por especialista para cada parecer, depois da leitura do material. Antes da coleta, o instrumento será testado com um parecer do cenário sintético.
 
 \section*{Parte 1. Perfil do especialista}
 
@@ -73,29 +42,25 @@ Para cada afirmação, o participante indica seu grau de concordância em uma es
     \item Outros comentários.
 \end{enumerate}
 
-\section*{Parte 5. Comparação entre versões do parecer}
 
-Esta parte é respondida apenas nos pareceres em que ao menos uma conclusão foi revisada após consulta P2P. O especialista receberá duas versões do parecer, identificadas pelas letras A e B, em ordem sorteada.
-
-\begin{enumerate}
-    \item Qual versão está mais bem fundamentada nas evidências apresentadas? As opções são ``versão A'', ``versão B'' e ``sem diferença''.
-    \item Justifique a escolha, indicando o trecho ou a evidência que a motivou.
-\end{enumerate}
-
-\chapter[Roteiro do TCLE]{Roteiro do Termo de Consentimento Livre e Esclarecido}
+\chapter[Termo de Consentimento]{Termo de Consentimento Livre e Esclarecido}
 \label{ap-tcle}
 
-O Termo de Consentimento Livre e Esclarecido é o documento em que o participante declara aceitar a participação depois de informado sobre a pesquisa. Este roteiro reúne o conteúdo do termo que será apresentado aos especialistas.
+Você está sendo convidado(a) a participar, como voluntário(a), de uma pesquisa científica. A participação não é obrigatória, e você pode recusá-la sem precisar justificar a decisão e sem nenhum prejuízo. Este termo refere-se ao Trabalho de Conclusão de Curso ``\imprimirtitulo'', do curso de Engenharia de Software da Universidade de Brasília, desenvolvido por Marcos Vieira Marinho, sob orientação da Profa. Dra. Milene Serrano e coorientação do Prof. Dr. Mauricio Serrano. O objetivo da pesquisa é avaliar a clareza, a coerência e a fundamentação de pareceres de auditoria de repositórios produzidos por um Sistema Multiagentes.
 
-\begin{enumerate}
-    \item Identificação da pesquisa, do pesquisador e dos orientadores, com os contatos.
-    \item Objetivo da participação, que é apreciar pareceres produzidos por um projeto piloto quanto à clareza, à coerência e à fundamentação.
-    \item O que será pedido ao participante, com a estimativa de tempo por parecer.
-    \item Caráter voluntário da participação e possibilidade de desistência a qualquer momento, sem prejuízo.
-    \item Registro das respostas sem identificação nominal e forma de guarda dos dados.
-    \item Confidencialidade do material de leitura, que pode conter informações de repositórios da Empresa A, e compromisso do participante de manter sigilo sobre trechos de código e de documentos a que tiver acesso.
-    \item Uso dos dados, restrito à monografia e a publicações dela derivadas.
-    \item Espaço para a assinatura e para a data.
-\end{enumerate}
+A participação consiste em ler os pareceres apresentados na tela da solução, acompanhados das evidências, das consultas entre os agentes, dos trechos documentais e das regras aplicadas. Para cada parecer, você responderá a um instrumento com quatro partes, com perguntas de múltipla escolha e discursivas. Estima-se que cada parecer exigirá aproximadamente 10 minutos. Você não será remunerado(a), pois a participação é voluntária, e poderá desistir a qualquer momento, inclusive durante o preenchimento, sem nenhuma restrição ou penalidade.
+
+As respostas serão registradas sem identificação nominal e guardadas pelo pesquisador. Você não conhecerá as avaliações dos demais participantes. Os dados coletados serão utilizados somente na monografia do TCC e em publicações científicas dela derivadas.
+
+O material de leitura pode conter trechos de código e de documentos de repositórios de uma organização, identificada na pesquisa como Empresa A. Ao participar, você se compromete a manter sigilo sobre esse conteúdo e a não copiá-lo, divulgá-lo ou utilizá-lo para outros fins.
+
+O benefício esperado é contribuir para a avaliação de uma abordagem de apoio à auditoria de repositórios de automações. Em caso de dúvida, entre em contato pelo e-mail \href{mailto:marcosvieira.2003@gmail.com}{marcosvieira.2003@gmail.com}.
+
+Eu, \rule{8cm}{0.4pt}, declaro que li este termo, compreendi as informações acima e concordo em participar voluntariamente da pesquisa. Sei que posso deixar de participar a qualquer momento, sem dar explicação e sem penalidade, e que posso solicitar uma cópia deste termo.
+
+\enlargethispage{2\baselineskip}
+\medskip
+
+\noindent Local e data: \rule{4.5cm}{0.4pt} \hfill Assinatura: \rule{5cm}{0.4pt}
 
 \end{apendicesenv}

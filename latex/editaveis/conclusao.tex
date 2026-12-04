@@ -22,7 +22,7 @@ A questão de pesquisa (seção~\ref{1-questao}) depende de evidências obtidas 
 
 A situação de um objetivo específico indica o quanto ele foi atingido e onde isso pode ser verificado no texto. A Tabela~\ref{tab-status-objetivos} apresenta a situação de cada objetivo (seção~\ref{1-objetivos-especificos}) ao fim da primeira etapa, com o capítulo ou a seção que a comprova.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Situação dos objetivos específicos ao fim da primeira etapa}
 \label{tab-status-objetivos}
@@ -52,14 +52,79 @@ A tabela mostra que a primeira etapa concluiu a fundamentação e a modelagem, e
 \section{Atividades Realizadas}
 \label{status-atividades-realizadas}
 
-As atividades da primeira etapa, apresentadas na seção~\ref{met-atividades-primeira-etapa}, estão registradas na Tabela~\ref{tab-atividades1}, com a situação de cada uma. O tema foi definido, e a pesquisa bibliográfica foi concluída, com a triagem dos registros e a leitura dos trabalhos selecionados. Os Capítulos~\ref{1-introducao} a~\ref{cap-metodologia} apresentam a fundamentação e os métodos, e a proposta foi elaborada no Capítulo~\ref{cap-proposta}. Como exploração técnica inicial, foi desenvolvido um \textit{toy agent} que se comunica com o Prosody e consulta o SonarQube executado em Docker. A demonstração integrada de M0, com quatro agentes, consulta P2P entre especialistas e parecer do Auditor, será construída na segunda etapa.
+As atividades da primeira etapa, apresentadas na seção~\ref{met-atividades-primeira-etapa}, estão registradas na Tabela~\ref{tab-atividades1}, com a situação de cada uma. O tema foi definido, e a pesquisa bibliográfica foi concluída, com a triagem dos registros e a leitura dos trabalhos selecionados. Os Capítulos~\ref{1-introducao} a~\ref{cap-metodologia} apresentam a fundamentação e os métodos, e a proposta foi elaborada no Capítulo~\ref{cap-proposta}. Além disso, foi realizada uma exploração técnica inicial, descrita na seção~\ref{status-exploracao}. A demonstração integrada de M0, com quatro agentes, consulta P2P entre especialistas e parecer do Auditor, será construída na segunda etapa.
 
 As tarefas da segunda etapa serão acompanhadas no GitHub Projects, conforme a seção~\ref{met-desenvolvimento}. A autorização de uso dos repositórios da Empresa A e o convite aos especialistas serão providenciados durante o desenvolvimento. Assim, a primeira etapa entrega a fundamentação, a modelagem e a base técnica sobre a qual o marco M0 será construído.
+
+\subsection{Exploração Técnica Inicial}
+\label{status-exploracao}
+
+Uma exploração técnica é um experimento de escopo reduzido, conduzido para conhecer as tecnologias antes de integrá-las. Na primeira etapa, ela foi realizada por meio de um \textit{toy agent}, isto é, um agente simplificado, sem as responsabilidades dos agentes da arquitetura proposta. O objetivo foi verificar se um agente SPADE consegue autenticar-se no Prosody, trocar mensagens pelo protocolo XMPP e obter as evidências de uma análise do SonarQube vinculada a um \textit{commit} identificado.
+
+O cenário utilizou um repositório sintético em Python, com uma única função criada para exercitar as métricas de complexidade, e os serviços Prosody e SonarQube em contêineres Docker. O código sintético foi apenas analisado, sem ser executado. Primeiro, foi preparada uma cópia do \textit{commit}, com o registro dos \textit{hashes} dos arquivos. Em seguida, o agente autenticou-se no Prosody e enviou uma mensagem de verificação de conexão (\textit{ping} XMPP), cuja resposta retornou com o mesmo identificador. Depois, o SonarScanner enviou o código ao SonarQube, e o agente aguardou o término do processamento. Por fim, o agente conferiu, antes e depois da coleta, que a análise consultada correspondia ao \textit{commit}, e conservou os registros da execução.
+
+O Código~\ref{cod-toy-eventos} reproduz os três primeiros registros do arquivo de eventos de uma execução, com quebras de linha acrescentadas para a leitura. O primeiro registra a autenticação do agente no Prosody, com sua identidade temporária. O segundo registra o \textit{ping} enviado ao servidor, e o terceiro, a resposta, com o mesmo identificador (\texttt{iq\_id}) e um intervalo de cerca de 1,4 milissegundo. Os horários estão em UTC (\textit{Coordinated Universal Time}).
+
+\begin{code}[H]
+\caption{Registros de autenticação e de \textit{ping} XMPP de uma execução do \textit{toy agent}}
+\label{cod-toy-eventos}
+\begin{minted}[fontsize=\scriptsize,breaklines,breakanywhere]{json}
+{
+  "event": "xmpp_authenticated",
+  "timestamp": "2026-12-04T06:33:23.711335+00:00",
+  "pid": 330333,
+  "jid": "toy-c7c7d1956ae54ec6bc9ffef87d6a3901@localhost/9kaVUqOx36Fo"
+}
+{
+  "event": "xmpp_ping_sent",
+  "timestamp": "2026-12-04T06:33:23.711729+00:00",
+  "pid": 330333,
+  "iq_id": "0393a46078264455a6b303224927f1ab",
+  "to": "localhost",
+  "xml": "<iq id=\"0393a46078264455a6b303224927f1ab\" type=\"get\" to=\"localhost\"><ping xmlns=\"urn:xmpp:ping\" /></iq>"
+}
+{
+  "event": "xmpp_ping_received",
+  "timestamp": "2026-12-04T06:33:23.713269+00:00",
+  "pid": 330333,
+  "iq_id": "0393a46078264455a6b303224927f1ab",
+  "elapsed_seconds": 0.0014093500067247078,
+  "xml": "<iq to=\"toy-c7c7d1956ae54ec6bc9ffef87d6a3901@localhost/9kaVUqOx36Fo\" from=\"localhost\" type=\"result\" id=\"0393a46078264455a6b303224927f1ab\" />"
+}
+\end{minted}
+\legend{Fonte: elaboração do autor, a partir do arquivo de eventos da execução do \textit{toy agent}.}
+\end{code}
+
+A Tabela~\ref{tab-toy-evidencias} apresenta as evidências obtidas. Foram onze registros, com cinco medidas no nível do projeto, as mesmas cinco no nível do arquivo e o resultado do \textit{quality gate}. A ferramenta não retornou ocorrências para esse cenário. Além disso, 17 testes automatizados verificaram o tratamento de entradas inválidas e de falhas, e duas execuções com falhas provocadas, uma com o servidor XMPP indisponível e outra com credencial inválida do SonarQube, terminaram com estado de falha, sem apresentar os registros como coleta concluída.
+
+\begin{table}[htbp]
+\centering
+\caption{Evidências obtidas pelo \textit{toy agent} no repositório sintético}
+\label{tab-toy-evidencias}
+\begingroup
+\small
+\SingleSpacing
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{2.6cm}>{\centering\arraybackslash}p{3.4cm}}
+\hline
+\textbf{Medida do SonarQube} & \textbf{Projeto} & \textbf{Arquivo \texttt{automation.py}} \\ \hline
+Linhas de código (\textit{ncloc}) & 16 & 16 \\ \hline
+Complexidade ciclomática & 5 & 5 \\ \hline
+Complexidade cognitiva & 14 & 14 \\ \hline
+Cobertura de testes (\%) & 0,0 & 0,0 \\ \hline
+Densidade de linhas duplicadas (\%) & 0,0 & 0,0 \\ \hline
+\textit{Quality gate} & OK & -- \\ \hline
+\end{tabularx}
+\endgroup
+\legend{Fonte: elaboração do autor, a partir dos registros da execução do \textit{toy agent}.}
+\end{table}
+
+A cobertura é a informada pelo SonarQube, pois o \textit{toy agent} não executa testes do repositório analisado. A exploração confirmou, assim, a base técnica de M0, isto é, a comunicação com o servidor XMPP e a obtenção de evidências rastreáveis até o \textit{commit}. Ela não demonstrou consultas P2P entre especialistas, a interação entre vários agentes, as regras do Auditor nem a aplicação a repositórios da Empresa A, que dependem do marco M0 e dos seguintes.
 
 \section{Limitações e Próximos Passos}
 \label{status-proximos}
 
-As limitações do trabalho são as condições que restringem o alcance de suas conclusões, e estão discutidas com as ameaças à validade na seção~\ref{met-limitacoes}. As principais vêm das ferramentas e da avaliação. A análise de segurança do Semgrep CE ocorre dentro de cada função, e o modelo de linguagem, de pequeno porte, será executado localmente (seção~\ref{st-ollama}). A avaliação dependerá da percepção de especialistas, sem um gabarito das vulnerabilidades, e a cobertura de linguagens dependerá das ferramentas configuradas para cada repositório.
+As limitações do trabalho, isto é, as condições que restringem o alcance de suas conclusões, estão discutidas com as ameaças à validade na seção~\ref{met-limitacoes}, e as fraquezas da proposta, na análise SWOT da seção~\ref{prop-swot}.
 
 Os próximos passos são os seguintes.
 
@@ -67,7 +132,7 @@ Os próximos passos são os seguintes.
     \item Construir o marco M0 e avaliá-lo pelo critério definido na seção~\ref{prop-pocs}.
     \item Construir os marcos M1 a M4, conforme a Tabela~\ref{tab-marcos} e o cronograma da segunda etapa.
     \item Obter a autorização da Empresa A para o uso dos repositórios e levantar o perfil agregado do portfólio.
-    \item Convidar os três especialistas e obter seu consentimento, com os instrumentos dos apêndices.
+    \item Convidar os três especialistas e obter seu consentimento, com o instrumento do Apêndice~\ref{ap-instrumento}.
     \item Aplicar a solução no marco M5 e analisar os resultados.
 \end{itemize}
 
