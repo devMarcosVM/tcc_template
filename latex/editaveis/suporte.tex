@@ -176,11 +176,56 @@ As ferramentas de apoio à pesquisa são os recursos que sustentam o levantament
 
 Neste capítulo, foram apresentadas as tecnologias de desenvolvimento, de modelagem e de apoio à pesquisa. O SPADE e o XMPP apoiam o desenvolvimento dos agentes e protocolam suas mensagens, e o SonarQube e o Semgrep são vistos como as fontes dos achados de qualidade e de segurança. O SPADE-LLM e o Ollama acordam o modelo de linguagem ao agente de Requisitos e Documentação.
 
-O Next.js apresentará os pareceres, e o Docker reunirá os serviços em contêineres. A Tabela~\ref{quadro-tecnologias} resume a finalidade, o endereço de acesso e a versão de cada ferramenta, e o Capítulo~\ref{cap-metodologia} apresenta os procedimentos que orientam o uso dessas ferramentas na pesquisa.
+O Next.js apresentará os pareceres, e o Docker reunirá os serviços em contêineres. As Tabelas~\ref{quadro-modelagem}, \ref{quadro-apoio} e~\ref{quadro-tecnologias} resumem, respectivamente, as ferramentas de modelagem, de apoio à pesquisa e de desenvolvimento, com a finalidade, o endereço de acesso e a versão de cada uma, e o Capítulo~\ref{cap-metodologia} apresenta os procedimentos que orientam o uso dessas ferramentas na pesquisa.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
-\caption{Ferramentas do trabalho, suas finalidades e versões}
+\caption{Notações e ferramentas de modelagem, suas finalidades e versões}
+\label{quadro-modelagem}
+\begingroup
+\footnotesize
+\SingleSpacing
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}p{3.0cm}}
+\hline
+\textbf{Ferramenta} & \textbf{Finalidade} & \textbf{Link} & \textbf{Versão} \\ \hline
+UML & Linguagem dos diagramas & \href{https://www.omg.org/spec/UML/2.5.1}{Acesso} & 2.5.1 \\
+BPMN & Diagramas dos procedimentos e das etapas & \href{https://www.omg.org/spec/BPMN/2.0.2}{Acesso} & 2.0.2 \\
+draw.io & Diagramas UML e BPMN e esquemas explicativos & \href{https://www.drawio.com/}{Acesso} & 32.7.4 \\
+Figma & Protótipo da tela de parecer & \href{https://www.figma.com/}{Acesso} & Não se aplica \\ \hline
+\end{tabularx}
+\endgroup
+\legend{Fonte: elaboração do autor.}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Ferramentas de apoio à pesquisa e à escrita, suas finalidades e versões}
+\label{quadro-apoio}
+\begingroup
+\footnotesize
+\SingleSpacing
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}p{3.0cm}}
+\hline
+\textbf{Ferramenta} & \textbf{Finalidade} & \textbf{Link} & \textbf{Versão} \\ \hline
+Parsifal & Importação dos registros e remoção dos duplicados & \href{https://parsif.al/}{Acesso} & Não se aplica \\
+GitHub Projects & Acompanhamento das tarefas de desenvolvimento & \href{https://docs.github.com/en/issues/planning-and-tracking-with-projects}{Acesso} & Serviço \textit{on-line} \\
+Microsoft Excel & Triagem e seleção dos registros & \href{https://www.microsoft.com/microsoft-365/excel}{Acesso} & Microsoft 365 \\
+LaTeX & Redação da monografia & \href{https://www.latex-project.org/}{Acesso} & TeX Live 2026 \\
+Zotero & Organização das referências & \href{https://www.zotero.org/}{Acesso} & 10.0.9 \\
+Visual Studio Code & Redação da monografia e desenvolvimento do projeto piloto & \href{https://code.visualstudio.com/}{Acesso} & 1.145 \\
+Slack & Comunicação com a orientação & \href{https://slack.com/}{Acesso} & Não se aplica \\ \hline
+\end{tabularx}
+\endgroup
+\legend{Fonte: elaboração do autor.}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Tecnologias de desenvolvimento, suas finalidades e versões}
 \label{quadro-tecnologias}
 \begingroup
 \footnotesize
@@ -190,7 +235,6 @@ O Next.js apresentará os pareceres, e o Docker reunirá os serviços em contêi
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}p{3.0cm}}
 \hline
 \textbf{Ferramenta} & \textbf{Finalidade} & \textbf{Link} & \textbf{Versão} \\ \hline
-\multicolumn{4}{l}{\textit{Desenvolvimento}} \\ \hline
 Python & Implementação dos agentes e adaptadores & \href{https://www.python.org/}{Acesso} & 3.12 \\
 Pydantic & Validação das evidências e conclusões & \href{https://pydantic.dev/docs/validation/latest/}{Acesso} & 2.14.4 \\
 HTTPX & Consultas às interfaces das ferramentas & \href{https://www.python-httpx.org/}{Acesso} & 0.29.0 \\
@@ -208,19 +252,6 @@ Trivy & Ampliação da cobertura & \href{https://trivy.dev/}{Acesso} & 0.76.2 \\
 Next.js & Solicitação das auditorias e apresentação dos pareceres & \href{https://nextjs.org/}{Acesso} & 16.4.6 \\
 Docker e Docker Compose & Execução dos serviços em contêineres & \href{https://docs.docker.com/}{Acesso} & 29.10.1 e 5.8.1 \\
 Git & Versionamento e identificação do \textit{commit} & \href{https://git-scm.com/}{Acesso} & 2.56.1 \\ \hline
-\multicolumn{4}{l}{\textit{Modelagem}} \\ \hline
-UML & Linguagem dos diagramas & \href{https://www.omg.org/spec/UML/2.5.1}{Acesso} & 2.5.1 \\
-BPMN & Diagramas dos procedimentos e das etapas & \href{https://www.omg.org/spec/BPMN/2.0.2}{Acesso} & 2.0.2 \\
-draw.io & Diagramas UML e BPMN e esquemas explicativos & \href{https://www.drawio.com/}{Acesso} & 32.7.4 \\
-Figma & Protótipo da tela de parecer & \href{https://www.figma.com/}{Acesso} & Não se aplica \\ \hline
-\multicolumn{4}{l}{\textit{Apoio à pesquisa e à escrita}} \\ \hline
-Parsifal & Importação dos registros e remoção dos duplicados & \href{https://parsif.al/}{Acesso} & Não se aplica \\
-GitHub Projects & Acompanhamento das tarefas de desenvolvimento & \href{https://docs.github.com/en/issues/planning-and-tracking-with-projects}{Acesso} & Serviço \textit{on-line} \\
-Microsoft Excel & Triagem e seleção dos registros & \href{https://www.microsoft.com/microsoft-365/excel}{Acesso} & Microsoft 365 \\
-LaTeX & Redação da monografia & \href{https://www.latex-project.org/}{Acesso} & TeX Live 2026 \\
-Zotero & Organização das referências & \href{https://www.zotero.org/}{Acesso} & 10.0.9 \\
-Visual Studio Code & Redação da monografia e desenvolvimento do projeto piloto & \href{https://code.visualstudio.com/}{Acesso} & 1.145 \\
-Slack & Comunicação com a orientação & \href{https://slack.com/}{Acesso} & Não se aplica \\ \hline
 \end{tabularx}
 \endgroup
 \legend{Fonte: elaboração do autor. Nota: versões selecionadas para o projeto piloto, fixadas em dezembro de 2026.}

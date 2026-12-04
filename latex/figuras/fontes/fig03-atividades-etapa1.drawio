@@ -85,7 +85,7 @@
         <mxCell id="c27" parent="1" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=13;fontStyle=1;spacing=0;spacingTop=-2;" value="+" vertex="1">
           <mxGeometry height="14" width="14" x="999" y="347" as="geometry" />
         </mxCell>
-        <mxCell id="c28" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;spacing=4;fontFamily=Helvetica;fontSize=14;fontColor=#000000;spacingBottom=14;" value="Iniciação da prova de conceito" vertex="1">
+        <mxCell id="c28" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;spacing=4;fontFamily=Helvetica;fontSize=14;fontColor=#000000;spacingBottom=14;" value="Início da prova de conceito" vertex="1">
           <mxGeometry height="62" width="132" x="781" y="300" as="geometry" />
         </mxCell>
         <mxCell id="c29" parent="1" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=13;fontStyle=1;spacing=0;spacingTop=-2;" value="+" vertex="1">

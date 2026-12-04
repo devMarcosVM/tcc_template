@@ -27,7 +27,7 @@
         <mxCell id="c7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;spacing=4;fontFamily=Helvetica;fontSize=14;fontColor=#000000;" value="Buscar nas bases e importar os registros no Parsifal" vertex="1">
           <mxGeometry height="76" width="132" x="304" y="196" as="geometry" />
         </mxCell>
-        <mxCell id="c8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;spacing=4;fontFamily=Helvetica;fontSize=14;fontColor=#000000;spacingBottom=14;" value="Registros pelos critérios de seleção" vertex="1">
+        <mxCell id="c8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.3;spacing=4;fontFamily=Helvetica;fontSize=14;fontColor=#000000;spacingBottom=14;" value="Triagem dos registros pelos critérios de seleção" vertex="1">
           <mxGeometry height="76" width="132" x="463" y="196" as="geometry" />
         </mxCell>
         <mxCell id="c9" parent="1" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=13;fontStyle=1;spacing=0;spacingTop=-2;" value="+" vertex="1">
