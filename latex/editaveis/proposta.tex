@@ -2,25 +2,25 @@
 \chapter{Proposta}
 \label{cap-proposta}
 
-Dedicado à solução que apoiará a auditoria de repositórios de automações, o capítulo apresenta inicialmente a Empresa A e o contexto de aplicação (seção~\ref{prop-empresa}), seguidos do escopo e dos requisitos da solução (seção~\ref{prop-requisitos}). Na continuação, descrevem-se a arquitetura e os papéis dos agentes (seção~\ref{prop-arquitetura}) e o fluxo de uma auditoria, com as consultas P2P entre os agentes especialistas (seção~\ref{prop-fluxo}).
+O capítulo, dedicado à apresentação preliminar da solução que apoiará a auditoria de repositórios de automações, apresenta a Empresa A e o contexto de aplicação (seção~\ref{prop-empresa}), seguidos do escopo e dos requisitos da solução (seção~\ref{prop-requisitos}). Na continuação, descrevem-se a arquitetura e os papéis dos agentes (seção~\ref{prop-arquitetura}), e o fluxo de uma auditoria, com as consultas P2P entre os agentes especialistas (seção~\ref{prop-fluxo}).
 
-A seção~\ref{prop-parecer} explica como o Agente Auditor consolida as conclusões no parecer, por meio de regras explícitas e de categorias de recomendação. Também são discutidas as provas de conceito elencadas (seção~\ref{prop-pocs}) e a análise SWOT (\textit{Strengths, Weaknesses, Opportunities and Threats}) da proposta (seção~\ref{prop-swot}). A seção~\ref{prop-resumo} fecha o capítulo com uma síntese.
+A seção~\ref{prop-parecer} explica como o Agente Auditor consolida as conclusões no parecer, por meio de regras explícitas e de categorias de recomendação. Também são discutidas as provas de conceito elencadas (seção~\ref{prop-pocs}), e a análise SWOT (\textit{Strengths, Weaknesses, Opportunities and Threats}) da proposta (seção~\ref{prop-swot}). A seção~\ref{prop-resumo} fecha o capítulo com uma síntese.
 
 \section{Empresa A e Contexto de Aplicação}
 \label{prop-empresa}
 
 Neste trabalho, o contexto de aplicação é o portfólio de automações da Empresa A, isto é, o conjunto de soluções de software que a organização mantém para automatizar suas atividades. Como descrito na seção~\ref{1-contextualizacao}, a empresa tem entre 100 e 200 funcionários e cerca de sete dezenas de projetos. Os repositórios desses projetos são mantidos, em regra, de forma privada no GitHub, o que exige que a solução acesse cada repositório por uma credencial autorizada e somente de leitura. A empresa também adota o Next.js como ferramenta oficial de \textit{front-end}, o que motivou a escolha dessa ferramenta para a tela de apresentação dos pareceres (seção~\ref{st-nextjs}).
 
-As linguagens consideradas na seleção das ferramentas de análise foram Python, TypeScript, JavaScript e PHP (seção~\ref{st-semgrep}). O perfil detalhado do portfólio será levantado com a autorização da empresa e registrado de forma agregada, sem identificar projetos nem pessoas.
+As linguagens consideradas na seleção das ferramentas de análise foram Python, TypeScript, JavaScript e PHP (seção~\ref{st-semgrep}). O perfil detalhado do portfólio será levantado com a autorização da empresa, e registrado de forma agregada, sem identificar projetos nem pessoas. Ressalta-se que o autor atua na empresa, e já realizou conversas com a chefia superior para saber se haveria abertura para acesso ao repositório de projetos, usando o mesmo como insumo de estudo no Trabalho de Conclusão de Curso. A chefia superior mostrou-se favorável ao pedido, apenas colocando que não permitirá acesso pleno ao portfólio, e sim autorizando um subconjunto de projetos, ainda em definição.
 
 \section{Escopo e Requisitos da Solução}
 \label{prop-requisitos}
 
-Segundo \citeonline{Sommerville2007}, os requisitos funcionais descrevem os serviços que o sistema deve oferecer, e os não funcionais, as restrições sobre esses serviços. Antes deles, o escopo delimita o que a solução fará. Neste trabalho, a solução apoiará a auditoria de uma versão identificada de repositório, correspondente a um \textit{commit}. Reunirá achados de qualidade, segurança e dependências, obterá contexto documental e produzirá um parecer. A decisão sobre a entrega da automação permanecerá com o responsável humano (seção~\ref{rt-2-5-2}).
+Segundo \citeonline{Sommerville2007}, os requisitos funcionais descrevem os serviços que o sistema deve oferecer, e os requisitos não funcionais representam as restrições sobre esses serviços. Antes da elicitação dos requisitos, o escopo delimita o que a solução fará. Neste trabalho, a solução apoiará a auditoria de uma versão identificada de um repositório, isto é, do estado do código registrado em um \textit{commit} específico. Adicionalmente, reunirá achados de qualidade, segurança e dependências; obterá contexto documental, e produzirá um parecer. A decisão sobre a entrega da automação permanecerá com o responsável humano (seção~\ref{rt-2-5-2}).
 
-O sistema não corrigirá o código nem modificará o repositório. As análises de segurança serão estáticas, sobre código e dependências. Os testes dinâmicos de segurança de aplicações (DAST), mencionados na seção~\ref{1-contextualizacao}, ficam fora do escopo, pois exigiriam executar as automações. Também ficam fora do escopo os fluxos de plataformas \textit{low-code} mantidos fora do Git e a detecção de \textit{Shadow AI}. A seção~\ref{rt-2-2} motiva a necessidade de contexto documental, e não uma capacidade de detecção.
+O sistema não corrigirá o código; nem modificará o repositório. As análises de segurança serão estáticas, sobre código e dependências. Os testes dinâmicos de segurança de aplicações (DAST), mencionados na seção~\ref{1-contextualizacao}, permanecem fora do escopo, pois exigiriam executar as automações. Não fazem parte do escopo também os fluxos de plataformas \textit{low-code} mantidos externamente ao Git e a detecção de \textit{Shadow AI}. A seção~\ref{rt-2-2} motiva a necessidade de contexto documental, e não uma capacidade de detecção.
 
-A Tabela~\ref{tab-requisitos} apresenta os requisitos da solução, derivados dos objetivos específicos (seção~\ref{1-objetivos-especificos}) e dos conceitos do Capítulo~\ref{cap-referencial-teorico}.
+A Tabela~\ref{tab-requisitos} apresenta os requisitos da solução, mantendo os rastros para as fontes, sendo elas os objetivos específicos (seção~\ref{1-objetivos-especificos}) e os conceitos do Capítulo~\ref{cap-referencial-teorico}, indicados pelas respectivas seções.
 
 \begin{table}[htbp]
 \centering
@@ -53,14 +53,14 @@ RNF05 & Executar os serviços em contêineres, com a mesma configuração em tod
 \legend{Fonte: elaboração do autor.}
 \end{table}
 
-Os requisitos ligam, assim, cada capacidade da solução a um objetivo específico, e são eles que a Tabela~\ref{tab-marcos} distribui entre os marcos da prova de conceito.
+Os requisitos mantêm o elo entre cada capacidade da solução e um objetivo específico. Com base nessa especificação, a Tabela~\ref{tab-marcos} apresenta a distribuição dos requisitos entre os marcos da prova de conceito.
 
 \section{Arquitetura da Solução}
 \label{prop-arquitetura}
 
-Segundo \citeonline{flores2005}, em uma organização P2P semi-centralizada um ou alguns nós concentram informações de controle, enquanto os demais se comunicam diretamente. A arquitetura desta proposta adota essa organização (seção~\ref{rt-2-3-1}) com dois nós de controle. O Agente Orquestrador concentrará a coordenação, isto é, a distribuição das tarefas e o estado da execução, e o Agente Auditor concentrará a decisão, isto é, a consolidação das conclusões por regras explícitas. Os especialistas se consultarão diretamente, sem mediação do Orquestrador. Os componentes estão agrupados em cinco subsistemas (Apresentação, Coordenação, Análise Especializada, Consolidação e Ferramentas de Análise).
+Segundo \citeonline{flores2005}, em uma organização P2P semi-centralizada, um ou alguns nós concentram informações de controle; enquanto os demais se comunicam diretamente. A arquitetura desta proposta adota essa organização (seção~\ref{rt-2-3-1}) com dois nós de controle. O Agente Orquestrador concentrará a coordenação, isto é, a distribuição das tarefas e o estado da execução, e o Agente Auditor concentrará a decisão, isto é, a consolidação das conclusões por regras explícitas. Os especialistas se consultarão diretamente, sem mediação do Orquestrador. Os componentes estão agrupados em cinco subsistemas (Apresentação, Coordenação, Análise Especializada, Consolidação e Ferramentas de Análise).
 
-As Figuras~\ref{fig-componentes} e~\ref{fig-componentes-ferramentas} apresentam duas vistas do diagrama de componentes UML \cite{omgUml}. A primeira mostra a coordenação, as consultas P2P e a consolidação. A segunda detalha as dependências das ferramentas de análise.
+As Figuras~\ref{fig-componentes} e~\ref{fig-componentes-ferramentas} apresentam duas modelagens de componentes UML \cite{omgUml}, compreendendo em parte a visão de implementação da solução. A primeira mostra a coordenação, as consultas P2P e a consolidação. A segunda detalha as dependências das ferramentas de análise.
 
 \begin{figure}[htbp]
 \centering
@@ -75,6 +75,8 @@ As Figuras~\ref{fig-componentes} e~\ref{fig-componentes-ferramentas} apresentam 
 \legend{Fonte: elaboração do autor. Ferramenta: draw.io.}
 \end{figure}
 
+Entre subsistemas, cada ligação apresenta as portas dos componentes cliente e fornecedor, as interfaces requerida e provida, e uma dependência de uso, identificada pela semântica «usa». Essa dependência indica que o cliente utiliza operações da interface do fornecedor.
+
 \begin{figure}[htbp]
 \centering
 \caption{Diagrama de componentes: dependências das ferramentas de análise}
@@ -88,9 +90,7 @@ As Figuras~\ref{fig-componentes} e~\ref{fig-componentes-ferramentas} apresentam 
 \legend{Fonte: elaboração do autor. Ferramenta: draw.io.}
 \end{figure}
 
-Entre subsistemas, cada ligação apresenta as portas dos componentes cliente e fornecedor, as interfaces requerida e provida e uma dependência de uso, identificada por «usa». Essa dependência indica que o cliente utiliza operações da interface do fornecedor.
-
-Dentro de Análise Especializada, as consultas P2P usam conectores de montagem. Conectores de delegação ligam as portas do subsistema aos agentes internos. O agente de Segurança requer a interface IConsultaP2P, provida pelos agentes de Qualidade e de Requisitos e Documentação. A resposta integra o mesmo contrato. Todo especialista terá identidade própria e canal para consultar os demais, e o recorte do projeto piloto exercita o agente de Segurança como solicitante, pois seus achados são os que mais dependem do contexto de qualidade e de documentação. A Tabela~\ref{tab-interfaces} descreve as interfaces.
+Dentro de Análise Especializada, as consultas P2P usam conectores de montagem. Conectores de delegação associam as portas do subsistema aos agentes internos. O agente de Segurança requer a interface IConsultaP2P, provida pelos agentes de Qualidade e de Requisitos e Documentação. A resposta integra o mesmo contrato. Todo especialista terá identidade própria e canal para consultar os demais, e o recorte do projeto piloto exercita o agente de Segurança como solicitante, pois seus achados são os que mais dependem do contexto de qualidade e de documentação. A Tabela~\ref{tab-interfaces} descreve as interfaces.
 
 \begin{table}[htbp]
 \centering
@@ -119,7 +119,7 @@ I10 -- IInferência & Ollama, para o agente de Requisitos e Documentação & Int
 \legend{Fonte: elaboração do autor.}
 \end{table}
 
-A Tabela~\ref{tab-responsabilidades} resume a responsabilidade de cada agente, as fontes que usa e o que produz. A distribuição dos achados entre os agentes segue a seção~\ref{rt-2-3-1}. Com essa divisão, cada agente responde por um tipo de evidência, e nenhum deles reúne sozinho a análise e a decisão.
+A Tabela~\ref{tab-responsabilidades} resume a responsabilidade de cada agente; as fontes que usa, e o que produz. A distribuição dos achados entre os agentes segue a seção~\ref{rt-2-3-1}. Com essa divisão, cada agente responde por um tipo de evidência, e nenhum deles reúne sozinho a análise e a decisão.
 
 \begin{table}[htbp]
 \centering
@@ -143,7 +143,8 @@ Auditor & Aplica as regras da política de decisão às conclusões & Política 
 \legend{Fonte: elaboração do autor.}
 \end{table}
 
-Além dos componentes, a vista de implantação relaciona a solução aos ambientes de execução, conforme o método da seção~\ref{met-modelagem}. A Figura~\ref{fig-implantacao} apresenta a implantação do projeto piloto, com os contêineres, a rede interna e os acessos externos, isto é, o navegador do responsável, o GitHub e as bases de avisos de vulnerabilidades consultadas pelas ferramentas de dependências. Na figura, o computador hospedeiro e a estação do responsável são dispositivos, e o Docker Engine, cada contêiner e o navegador são ambientes de execução. Os agentes e o modelo de linguagem aparecem como artefatos, isto é, os arquivos implantados em cada ambiente. Os artefatos dos agentes manifestam os componentes de mesmo nome do diagrama de componentes (Figura~\ref{fig-componentes}), e a aplicação Next.js manifesta o componente Tela de pareceres. Os nós fora do computador hospedeiro, cujo ambiente não é controlado pelo projeto, levam o estereótipo «serviço externo», e cada caminho de comunicação indica o protocolo utilizado \cite{omgUml}.
+\FloatBarrier
+Além dos componentes, a visão de implantação relaciona a solução aos ambientes de execução, conforme o método da seção~\ref{met-modelagem}. A Figura~\ref{fig-implantacao} apresenta a implantação do projeto piloto, com os contêineres, a rede interna e os acessos externos, isto é, o navegador do responsável, o GitHub e as bases de avisos de vulnerabilidades consultadas pelas ferramentas de dependências. Na modelagem, o computador hospedeiro e a estação do responsável são dispositivos, e o Docker Engine, cada contêiner e o navegador são ambientes de execução. Os agentes e o modelo de linguagem aparecem como artefatos, isto é, os arquivos implantados em cada ambiente. Os artefatos dos agentes manifestam os componentes de mesmo nome do diagrama de componentes (Figura~\ref{fig-componentes}), e a aplicação Next.js manifesta o componente Tela de pareceres. Os nós fora do computador hospedeiro, cujo ambiente não é controlado pelo projeto, são anotados com o estereótipo «serviço externo», e cada caminho de comunicação indica o protocolo utilizado \cite{omgUml}.
 
 \begin{figure}[htbp]
 \centering
@@ -153,16 +154,16 @@ Além dos componentes, a vista de implantação relaciona a solução aos ambien
 \legend{Fonte: elaboração do autor. Ferramenta: draw.io.}
 \end{figure}
 
-A vista mostra, assim, que somente a tela fica exposta ao navegador e que os agentes, o servidor de mensagens e as ferramentas permanecem na rede interna dos contêineres (seção~\ref{st-docker}).
+A visão arquitetural de implantação mostra, assim, que somente a tela fica exposta ao navegador e que os agentes, o servidor de mensagens e as ferramentas permanecem na rede interna dos contêineres (seção~\ref{st-docker}).
 
 \section{Fluxo de uma Auditoria e Comunicação P2P}
 \label{prop-fluxo}
 
-Segundo a \citeonline{omgUml}, uma atividade especifica a sequência de comportamentos subordinados por meio de fluxos de controle e de objetos, e o diagrama de atividades a representa graficamente. A Figura~\ref{fig-atividades-auditoria} apresenta o fluxo nominal de uma auditoria, da solicitação à decisão humana. O Orquestrador obterá a versão do repositório e distribuirá as tarefas aos três especialistas, que trabalharão em paralelo.
+Segundo a \citeonline{omgUml}, uma atividade especifica a sequência de comportamentos subordinados por meio de fluxos de controle e de objetos, e o diagrama de atividades a representa graficamente. A Figura~\ref{fig-atividades-auditoria} apresenta o fluxo nominal de uma auditoria, da solicitação à decisão humana. O Orquestrador obterá a versão do repositório, e distribuirá as tarefas aos três especialistas, que trabalharão em paralelo.
 
 O agente de Segurança identificará os achados que exigem esclarecimentos e consultará os agentes de Qualidade e de Requisitos e Documentação. Depois das consultas, os especialistas encaminharão suas conclusões ao Auditor, que aplicará as regras e registrará o parecer.
 
-Ao concluir ou dispensar as consultas, o agente de Segurança sinalizará o encerramento da etapa aos agentes responsáveis pelas respostas. O atendimento terminará com esse sinal ou ao vencer o prazo de encerramento, fixado no marco M0 (seção~\ref{prop-pocs}). Esse encerramento ocorrerá antes do envio das conclusões ao Auditor, inclusive quando nenhuma consulta for necessária. No diagrama, o sinal aparece como uma ação de envio de sinal na partição do agente de Segurança. O atendimento das consultas pelos outros dois especialistas fica em uma região interrompível, tracejada, encerrada pela aceitação do evento de fim das consultas ou do prazo \cite{omgUml}.
+Ao concluir ou dispensar as consultas, o agente de Segurança sinalizará o encerramento da etapa aos agentes responsáveis pelas respostas. O atendimento terminará com esse sinal, ou ao vencer o prazo de encerramento, estabelecido e mantido inalterado no marco M0 (seção~\ref{prop-pocs}). Esse encerramento ocorrerá antes do envio das conclusões ao Auditor, inclusive quando nenhuma consulta for necessária. No diagrama, o sinal aparece como uma ação de envio de sinal na partição do agente de Segurança. O atendimento das consultas pelos outros dois especialistas fica em uma região interrompível, tracejada, encerrada pela aceitação do evento de fim das consultas ou do prazo \cite{omgUml}.
 
 Uma consulta sem resposta manterá a conclusão do especialista, encaminhada ao Auditor com essa indicação. Falhas ou análises parciais das ferramentas também serão registradas e tratadas pela política de decisão.
 
@@ -174,19 +175,19 @@ Uma consulta sem resposta manterá a conclusão do especialista, encaminhada ao 
 \legend{Fonte: elaboração do autor. Ferramenta: draw.io.}
 \end{figure}
 
-As consultas ao agente de Qualidade buscarão a complexidade da função associada ao achado. Já as dirigidas ao agente de Requisitos e Documentação buscarão a finalidade e a criticidade do componente e a indicação de que ele trata dados pessoais. Se o SonarQube não fornecer a medida da função, o agente de Qualidade retornará a do arquivo, identificando essa granularidade. A medida agregada não permite atribuir a complexidade a uma função específica (seção~\ref{rt-2-1-1}).
+As consultas ao agente de Qualidade buscarão a complexidade da função associada ao achado. Já as dirigidas ao agente de Requisitos e Documentação buscarão a finalidade e a criticidade do componente e a indicação de que ele trata dados pessoais. Se o SonarQube não fornecer a medida da função, o agente de Qualidade retornará a do arquivo, identificando essa granularidade. A medida agregada não permite atribuir a complexidade à uma função específica (seção~\ref{rt-2-1-1}).
 
 Cada consulta identificará a auditoria e o achado. Com a resposta, o especialista manterá ou revisará sua conclusão, conservando as versões anterior e posterior (seção~\ref{met-coleta}). Quando não houver consulta, encaminhará a conclusão inicial ao Auditor.
 
-As mensagens usarão XMPP, via Prosody (seção~\ref{st-xmpp}), e indicarão sua finalidade por performativas FIPA-ACL (seção~\ref{rt-2-4-1}). A distribuição de tarefas usará \textit{request}, as consultas usarão \textit{query-ref}, e as respostas, as conclusões e os pareceres usarão \textit{inform} \cite{fipaCAL2002}. O sinal de encerramento das consultas também será registrado como mensagem de informação associada à auditoria.
+As mensagens usarão XMPP, via Prosody (seção~\ref{st-xmpp}), e indicarão sua finalidade por performativas FIPA-ACL (seção~\ref{rt-2-4-1}). A distribuição de tarefas usará \textit{request}; as consultas usarão \textit{query-ref}, e as respostas, as conclusões e os pareceres usarão \textit{inform} \cite{fipaCAL2002}. O sinal de encerramento das consultas também será registrado como mensagem de informação associada à auditoria.
 
-A resposta do agente de Requisitos e Documentação seguirá um esquema estruturado, com o documento de origem, o trecho citado, a finalidade e a criticidade declaradas e a indicação de tratamento de dados pessoais, e será validada por código antes de ser usada (seção~\ref{rt-2-3-3}). Uma criticidade que o documento não declara será registrada como lacuna, e não inferida pelo modelo de linguagem.
+A resposta do agente de Requisitos e Documentação seguirá um esquema estruturado, com o documento de origem, o trecho citado, a finalidade e a criticidade declaradas, e a indicação de tratamento de dados pessoais, sendo validada por código antes de ser usada (seção~\ref{rt-2-3-3}). Uma criticidade que o documento não declara será registrada como lacuna, e não inferida pelo modelo de linguagem.
 
 A validação do formato não assegura que o trecho documental se refira ao componente do achado. Por isso, cada resposta indicará o nível de associação. No primeiro nível, o trecho cita o arquivo ou módulo. No segundo, descreve uma funcionalidade correspondente ao nome do componente, como cadastro e \texttt{app/cadastro.py}. No terceiro, refere-se apenas ao sistema como um todo.
 
 Somente os dois primeiros níveis permitirão revisar a conclusão. Associações genéricas ao sistema, ausentes ou conflitantes serão registradas como lacunas, mantendo-se a conclusão do especialista.
 
-A severidade atribuída pela ferramenta permanecerá a mesma após a consulta. O que o especialista poderá revisar é a prioridade contextual do achado, isto é, a importância que ele assume diante do contexto obtido. O parecer conservará separadamente a severidade original, a prioridade antes e depois da consulta e o trecho que justificou a revisão. Assim, cada mudança produzida por uma consulta P2P ficará visível e associada à sua fonte.
+A severidade atribuída pela ferramenta permanecerá a mesma após a consulta. O que o especialista poderá revisar é a prioridade contextual do achado, isto é, a importância que ele assume diante do contexto obtido. O parecer conservará, separadamente, a severidade original, a prioridade antes e depois da consulta, e o trecho que justificou a revisão. Assim, cada mudança produzida por uma consulta P2P ficará visível e associada à sua fonte.
 
 \section{Consolidação pelo Agente Auditor e Parecer}
 \label{prop-parecer}
@@ -213,11 +214,11 @@ Sem impedimentos identificados & A execução foi completa, e nenhuma regra de b
 \legend{Fonte: elaboração do autor.}
 \end{table}
 
-As classificações têm origens distintas. A pontuação CVSS vem das bases de avisos, enquanto a severidade do Semgrep é definida pelo autor da regra \cite{semgrepRuleSyntax}. Por isso, as severidades serão normalizadas antes da consolidação. Quando uma ferramenta de dependências não informar a pontuação CVSS, ela será obtida nas bases de avisos pelo identificador da vulnerabilidade, e a severidade de cada regra do Semgrep será convertida para a escala da política (baixa, média, alta e crítica) por uma tabela de correspondência registrada no próprio arquivo da política. Uma vulnerabilidade sem pontuação será registrada como lacuna. A política avaliará primeiro as regras de bloqueio e, depois, as de revisão. Por fim, as regras de atenção registrarão pontos de atenção, sem alterar a categoria da recomendação.
+As classificações têm origens distintas. A pontuação CVSS origina-se das bases de avisos; enquanto a severidade do Semgrep é definida pelo autor da regra \cite{semgrepRuleSyntax}. Por isso, as severidades serão normalizadas antes da consolidação. Quando uma ferramenta de dependências não informar a pontuação CVSS, ela será obtida nas bases de avisos pelo identificador da vulnerabilidade, e a severidade de cada regra do Semgrep será convertida para a escala da política (baixa, média, alta e crítica) por uma tabela de correspondência registrada no próprio arquivo da política. Uma vulnerabilidade sem pontuação será registrada como lacuna. A política avaliará primeiro as regras de bloqueio e, depois, as de revisão. Por fim, as regras de atenção registrarão pontos de atenção, sem alterar a categoria da recomendação.
 
 A última categoria indica que nenhuma condição de bloqueio ou revisão foi encontrada com os insumos disponíveis, sem atestar a segurança do repositório. O \textit{quality gate} do SonarQube será incluído como evidência, sem determinar a categoria da recomendação.
 
-O Código~\ref{cod-politica} exemplifica a política em YAML para o cenário da Figura~\ref{fig-prototipo-parecer}. O bloco de normalização converte a pontuação CVSS pelas faixas qualitativas da versão 3.1 \cite{cvss31} e a severidade das regras do Semgrep, inclusive seus níveis antigos, pela correspondência entre níveis indicada na documentação da ferramenta \cite{semgrepRuleSyntax}. Assim, as condições das regras usam uma única escala. Cada regra contém identificador, tipo, natureza demonstrativa ou institucional, fundamento e condição de acionamento (seção~\ref{rt-2-5-1}). A regra R-04 é de atenção, e por isso a revisão de uma conclusão após consulta P2P fica registrada no parecer sem determinar sua categoria. Todas as regras do exemplo são demonstrativas e foram propostas pelo autor, sem validação para uso institucional.
+O Código~\ref{cod-politica} exemplifica a política em YAML para o cenário da Figura~\ref{fig-prototipo-parecer}. O bloco de normalização converte a pontuação CVSS pelas faixas qualitativas da versão 3.1 \cite{cvss31}, e a severidade das regras do Semgrep, inclusive seus níveis antigos, pela correspondência entre níveis indicada na documentação da ferramenta \cite{semgrepRuleSyntax}. Assim, as condições das regras usam uma única escala. Cada regra contém identificador, tipo, natureza demonstrativa ou institucional, fundamento e condição de acionamento (seção~\ref{rt-2-5-1}). A regra R-04 é de atenção, e por isso a revisão de uma conclusão após consulta P2P fica registrada no parecer sem determinar sua categoria. Todas as regras do exemplo são demonstrativas e foram propostas pelo autor, sem validação para uso institucional.
 
 O fundamento indica a fonte que motiva a regra, sem atribuir a ela o limiar ou a categoria escolhidos. O Art.~46 da LGPD, por exemplo, exige medidas de segurança, mas não determina o limiar de severidade média da regra R-03 \cite{lgpd2018}. As regras concretas serão elaboradas a partir do marco M0, com registro da origem e validação. Dessa forma, cada recomendação do parecer poderá ser explicada pela regra, pela evidência e pela fonte normativa que a sustentam.
 
@@ -290,7 +291,7 @@ regras:
 \legend{Fonte: elaboração do autor. Dados ilustrativos.}
 \end{code}
 
-O parecer será gravado em JSON pelo Auditor e apresentado pela tela em Next.js, por meio das rotas \textit{web} do Orquestrador. A Figura~\ref{fig-prototipo-parecer} apresenta um protótipo dessa tela, com dados ilustrativos. No protótipo, a tela não atribui nota ao repositório. Ela mostra os limites de cobertura ao lado das contagens, liga cada ponto de atenção à evidência e exibe as consultas P2P, com a situação da conclusão e a prioridade antes e depois.
+O parecer será gravado em JSON pelo Auditor e apresentado pela tela em Next.js, por meio das rotas \textit{web} do Orquestrador. A Figura~\ref{fig-prototipo-parecer} apresenta um protótipo dessa tela, com dados ilustrativos. No protótipo, a tela não atribui nota ao repositório. Ela mostra os limites de cobertura ao lado das contagens; conecta cada ponto de atenção à evidência, e exibe as consultas P2P, com a situação da conclusão e a prioridade antes e depois.
 
 \begin{figure}[htbp]
 \centering
@@ -328,11 +329,13 @@ M5 & Aplicação a repositórios autorizados da Empresa A & Todos & Planejado \\
 \legend{Fonte: elaboração do autor.}
 \end{table}
 
+Na Tabela~\ref{tab-marcos}, todos os marcos constam como planejados. Destaca-se, entretanto, que o autor já instalou o SPADE, rodando exemplos da plataforma, bem como conhecendo sobre a implementação de agentes de software intencionais (modelo BDI).
+
 O marco M0 é apresentado a seguir segundo as cinco atividades do roteiro da seção~\ref{met-poc}.
 
 \subsubsection*{Definir o objetivo e o recorte do incremento}
 
-O problema é verificar se agentes SPADE, comunicando-se por XMPP, conseguem distribuir uma auditoria, trocar uma consulta P2P e produzir um parecer por regra explícita. O objetivo é obter um primeiro incremento executável da arquitetura. A solução completa é a arquitetura das Figuras~\ref{fig-componentes} e~\ref{fig-componentes-ferramentas}, com os cinco agentes, todas as ferramentas e a tela. O marco M0 demonstrará a parte central dessa solução, isto é, a distribuição das tarefas, uma consulta P2P registrada e a consolidação por regra.
+O problema é verificar se agentes SPADE, comunicando-se por XMPP, conseguem distribuir uma auditoria; trocar uma consulta P2P, e produzir um parecer por regra explícita. O objetivo é obter um primeiro incremento executável da arquitetura. A solução completa é a arquitetura das Figuras~\ref{fig-componentes} e~\ref{fig-componentes-ferramentas}, com os cinco agentes, todas as ferramentas e a tela. O marco M0 demonstrará a parte central dessa solução, isto é, a distribuição das tarefas, uma consulta P2P registrada e a consolidação por regra.
 
 \subsubsection*{Definir o cenário e os critérios de verificação}
 
@@ -346,11 +349,11 @@ Na primeira etapa, a exploração técnica inicial com um \textit{toy agent} ver
 
 \subsubsection*{Executar as verificações}
 
-O parecer gerado será confrontado com o critério de verificação. Nesse marco, também será fixado o prazo de encerramento das consultas P2P, a partir do tempo observado no cenário sintético, e registrado na configuração da solução.
+O parecer gerado será analisado sob a perspectiva do critério de verificação. Nesse marco, também será fixado o prazo de encerramento das consultas P2P, a partir do tempo observado no cenário sintético, e registrado na configuração da solução.
 
 \subsubsection*{Registrar os aprendizados e os limites}
 
-Ao fim do marco, serão conservados o \textit{commit}, as evidências e o que o incremento não demonstrou, como a análise de segurança por ferramentas, que entra em M1. O estágio alcançado na primeira etapa está registrado no Capítulo~\ref{cap-status-atual}.
+Ao fim do marco, serão conservados o \textit{commit}, as evidências e o que o incremento não demonstrou, como a análise de segurança por ferramentas, atendida em M1. O estágio alcançado na primeira etapa está registrado no Capítulo~\ref{cap-status-atual}.
 
 \section{Análise SWOT da Proposta}
 \label{prop-swot}
@@ -365,7 +368,7 @@ Segundo \citeonline{gurel2017}, a análise SWOT avalia as forças, as fraquezas,
 \legend{Fonte: elaboração do autor, com base em \citeonline{gurel2017}.}
 \end{figure}
 
-As fraquezas correspondem às limitações discutidas na seção~\ref{met-limitacoes}, e o parecer informará os limites de cobertura das ferramentas e do modelo de linguagem. As ameaças, como a autorização da Empresa A e a disponibilidade dos especialistas, condicionam as atividades da segunda etapa (seção~\ref{met-cronogramas}). A matriz mostra, assim, que as forças da proposta estão na rastreabilidade, nas regras explícitas e na execução local, e que a maior parte das ameaças depende de fatores fora do controle do autor, como a Empresa A e os especialistas.
+As fraquezas correspondem às limitações discutidas na seção~\ref{met-limitacoes}, e o parecer informará os limites de cobertura das ferramentas e do modelo de linguagem. As ameaças, como a autorização da Empresa A e a disponibilidade dos especialistas, condicionam as atividades da segunda etapa (seção~\ref{met-cronogramas}). A matriz mostra, assim, que as forças da proposta estão na rastreabilidade, nas regras explícitas, e na execução local, e que a maior parte das ameaças depende de fatores fora do controle do autor, como a Empresa A e os especialistas.
 
 \section{Resumo do Capítulo}
 \label{prop-resumo}

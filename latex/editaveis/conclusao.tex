@@ -2,25 +2,29 @@
 \chapter{Status Atual do Trabalho}
 \label{cap-status-atual}
 
-Para registrar o estágio alcançado na primeira etapa do trabalho, o capítulo retoma, de início, o contexto geral (seção~\ref{contexto-geral}), com o problema e a proposta. Em seguida, são apresentados o estado atual da questão de pesquisa e dos objetivos específicos (seção~\ref{status-atual}) e as atividades da primeira etapa (seção~\ref{status-atividades-realizadas}). As limitações identificadas e os próximos passos são discutidos na seção~\ref{status-proximos}, e o uso de inteligência artificial generativa no trabalho, na seção~\ref{status-ia}. A seção~\ref{status-resumo} conclui o capítulo com uma síntese.
+Para registrar o estágio alcançado na primeira etapa do trabalho, o capítulo retoma, de início, o contexto geral (seção~\ref{contexto-geral}), com o problema e a proposta. Em seguida, são apresentados o estado atual da questão de pesquisa e dos objetivos específicos (seção~\ref{status-atual}), e as atividades e os subprocessos da primeira etapa (seção~\ref{status-atividades-realizadas}). As limitações identificadas e os próximos passos são discutidos na seção~\ref{status-proximos}, e o uso de inteligência artificial generativa no trabalho, na seção~\ref{status-ia}. A seção~\ref{status-resumo} conclui o capítulo com uma síntese.
 
 \section{Contexto Geral}
 \label{contexto-geral}
 
-Este trabalho trata do apoio à auditoria de repositórios de um portfólio de automações, no contexto de práticas DevSecOps. As ferramentas de análise produzem achados, mas sua interpretação continua a cargo das pessoas, e o portfólio da Empresa A reúne automações de origens diversas (seção~\ref{1-contextualizacao}). Para esse problema, propõe-se um Sistema Multiagentes com arquitetura P2P semi-centralizada, em que agentes especialistas se consultam diretamente e o Agente Auditor consolida suas conclusões em um parecer, por regras explícitas (Capítulo~\ref{cap-proposta}).
+Este trabalho trata do apoio à auditoria de repositórios de um portfólio de automações, no contexto de práticas DevSecOps. As ferramentas de análise produzem achados, mas sua interpretação continua a cargo das pessoas, e o portfólio da Empresa A reúne automações de origens diversas (seção~\ref{1-contextualizacao}). Para esse problema, propõe-se um Sistema Multiagentes com arquitetura P2P semi-centralizada, em que agentes especialistas se consultam diretamente, e o Agente Auditor consolida suas conclusões em um parecer, especificado com base em regras explícitas (Capítulo~\ref{cap-proposta}).
 
 \section{Estado Atual do Trabalho}
 \label{status-atual}
 
+O estado atual do trabalho está apresentado tanto em relação à resposta à questão de pesquisa; quanto ao cumprimento dos objetivos. Lembrando que ainda ocorrem pendências, uma vez que apenas a primeira etapa da pesquisa foi concluída, ainda demandando esforços na segunda etapa para que a proposta seja concretizada de forma plena, e conforme escopo planejado.
+
 \subsection{Questão de Pesquisa}
 \label{status-pesquisa}
 
-A questão de pesquisa (seção~\ref{1-questao}) depende de evidências obtidas com a aplicação do projeto piloto. Por isso, será respondida na segunda etapa, com o estudo observacional transversal e descritivo do projeto piloto e a apreciação dos pareceres por especialistas (seção~\ref{met-analise}).
+A questão de pesquisa (seção~\ref{1-questao}) depende de evidências obtidas com a aplicação do projeto piloto. Por isso, será respondida na segunda etapa, com o estudo observacional transversal e descritivo do projeto piloto, e a apreciação dos pareceres por especialistas (seção~\ref{met-analise}).
+
+Adianta-se, entretanto, com base nos insumos desta primeira parte do trabalho, que os referenciais teóricos, tecnológicos e metodológicos foram estabelecidos, apoiando-se na literatura especializada, sendo relevantes para atendimento da questão de pesquisa. Tais insumos, dentre outras contribuições, conferem uma linha de atuação mais clara sobre como apoiar a auditoria de repositórios de um portfólio de automações, considerando agentes de software especializados e foco em Segurança e Governança de Software. Coloca-se ainda que essa etapa de planejamento e projeto antecede etapas de desenvolvimento e implantação, nos ciclos de desenvolvimento de software. No iterativo-incremental, ciclo usado neste projeto, essas etapas iniciais são fundamentais para se ter uma ideia mais concreta sobre o que será desenvolvido, mas compreende também futuros refinamentos e ajustes no planejado, o que poderá ocorrer no presente projeto. Portanto, cumpre-se com a engenharia de software e seus ritos na construção da solução proposta.
 
 \subsection{Objetivos Específicos}
 \label{status-objetivos}
 
-A situação de um objetivo específico indica o quanto ele foi atingido e onde isso pode ser verificado no texto. A Tabela~\ref{tab-status-objetivos} apresenta a situação de cada objetivo (seção~\ref{1-objetivos-especificos}) ao fim da primeira etapa, com o capítulo ou a seção que a comprova.
+A situação de um objetivo específico indica o quanto ele foi atingido, e onde isso pode ser verificado no texto. A Tabela~\ref{tab-status-objetivos} apresenta a situação de cada objetivo (seção~\ref{1-objetivos-especificos}) ao fim da primeira etapa, com o capítulo ou a seção que a comprova.
 
 \begin{table}[htbp]
 \centering
@@ -37,7 +41,7 @@ A situação de um objetivo específico indica o quanto ele foi atingido e onde 
 OE1 & Levantamento teórico e tecnológico & Concluído & Capítulos~\ref{cap-referencial-teorico} e~\ref{cap-suporte-tecnologico} \\ \hline
 OE2 & Levantamento de trabalhos relacionados & Concluído & seção~\ref{rt-2-6} \\ \hline
 OE3 & Modelagem dos agentes, do fluxo e da comunicação & Concluído & seções~\ref{prop-arquitetura} e~\ref{prop-fluxo} \\ \hline
-OE4 & Implementação do projeto piloto & Iniciado, com a exploração técnica & seção~\ref{prop-pocs} \\ \hline
+OE4 & Implementação do projeto piloto & Iniciado, com a exploração técnica & seções~\ref{prop-pocs} e~\ref{status-exploracao} \\ \hline
 OE5 & Rastreabilidade das interações & Modelado, implementação na segunda etapa & seções~\ref{prop-fluxo} e~\ref{prop-parecer} \\ \hline
 OE6 & Incorporação do Agente Auditor & Modelado, implementação na segunda etapa & seções~\ref{prop-fluxo} e~\ref{prop-parecer} \\ \hline
 OE7 & Análise dos resultados & A realizar & Segunda etapa \\ \hline
@@ -59,11 +63,11 @@ As tarefas da segunda etapa serão acompanhadas no GitHub Projects, conforme a s
 \subsection{Exploração Técnica Inicial}
 \label{status-exploracao}
 
-Uma exploração técnica é um experimento de escopo reduzido, conduzido para conhecer as tecnologias antes de integrá-las. Na primeira etapa, ela foi realizada por meio de um \textit{toy agent}, isto é, um agente simplificado, sem as responsabilidades dos agentes da arquitetura proposta. O objetivo foi verificar se um agente SPADE consegue autenticar-se no Prosody, trocar mensagens pelo protocolo XMPP e obter as evidências de uma análise do SonarQube vinculada a um \textit{commit} identificado.
+Uma exploração técnica é um experimento de escopo reduzido, conduzido para conhecer as tecnologias antes de integrá-las. Na primeira etapa, ela foi realizada por meio de um \textit{toy agent}, isto é, um agente simplificado, sem as responsabilidades dos agentes da arquitetura proposta. O objetivo foi verificar se um agente SPADE consegue autenticar-se no Prosody; trocar mensagens pelo protocolo XMPP, e obter as evidências de uma análise do SonarQube vinculada a um \textit{commit} identificado.
 
-O cenário utilizou um repositório sintético em Python, com uma única função criada para exercitar as métricas de complexidade, e os serviços Prosody e SonarQube em contêineres Docker. O código sintético foi apenas analisado, sem ser executado. Primeiro, foi preparada uma cópia do \textit{commit}, com o registro dos \textit{hashes} dos arquivos. Em seguida, o agente autenticou-se no Prosody e enviou uma mensagem de verificação de conexão (\textit{ping} XMPP), cuja resposta retornou com o mesmo identificador. Depois, o SonarScanner enviou o código ao SonarQube, e o agente aguardou o término do processamento. Por fim, o agente conferiu, antes e depois da coleta, que a análise consultada correspondia ao \textit{commit}, e conservou os registros da execução.
+O cenário utilizou um repositório sintético em Python, com uma única função criada para exercitar as métricas de complexidade, e os serviços Prosody e SonarQube em contêineres Docker. O código sintético foi apenas analisado, sem ser executado. Primeiro, foi preparada uma cópia do \textit{commit}, com o registro dos \textit{hashes} dos arquivos. Em seguida, o agente autenticou-se no Prosody, e enviou uma mensagem de verificação de conexão (\textit{ping} XMPP), cuja resposta retornou com o mesmo identificador. Depois, o SonarScanner enviou o código ao SonarQube, e o agente aguardou o término do processamento. Por fim, o agente conferiu, antes e depois da coleta, que a análise consultada correspondia ao \textit{commit}, e conservou os registros da execução.
 
-O Código~\ref{cod-toy-eventos} reproduz os três primeiros registros do arquivo de eventos de uma execução, com quebras de linha acrescentadas para a leitura. O primeiro registra a autenticação do agente no Prosody, com sua identidade temporária. O segundo registra o \textit{ping} enviado ao servidor, e o terceiro, a resposta, com o mesmo identificador (\texttt{iq\_id}) e um intervalo de cerca de 1,4 milissegundo. Os horários estão em UTC (\textit{Coordinated Universal Time}).
+O Código~\ref{cod-toy-eventos} reproduz os três primeiros registros do arquivo de eventos de uma execução, com quebras de linha acrescentadas para a leitura. O primeiro registra a autenticação do agente no Prosody, com sua identidade temporária. O segundo registra o \textit{ping} enviado ao servidor, e o terceiro, a resposta, com o mesmo identificador (\texttt{iq\_id}), e um intervalo de cerca de 1,4 milissegundo. Os horários estão em UTC (\textit{Coordinated Universal Time}).
 
 \begin{code}[H]
 \caption{Registros de autenticação e de \textit{ping} XMPP de uma execução do \textit{toy agent}}
@@ -95,7 +99,7 @@ O Código~\ref{cod-toy-eventos} reproduz os três primeiros registros do arquivo
 \legend{Fonte: elaboração do autor, a partir do arquivo de eventos da execução do \textit{toy agent}.}
 \end{code}
 
-A Tabela~\ref{tab-toy-evidencias} apresenta as evidências obtidas. Foram onze registros, com cinco medidas no nível do projeto, as mesmas cinco no nível do arquivo e o resultado do \textit{quality gate}. A ferramenta não retornou ocorrências para esse cenário. Além disso, 17 testes automatizados verificaram o tratamento de entradas inválidas e de falhas, e duas execuções com falhas provocadas, uma com o servidor XMPP indisponível e outra com credencial inválida do SonarQube, terminaram com estado de falha, sem apresentar os registros como coleta concluída.
+A Tabela~\ref{tab-toy-evidencias} apresenta as evidências obtidas. Foram onze registros, com cinco medidas no nível do projeto; as mesmas cinco medidas no nível do arquivo, e o resultado do \textit{quality gate}. A ferramenta não retornou ocorrências para esse cenário. Além disso, 19 testes automatizados verificaram o tratamento de entradas inválidas e de falhas, e duas execuções com falhas provocadas, sendo: uma com o servidor XMPP indisponível, e outra com credencial inválida do SonarQube. Estas terminaram com estado de falha, sem apresentar os registros como coleta concluída.
 
 \begin{table}[htbp]
 \centering
@@ -119,7 +123,7 @@ Densidade de linhas duplicadas (\%) & 0,0 & 0,0 \\ \hline
 \legend{Fonte: elaboração do autor, a partir dos registros da execução do \textit{toy agent}.}
 \end{table}
 
-A cobertura é a informada pelo SonarQube, pois o \textit{toy agent} não executa testes do repositório analisado. A exploração confirmou, assim, a base técnica de M0, isto é, a comunicação com o servidor XMPP e a obtenção de evidências rastreáveis até o \textit{commit}. Ela não demonstrou consultas P2P entre especialistas, a interação entre vários agentes, as regras do Auditor nem a aplicação a repositórios da Empresa A, que dependem do marco M0 e dos seguintes.
+A cobertura é a informada pelo SonarQube, pois o \textit{toy agent} não executa testes do repositório analisado. A exploração confirmou, assim, a base técnica de M0, isto é, a comunicação com o servidor XMPP, e a obtenção de evidências rastreáveis até o \textit{commit}. Ela não demonstrou consultas P2P entre especialistas; a interação entre vários agentes; as regras do Auditor; nem a aplicação a repositórios da Empresa A, que dependem do marco M0 e dos seguintes.
 
 \section{Limitações e Próximos Passos}
 \label{status-proximos}
@@ -129,11 +133,11 @@ As limitações do trabalho, isto é, as condições que restringem o alcance de
 Os próximos passos são os seguintes.
 
 \begin{itemize}
-    \item Construir o marco M0 e avaliá-lo pelo critério definido na seção~\ref{prop-pocs}.
+    \item Construir o marco M0, e avaliá-lo pelo critério definido na seção~\ref{prop-pocs}.
     \item Construir os marcos M1 a M4, conforme a Tabela~\ref{tab-marcos} e o cronograma da segunda etapa.
-    \item Obter a autorização da Empresa A para o uso dos repositórios e levantar o perfil agregado do portfólio.
-    \item Convidar os três especialistas e obter seu consentimento, com o instrumento do Apêndice~\ref{ap-instrumento}.
-    \item Aplicar a solução no marco M5 e analisar os resultados.
+    \item Obter a autorização da Empresa A para o uso dos repositórios, e levantar o perfil agregado do portfólio.
+    \item Convidar os três especialistas, e obter seu consentimento, com ciência sobre o instrumento do Apêndice~\ref{ap-instrumento}.
+    \item Aplicar a solução no marco M5, e analisar os resultados.
 \end{itemize}
 
 Esses passos seguem a ordem do cronograma da segunda etapa (seção~\ref{met-cronogramas}), de modo que cada marco parte de um incremento já verificado.
@@ -141,11 +145,18 @@ Esses passos seguem a ordem do cronograma da segunda etapa (seção~\ref{met-cro
 \section{Uso de Inteligência Artificial Generativa}
 \label{status-ia}
 
-Ferramentas de inteligência artificial generativa foram utilizadas como apoio à revisão do texto, à verificação de consistência entre os capítulos e à elaboração de rascunhos de diagramas a partir das especificações do autor. Todo o conteúdo foi revisado pelo autor, que se responsabiliza por ele.
+Ferramentas de inteligência artificial generativa foram utilizadas como apoio à revisão do texto; à verificação de consistência entre os capítulos, e à elaboração de rascunhos de diagramas a partir das especificações do autor. Todo o conteúdo foi revisado pelo autor, que se responsabiliza integralmente por ele. Destaca-se o uso dos ferramentais:
+
+\begin{itemize}
+    \item \textbf{Gemini Notebook.} Ferramenta do Google, com o modelo Gemini Nano 4, utilizada como apoio ao trabalho, e
+    \item \textbf{Claude Opus 5.5.} Modelo de linguagem da Anthropic (\texttt{claude-opus-5-5}), utilizado com habilidades (\textit{skills}) de escrita acadêmica. Entre elas, destacam-se a \textit{academic}, do conjunto \textit{academic-writing-agents}, que coordena agentes especializados na verificação de consistência entre os capítulos, de encadeamento lógico, de redação e de referências bibliográficas, e a \textit{research-paper-writing}, voltada à organização das seções e à correspondência entre as afirmações do texto e suas evidências.
+\end{itemize}
 
 \section{Resumo do Capítulo}
 \label{status-resumo}
 
-Ao fim da primeira etapa, os objetivos ligados à fundamentação e à modelagem foram concluídos, e a exploração técnica com o \textit{toy agent} iniciou a implementação. A questão de pesquisa será respondida na segunda etapa, e a implementação do projeto piloto prosseguirá pelo marco M0.
+Ao fim da primeira etapa, os objetivos associados à fundamentação e à modelagem foram concluídos, e a exploração técnica com o \textit{toy agent} iniciou a implementação. A questão de pesquisa será respondida na segunda etapa, e a implementação do projeto piloto prosseguirá pelo marco M0.
 
 As limitações identificadas e os próximos passos orientam a segunda etapa. Nessa etapa, o projeto piloto será implementado e aplicado a repositórios autorizados da Empresa A, e os resultados serão analisados.
+
+O autor reporta que está confiante na proposta, uma vez que compreendeu, consultando e estudando a literatura de forma mais aprofundada, sobre a relevância da auditoria para as empresas. Sentimento esse que o autor já tinha, mas os estudos proporcionaram maior conhecimento sobre o tópico. Além disso, os insumos já obtidos na primeira etapa esclarecem a proposta como um todo, conferindo requisitos, arquitetura e ambiente de desenvolvimento integrado, além de métodos para cada momento do trabalho, com destaque para o método de análise de resultados. Por fim, constam fluxos e cronogramas, os quais orientam o autor para atendimento adequado dos prazos e construção de um quadro Kanban coerente com o escopo do projeto.
