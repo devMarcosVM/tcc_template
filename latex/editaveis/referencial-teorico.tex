@@ -66,7 +66,7 @@ Neste trabalho, a auditoria de repositório reúne essas atividades, e seus term
 Um exemplo ilustra essa relação.
 Quando uma ferramenta aponta uma vulnerabilidade em um componente, o achado pode ser conferido pelo relatório e pelo trecho de código. Se os documentos informam que o componente trata dados pessoais, essa informação acrescenta contexto à análise de seu impacto. O parecer reúne esses elementos para apoiar a decisão do responsável humano. A Figura~\ref{fig-cadeia-auditoria} resume essa cadeia.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \caption{Cadeia entre achado, evidência, contexto documental, conclusão e parecer}
 \label{fig-cadeia-auditoria}
@@ -211,12 +211,12 @@ Dois trabalhos tratam da passagem dos resultados de ferramentas para uma decisã
 
 O GateLens, de \citeonline{khoee2026}, analisa dados de \textit{releases} de software automotivo. Ele usa álgebra relacional entre a consulta em linguagem natural e o código executável, permitindo inspecionar cada transformação. Os autores contrastam essa escolha com Sistemas Multiagentes, e avaliam as respostas por comparação com um gabarito preparado por especialistas. A Figura~\ref{fig-khoee2026} apresenta esse fluxo.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \caption{Arquitetura do GateLens}
 \label{fig-khoee2026}
-\includegraphics[width=\textwidth]{figuras/khoee2026-arquitetura.png}
-\legend{Fonte: \citeonline[p.~4]{khoee2026}, sob licença CC BY 4.0.}
+\includegraphics[width=\textwidth]{figuras/khoee2026-arquitetura-pt.png}
+\legend{Fonte: \citeonline[p.~4]{khoee2026}, sob licença CC BY 4.0, com tradução do autor.}
 \end{figure}
 
 Outros três trabalhos distribuem tarefas entre agentes especializados. Em \citeonline{yesil2026}, um orquestrador coordena as verificações textuais e visuais, e um agente de decisão combina os resultados por disjunção lógica. A avaliação utiliza 167 pôsteres de seis instituições. No fluxo apresentado na Figura~\ref{fig-yesil2026}, as mensagens FIPA-ACL passam pelo orquestrador, sem consultas diretas entre os especialistas para rever suas conclusões.
@@ -225,12 +225,12 @@ Em \citeonline{mosciatti2026}, agentes separados cuidam da obtenção de acesso,
 
 \citeonline{lazarin2025} usam agentes baseados em Jason \cite{bordini2007}, com mensagens KQML por correio eletrônico. A arquitetura é demonstrada em provas de conceito, em um domínio distinto da auditoria.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \caption{Arquitetura multiagentes proposta por Yesil, Tezel e Challenger}
 \label{fig-yesil2026}
-\includegraphics[width=0.85\textwidth]{figuras/yesil2026-arquitetura.png}
-\legend{Fonte: \citeonline{yesil2026}, sob licença CC BY-NC 4.0.}
+\includegraphics[width=0.85\textwidth]{figuras/yesil2026-arquitetura-pt.png}
+\legend{Fonte: \citeonline{yesil2026}, sob licença CC BY-NC 4.0, com tradução do autor.}
 \end{figure}
 
 Quatro trabalhos tratam de regras e registros. \citeonline{ait2025} e \citeonline{yan2025} representam políticas, normas e sanções de forma explícita. Ambos deixam a avaliação ou a experimentação para trabalhos futuros.
@@ -239,7 +239,7 @@ O \textit{framework} de \citeonline{rousek2026} organiza a decomposição de tar
 
 A Tabela~\ref{quadro-trabalhos-relacionados} compara os trabalhos em quatro aspectos. As células descrevem o que cada texto relata.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Comparação dos trabalhos relacionados}
 \label{quadro-trabalhos-relacionados}
